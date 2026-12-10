@@ -455,7 +455,7 @@ $('#incD').value=today;$('#mvD').value=today;$('#gS').value=today;
 $('#fInc').onsubmit=e=>{e.preventDefault();if(!need())return;const amount=+$('#incA').value;if(!(amount>0))return;
   if(Math.abs(accounts().reduce((s,a)=>s+a.pct,0)-100)>.01){flash('Rregullat nuk bëjnë 100%. Rregullojini te Rregullat e ndarjes.');return}
   const id=editInc||uid(),d=$('#incD').value,ym=d.slice(0,7);const was=S.incomes.find(i=>i.id===id);const rec={id,person:$('#incP').value,amount,date:d,note:$('#incN').value.trim()};const list=[...inMonth(ym,id),rec];const m=monthSplits(list);
-  put('incomes',id,{...rec,split:m.splits[id]});resplit(ym,list.filter(i=>i.id!==id));if(was&&was.date.slice(0,7)!==ym)resplit(was.date.slice(0,7),inMonth(was.date.slice(0,7),id));resetInc()};
+  put('incomes',id,{...rec,split:m.splits[id]});resplit(ym,list.filter(i=>i.id!==id).length?list:[]);if(was&&was.date.slice(0,7)!==ym)resplit(was.date.slice(0,7),inMonth(was.date.slice(0,7),id));resetInc()};
 function resetInc(){editInc=null;$('#incA').value='';$('#incN').value='';$('#incBtn').textContent='Ndaje dhe ruaje';$('#incCancel').hidden=true;renderPreview()}
 function resetMove(){editMove=null;$('#mvA').value='';$('#mvN').value='';$('#mvBtn').textContent='Zbrit nga llogaria';$('#mvCancel').hidden=true}
 $('#incCancel').onclick=resetInc;$('#mvCancel').onclick=resetMove;
