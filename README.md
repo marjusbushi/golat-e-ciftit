@@ -16,10 +16,9 @@ Nuk ka hap ndërtimi. Dosja `public/` është i gjithë aplikacioni.
 
 ### 1. Baza e të dhënave (Supabase)
 
-1. Krijo një projekt falas te https://supabase.com.
-2. Te **SQL Editor**, ngjit përmbajtjen e `supabase/schema.sql` dhe ekzekutoje.
-3. Te **Authentication > Email Templates > Magic Link**, shto `{{ .Token }}` në tekst, që emaili të ketë edhe kodin 6-shifror. Pa këtë punon vetëm lidhja, dhe ajo hapet në shfletues e jo te aplikacioni i instaluar.
-4. Te **Project Settings > API**, kopjo `Project URL` dhe çelësin `anon public` te `public/config.js`.
+Projekti `golat-e-ciftit` ekziston te Supabase (rajoni Europe), skema është ekzekutuar dhe `public/config.js` është plotësuar.
+
+Mbetet një hap: te **Authentication > Emails > Magic Link**, shto `{{ .Token }}` në tekst, që emaili të ketë edhe kodin 6-shifror. Pa këtë punon vetëm lidhja, dhe ajo hapet në shfletues e jo te aplikacioni i instaluar.
 
 ### 2. Hostimi
 
@@ -48,4 +47,5 @@ Pastaj te Supabase, **Authentication > URL Configuration**, vendos adresën e ap
 
 - `supabase/schema.sql` është ekzekutuar në Postgres 16 me rregullat e aksesit të provuara për tre përdorues.
 - Ekranet janë parë në gjerësi 390 px me të dhëna prove.
-- Lidhja me një projekt të vërtetë Supabase **nuk është provuar ende**.
+- Te projekti i vërtetë: skema u ekzekutua me sukses dhe një kërkesë pa hyrje refuzohet te të tre tabelat dhe te funksionet.
+- Hyrja me email dhe sinkronizimi mes dy pajisjeve **nuk janë provuar ende**, sepse aplikacioni nuk ka adresë.
