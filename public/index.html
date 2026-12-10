@@ -207,7 +207,7 @@ dialog#sheet::backdrop{background:rgba(10,25,20,.45)}
 .dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
 .ct{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px}.ct h3{margin:0;font-size:17px}.ct span{font-size:13px;color:var(--mute)}
 .donut{display:flex;gap:20px;align-items:center}.donut svg{width:150px;height:150px;flex:none;transform:rotate(-90deg)}.dz{position:relative;flex:none}.dz div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.dz b{font-size:16px;font-variant-numeric:tabular-nums}.dz span{font-size:12px;color:var(--mute)}
-.lg{flex:1;min-width:0}.lg button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;padding:7px 6px;border-radius:8px;cursor:pointer;font-size:14.5px}.lg button:hover{background:var(--bg)}.lg i{width:10px;height:10px;border-radius:3px;flex:none}.lg .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lg b{font-variant-numeric:tabular-nums}.lg em{font-style:normal;color:var(--mute);font-size:12.5px;width:36px;text-align:right}
+.lg{flex:1;min-width:0}.lg>button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;padding:7px 6px;border-radius:8px;cursor:pointer;font-size:14.5px}.lg>button:hover{background:var(--bg)}.lg>button i{width:10px;height:10px;border-radius:3px;flex:none}.lg>button .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lg>button b{font-variant-numeric:tabular-nums}.lg>button em{font-style:normal;color:var(--mute);font-size:12.5px;width:36px;text-align:right}
 .pp{padding:12px 0;border-bottom:1px solid var(--line)}.pp:last-of-type{border-bottom:0}.pp .h{display:flex;align-items:center;gap:8px}.pp .h strong{flex:1}.pp .h b{font-variant-numeric:tabular-nums}.pp p{margin:6px 0 0;font-size:14px;color:var(--mute);line-height:1.45}.pp .split{height:10px;margin:10px 0 0;border-radius:5px}.pp .split span{font-size:0}
 .gring{display:flex;gap:20px;align-items:center}.gring .dz svg{width:130px;height:130px;transform:rotate(-90deg);display:block}.gring .dz b{font-size:26px}.gring p{margin:6px 0 0;font-size:14.5px;line-height:1.5;color:var(--mute)}.gring h4{margin:0;font-size:17px}
 .tr{display:block;width:100%;height:auto}.tr text{font:600 11px Figtree,sans-serif;fill:var(--mute)}
@@ -236,6 +236,12 @@ details.st{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}deta
 .arow .b{min-height:40px;padding:0 16px}
 .danger{border-color:color-mix(in srgb,var(--bad) 35%,var(--line));background:color-mix(in srgb,var(--bad) 4%,var(--card));padding:4px 16px}.danger .b{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
 .who{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 6px 4px 4px;gap:4px;box-shadow:var(--sh)}.who .av{width:30px;height:30px;margin:0}.who select{border:0;background-color:transparent;box-shadow:none;font-weight:700;color:var(--ink);min-height:30px;padding:0 26px 0 6px}.who{flex:none}.who #meName{display:none;padding:0 10px 0 6px;font-size:14.5px;color:var(--ink);white-space:nowrap}.who.lock select{display:none}.who.lock #meName{display:block}
+/* ===== Categories */
+details.cat{border-bottom:1px solid var(--line)}details.cat:last-child{border-bottom:0}details.cat>summary{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;font-weight:500;padding:0 4px;margin:0}details.cat>summary::before{content:none}details.cat[open]>summary{margin-bottom:0}
+details.cat summary i{width:10px;height:10px;border-radius:3px;flex:none}details.cat summary .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}details.cat summary .cn{font-size:12px;color:var(--mute);background:var(--bg);border-radius:99px;padding:1px 8px}details.cat summary b{font-variant-numeric:tabular-nums}details.cat summary em{font-style:normal;color:var(--mute);font-size:12.5px;width:36px;text-align:right}
+.crail{height:4px;border-radius:2px;background:var(--line);margin:0 4px 6px;overflow:hidden}.crail i{display:block;height:100%}details.cat .hrow{padding:8px 4px 8px 22px}details.cat .hrow:last-child{margin-bottom:8px}
+.cper{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}.cper>div{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:12px;padding:8px 10px;min-width:0}.cper .av{flex:none}.cper div div span{display:block;font-size:12px;color:var(--mute);font-weight:600}.cper b{font-variant-numeric:tabular-nums}.cper em{margin-left:auto;font-style:normal;font-weight:700;font-size:13px;color:var(--mute)}
+#mCat .donut{align-items:flex-start}
 /* app feel on phones: no zoom, no sideways scroll */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;max-width:100%;overscroll-behavior-x:none}
 body{overflow-x:hidden;max-width:100%;overscroll-behavior-x:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
@@ -308,14 +314,18 @@ body.gated header .who,body.gated nav,body.gated main{display:none}
         <form id="fMove">
           <div class="two">
             <label>Nga cila llogari<select id="mvAcc"></select></label>
-            <label id="mvPL">E kujt (llogari personale)<select id="mvP"></select></label>
-            <div id="mvSh" class="mute" style="align-self:end;padding-bottom:12px" hidden>Shpenzim i përbashkët. Zbritet nga kutia e të dyve.</div>
+            <label id="mvPL">Kush e shpenzoi<select id="mvP"></select></label>
           </div>
           <div class="two">
             <label>Shuma (Lek)<input id="mvA" class="money" type="text" required inputmode="numeric" autocomplete="off" placeholder="0"></label>
             <label>Data<input id="mvD" type="date" required></label>
           </div>
-          <label>Për çfarë<input id="mvN" placeholder="Udhëtim, pushime, investim, qera…"></label>
+          <div class="two">
+            <label>Kategoria<select id="mvC"></select></label>
+            <label id="mvCNL" hidden>Emri i kategorisë së re<input id="mvCN" maxlength="30" placeholder="p.sh. Kafe, Fëmijët…" autocomplete="off"></label>
+            <label id="mvNL">Për çfarë<input id="mvN" placeholder="Market, karburant, darkë…"></label>
+          </div>
+          <div id="mvSh" class="mute" style="font-size:14px" hidden>Llogari e përbashkët: zbritet nga kutia e të dyve. "Kush e shpenzoi" përdoret vetëm për kategoritë.</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="b" id="mvBtn">Zbrit nga llogaria</button><button type="button" class="b g" id="mvCancel" hidden>Anulo</button></div>
         </form>
       </details>
@@ -333,6 +343,8 @@ body.gated header .who,body.gated nav,body.gated main{display:none}
     <div class="grid" id="mTop"></div>
     <h2 style="margin-top:28px">Ku shkuan paratë <span class="mute" style="font-weight:400">(në Lek)</span></h2>
     <div class="card scroll"><table id="mTab" style="width:100%;border-collapse:collapse"></table></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px;flex-wrap:wrap"><h2 style="margin:0">Shpenzimet sipas kategorisë</h2><div class="seg" id="catWho"></div></div>
+    <div class="card" id="mCat" style="margin-top:14px"></div>
     <h2 style="margin-top:28px">Krahasimi i muajve</h2>
     <div class="card" id="mCmp"></div>
   </section>
@@ -474,6 +486,12 @@ function balance(acc,ownerList,from){let t=0;if(isShared(acc))ownerList=people()
   return t}
 function freeOf(p){return Math.max(0,p.income-fixed().reduce((s,f)=>s+fixedShare(f,p.id),0))}
 function monthlyInto(acc,ownerList){const a=accounts().find(x=>x.id===acc);if(!a)return 0;if(a.shared)ownerList=people().map(p=>p.id);return people().filter(p=>ownerList.includes(p.id)).reduce((s,p)=>s+freeOf(p)*a.pct/100,0)}
+const DEFCATS=['Ushqim','Transport','Shtëpi','Fatura','Shëndet','Veshje','Argëtim','Udhëtime','Investime','Dhurata','Tjetër'];
+const cats=()=>S.config?.cats?.length?S.config.cats:DEFCATS;
+const catOf=m=>m.cat||(String(m.account).startsWith('fx_')?'Fikse':'Pa kategori');
+const CATC=['#0a5cff','#00a05a','#ffb400','#e0457b','#7a4dff','#00a3b4','#f26b21','#5b6470','#0f3d2e','#b0125a','#7d8a00','#3d6bd6'];
+const catColor=c=>c==='Fikse'?'#8b93a1':c==='Pa kategori'?'#c5cad3':CATC[Math.max(0,[...cats()].indexOf(c))%CATC.length];
+let catWho='all';const catOpen=new Set();
 function monthsBetween(a,b){return Math.max(0,(b-a)/(1000*60*60*24*30.44))}
 function weekStart(){const d=new Date();const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);d.setHours(0,0,0,0);return d}
 
@@ -486,6 +504,7 @@ function render(){
   const opt=l=>l.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}${a.fixed?' (fikse)':''}</option>`).join('');
   for(const [s,l] of [['#mvAcc',allAcc()],['#gA',accounts()]]){const v=$(s).value;$(s).innerHTML=opt(l);if(v)$(s).value=v}
   {const v=$('#incTo').value;$('#incTo').innerHTML='<option value="">Ndaje sipas buxheteve</option>'+accounts().map(a=>`<option value="${esc(a.id)}">Të gjitha te ${esc(a.name)}</option>`).join('');$('#incTo').value=v}
+  {const v=$('#mvC').value;$('#mvC').innerHTML='<option value="">Pa kategori</option>'+cats().map(c=>`<option>${esc(c)}</option>`).join('')+'<option value="__new">+ Kategori e re…</option>';if(v&&[...$('#mvC').options].some(o=>o.value===v))$('#mvC').value=v}
   syncMv();
   if(!editingGoal){const v=$('#gO').value;$('#gO').innerHTML=`<option value="shared">Të përbashkët</option>`+pp.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');if(v)$('#gO').value=v}
   renderSummary();renderGoals();renderIncome();renderMonths();renderRules();renderPreview();
@@ -596,9 +615,18 @@ function renderMonths(){
   const inc=S.incomes.filter(i=>i.date.slice(0,7)===mSel),mv=S.moves.filter(x=>x.date.slice(0,7)===mSel);
   $('#mTab').innerHTML=`<tr><th>Llogaria</th>${pp.map(p=>`<th class="pp">${esc(p.name)}</th>`).join('')}<th>Hyrë</th><th>Dalë</th><th>Mbetje</th></tr>`+allAcc().map(a=>{const per=pp.map(p=>inc.filter(i=>i.person===p.id).reduce((s,i)=>s+(i.split?.[a.id]||0),0));const i=per.reduce((s,v)=>s+v,0),o=mv.filter(x=>x.account===a.id).reduce((s,x)=>s+x.amount,0);
     return `<tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${accColor(a.id)}"></span> ${esc(a.name)}</td>${per.map(v=>`<td class="pp">${nf(v)}</td>`).join('')}<td>${nf(i)}</td><td>${nf(o)}</td><td class="${i-o<0?'warn':''}">${nf(i-o)}</td></tr>`}).join('');
+  renderCats(mv);
   const last=ms.slice(0,6);const mx=Math.max(1,...last.map(m=>tot(m).inc));
   $('#mCmp').innerHTML=last.map(m=>{const t=tot(m);return `<div class="cmp"><span>${MN[+m.slice(5)-1].slice(0,3)} ${m.slice(2,4)}</span><span><div class="rail"><i style="width:${t.inc/mx*100}%;background:var(--s)"></i></div><div class="rail"><i style="width:${t.out/mx*100}%;background:var(--acc)"></i></div></span><span class="num mute" style="font-size:13px">${lek(t.inc)}<br>${lek(t.out)}</span></div>`}).join('')+`<div class="mute" style="margin-top:6px"><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--s)"></span> hynë · <span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--acc)"></span> dolën</div>`;
 }
+function renderCats(mv){const pp=people();$('#catWho').innerHTML=[['all','Të dy'],...pp.map(p=>[p.id,f1(p.name)])].map(([k,v])=>`<button type="button" data-cw="${esc(k)}" class="${catWho===k?'on':''}">${esc(v)}</button>`).join('');
+  const list=mv.filter(m=>catWho==='all'||m.person===catWho),tot=list.reduce((t,m)=>t+m.amount,0),g={};for(const m of list)(g[catOf(m)]=g[catOf(m)]||[]).push(m);
+  const rows=Object.entries(g).map(([c,l])=>({c,l,v:l.reduce((t,m)=>t+m.amount,0)})).sort((a,b)=>b.v-a.v),R=40,C=2*Math.PI*R;let off=0;
+  if(!rows.length){$('#mCat').innerHTML='<p class="mute" style="margin:0">Asnjë shpenzim këtë muaj'+(catWho==='all'?'':' nga '+esc(f1(pName(catWho))))+'.</p>';return}
+  const per=catWho==='all'&&pp.length>1?`<div class="cper">${pp.map(p=>{const v=mv.filter(m=>m.person===p.id).reduce((t,m)=>t+m.amount,0);return `<div><span class="av" style="background:${p.id==='a'?'var(--a)':'var(--m)'};margin:0">${esc(String(p.name).slice(0,1))}</span><div><span>${esc(f1(p.name))}</span><b>${nf(v)}</b></div><em>${tot?Math.round(v/tot*100):0}%</em></div>`}).join('')}</div>`:'';
+  $('#mCat').innerHTML=`<div class="donut"><div class="dz"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${R}" fill="none" stroke="var(--line)" stroke-width="13"/>${rows.map(x=>{const L=x.v/tot*C,o=`<circle cx="50" cy="50" r="${R}" fill="none" stroke="${catColor(x.c)}" stroke-width="13" stroke-dasharray="${Math.max(0,L-(rows.length>1?1.2:0))} ${C}" stroke-dashoffset="${-off}"/>`;off+=L;return o}).join('')}</svg><div><b>${nf(tot)}</b><span>Lek dolën</span></div></div><div class="lg" style="align-self:stretch">${per}${rows.map(x=>`<details class="cat" data-c="${esc(x.c)}"${catOpen.has(x.c)?' open':''}><summary><i style="background:${catColor(x.c)}"></i><span class="n">${esc(x.c)}</span><span class="cn">${x.l.length}</span><b>${nf(x.v)}</b><em>${Math.round(x.v/tot*100)}%</em></summary><div class="crail"><i style="width:${x.v/tot*100}%;background:${catColor(x.c)}"></i></div>${x.l.sort((a,b)=>b.date.localeCompare(a.date)).map(m=>`<div class="hrow"><div class="d"><b>${esc(m.note||accName(m.account))}</b><span>${dShort(m.date)} · ${esc(f1(pName(m.person)))} · ${esc(accName(m.account))}</span></div><div class="v"><b>${nf(m.amount)}</b></div><button type="button" class="x" data-ed="moves|${esc(m.id)}">Ndrysho</button></div>`).join('')}</details>`).join('')}</div></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cw]');if(b){catWho=b.dataset.cw;renderMonths()}});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.cat')){d.open?catOpen.add(d.dataset.c):catOpen.delete(d.dataset.c)}},true);
 function renderIncome(){
   const pp=people();
   {const bm=localStorage.getItem('balMode')||'cards';$('#balances').hidden=bm!=='cards';$('#balList').hidden=bm!=='list';document.querySelectorAll('#balMode button').forEach(x=>x.classList.toggle('on',x.dataset.bm===bm));
@@ -609,7 +637,7 @@ function renderIncome(){
   $('#balances').innerHTML=allAcc().map(a=>`<div class="card acard" data-acc="${esc(a.id)}" tabindex="0" role="button"><div style="display:flex;gap:8px;align-items:center"><span style="width:12px;height:12px;border-radius:3px;background:${accColor(a.id)}"></span><strong>${esc(a.name)}</strong></div><div class="mute">${a.fixed?'Fikse · e përbashkët':isShared(a.id)?'E përbashkët':'Personale'}${bankOf(a.id)?' · '+esc(bankOf(a.id)):''}</div>
    <div class="big" style="font-size:28px;margin-top:6px">${lek(balance(a.id,pp.map(p=>p.id)))}</div>${opening(a.id)?`<div class="row"><span class="mute">Gjendja hapëse</span><span class="num">${lek(opening(a.id))}</span></div>`:''}${isShared(a.id)?pp.map(p=>`<div class="row"><span class="mute">Kontributi i ${esc(p.name)}</span><span class="num">${lek(contrib(a.id,p.id))}</span></div>`).join('')+`<div class="row"><span class="mute">Shpenzuar nga kutia</span><span class="num">${lek(S.moves.filter(m=>m.account===a.id).reduce((s,m)=>s+m.amount,0))}</span></div>`:pp.map(p=>`<div class="row"><span class="mute">${esc(p.name)}</span><span class="num">${lek(balance(a.id,[p.id]))}</span></div>`).join('')}<div class="more">Shiko historinë</div></div>`).join('');renderSal();renderFxPay();if(sheetAcc&&$('#sheet').open)accSheet(sheetAcc);
   const ev=[...S.incomes.map(i=>({...i,t:'in'})),...S.moves.map(m=>({...m,t:'out'}))].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30);
-  $('#log').innerHTML=ev.length?ev.map(e=>`<div class="row"><span>${esc(e.date)} · ${esc(pName(e.person))} · ${e.t==='in'?esc(KINDS[e.kind||'rroge']):esc(accName(e.account))}${e.note?' · '+esc(e.note):''}</span><span class="num ${e.t==='in'?'ok':''}">${e.t==='in'?'+':'−'}${lek(e.amount)} <button class="x" data-ed="${e.t==='in'?'incomes':'moves'}|${esc(e.id)}">Ndrysho</button><button class="x" data-del="${e.t==='in'?'incomes':'moves'}|${esc(e.id)}" aria-label="Fshi">Fshi</button></span></div>`).join(''):'<span class="mute">Asgjë ende.</span>';
+  $('#log').innerHTML=ev.length?ev.map(e=>`<div class="row"><span>${esc(e.date)} · ${esc(pName(e.person))} · ${e.t==='in'?esc(KINDS[e.kind||'rroge']):esc(accName(e.account))}${e.note?' · '+esc(e.note):''}${e.t==='out'&&e.cat?` <span class="own" style="margin:0;color:var(--mute);background:var(--bg)">${esc(e.cat)}</span>`:''}</span><span class="num ${e.t==='in'?'ok':''}">${e.t==='in'?'+':'−'}${lek(e.amount)} <button class="x" data-ed="${e.t==='in'?'incomes':'moves'}|${esc(e.id)}">Ndrysho</button><button class="x" data-del="${e.t==='in'?'incomes':'moves'}|${esc(e.id)}" aria-label="Fshi">Fshi</button></span></div>`).join(''):'<span class="mute">Asgjë ende.</span>';
 }
 function renderPreview(){const a=num($('#incA').value);if(!(a>0&&accounts().length)){$('#incPrev').innerHTML='';return}
   const pid=$('#incP').value,d=$('#incD').value;const m=monthSplits([...inMonth(d.slice(0,7),editInc),{id:'_new',person:pid,amount:a,date:d,...($('#incK').value!=='rroge'?{kind:$('#incK').value,to:$('#incTo').value||undefined}:{})}]);const xk=$('#incK').value!=='rroge';
@@ -670,8 +698,8 @@ $('#fInc').onsubmit=e=>{e.preventDefault();if(!need())return;const amount=num($(
   saveIncome(rec);if(was&&was.date.slice(0,7)!==ym)resplit(was.date.slice(0,7),inMonth(was.date.slice(0,7),id));resetInc()};
 function syncInc(){const x=$('#incK').value!=='rroge';$('#incToL').hidden=!x;$('#incN').placeholder=x?'Nga kush, për çfarë…':'Rroga e muajit…'}
 function resetInc(){editInc=null;$('#incK').value='rroge';$('#incTo').value='';syncInc();$('#incA').value='';$('#incN').value='';$('#incBtn').textContent='Ndaje dhe ruaje';$('#incCancel').hidden=true;renderPreview()}
-function syncMv(){const sh=isShared($('#mvAcc').value);$('#mvPL').hidden=sh;$('#mvSh').hidden=!sh}
-function resetMove(){editMove=null;$('#mvA').value='';$('#mvN').value='';$('#mvBtn').textContent='Zbrit nga llogaria';$('#mvCancel').hidden=true}
+function syncMv(){const sh=isShared($('#mvAcc').value);$('#mvSh').hidden=!sh;const nw=$('#mvC').value==='__new';$('#mvCNL').hidden=!nw;$('#mvNL').style.gridColumn=nw?'1 / -1':''}
+function resetMove(){editMove=null;$('#mvC').value='';$('#mvCN').value='';syncMv();$('#mvA').value='';$('#mvN').value='';$('#mvBtn').textContent='Zbrit nga llogaria';$('#mvCancel').hidden=true}
 $('#incCancel').onclick=resetInc;$('#mvCancel').onclick=resetMove;
 $('#mSel').onchange=e=>{mSel=e.target.value;renderMonths()};
 $('#pplEdit').addEventListener('click',e=>{const i=e.target.dataset.unbind;if(i==null)return;delete pplDraft[i].uid;setDirty('ppl',1);drawPpl()});
@@ -679,7 +707,9 @@ $('#wipe').onclick=async e=>{if(!need())return;const b=e.currentTarget;if(!b.dat
   delete b.dataset.sure;b.disabled=true;let n=0;for(const c of ['incomes','moves','checkins','goals'])for(const d of [...S[c]]){b.textContent='Po fshij… '+(++n);await del(c,d.id)}
   b.disabled=false;b.textContent='Fshi të gjitha të dhënat';flash('U fshinë '+n+' shënime. Tani futni të dhënat tuaja reale.')};
 $('#fMove').onsubmit=e=>{e.preventDefault();if(!need())return;const amount=num($('#mvA').value);if(!(amount>0))return;const id=editMove||uid();
-  const acc=$('#mvAcc').value,was=S.moves.find(m=>m.id===id);put('moves',id,{id,person:isShared(acc)?(was?.person||me):$('#mvP').value,account:acc,amount,date:$('#mvD').value,note:$('#mvN').value.trim()});resetMove()};
+  const acc=$('#mvAcc').value,was=S.moves.find(m=>m.id===id);let cat=$('#mvC').value;if(cat==='__new'){cat=$('#mvCN').value.trim().slice(0,30);if(!cat){$('#mvCN').focus();return}const ex=cats().find(c=>c.toLowerCase()===cat.toLowerCase());if(ex)cat=ex;else saveConfig({...S.config,cats:[...cats(),cat]})}
+  put('moves',id,{id,person:$('#mvP').value||was?.person||me,account:acc,amount,date:$('#mvD').value,note:$('#mvN').value.trim(),...(cat?{cat}:{})});resetMove()};
+$('#mvC').onchange=()=>{syncMv();if($('#mvC').value==='__new')$('#mvCN').focus()};
 $('#gK').onchange=()=>{const h=$('#gK').value==='habit';$('#gHabit').hidden=!h;$('#gMoney').hidden=h;$('#gMrow').hidden=h;$('#gPlan').hidden=h;renderPlan()};
 const MNP=['Jan','Shk','Mar','Pri','Maj','Qer','Kor','Gus','Sht','Tet','Nën','Dhj'];
 /* ---------- fixed costs: pay with one tap ---------- */
@@ -715,7 +745,7 @@ document.addEventListener('submit',e=>{if(e.target.id!=='fSal')return;e.preventD
 /* ---------- account history ---------- */
 function accEntries(acc){const sh=isShared(acc),ev=[];
   for(const i of S.incomes){const v=i.split?.[acc]||0;if(v)ev.push({date:i.date,v,who:i.person,label:i.note||KINDS[i.kind||'rroge'],t:'in'})}
-  for(const m of S.moves)if(m.account===acc)ev.push({date:m.date,v:-m.amount,who:m.person,label:m.note||'Shpenzim',t:'out',id:m.id});
+  for(const m of S.moves)if(m.account===acc)ev.push({date:m.date,v:-m.amount,who:m.person,label:m.note||m.cat||'Shpenzim',t:'out',id:m.id});
   ev.sort((a,b)=>String(a.date).localeCompare(String(b.date))||(a.t==='in'?-1:1));let run=opening(acc);for(const e of ev){run+=e.v;e.run=run}return ev}
 function accSheet(acc){const a=allAcc().find(x=>x.id===acc);if(!a){closeSheet();return}sheetAcc=acc;const ev=accEntries(acc),op=opening(acc),bal=ev.length?ev[ev.length-1].run:op;
   const tin=ev.filter(e=>e.v>0).reduce((s,e)=>s+e.v,0),tout=Math.abs(ev.filter(e=>e.v<0).reduce((s,e)=>s+e.v,0));
@@ -784,9 +814,9 @@ $('#pplSave').onclick=()=>{if(!need())return;saveConfig({...S.config,people:pplD
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
   if(t.dataset.go){show('hyrje');const f=$('#'+t.dataset.go);f.closest('details').open=true;f.scrollIntoView({block:'center'});f.querySelector('input.money')?.focus();return}
   if(t.dataset.claim){claim(t.dataset.claim);return}
-  if(t.dataset.ed){const [c,id]=t.dataset.ed.split('|');const x=S[c].find(v=>v.id===id);if(!x)return;
+  if(t.dataset.ed){const [c,id]=t.dataset.ed.split('|');const x=S[c].find(v=>v.id===id);if(!x)return;show('hyrje');
     if(c==='incomes'){editInc=id;$('#incP').value=x.person;$('#incA').value=fm(x.amount);$('#incD').value=x.date;$('#incN').value=x.note||'';$('#incK').value=x.kind||'rroge';$('#incTo').value=x.to||'';syncInc();$('#incBtn').textContent='Ruaj ndryshimin';$('#incCancel').hidden=false;$('#fInc').closest('details').open=true;$('#fInc').scrollIntoView({block:'center'});renderPreview()}
-    else{editMove=id;$('#mvP').value=x.person;$('#mvAcc').value=x.account;$('#mvA').value=fm(x.amount);$('#mvD').value=x.date;$('#mvN').value=x.note||'';$('#mvBtn').textContent='Ruaj ndryshimin';$('#mvCancel').hidden=false;syncMv();$('#fMove').closest('details').open=true;$('#fMove').scrollIntoView({block:'center'})}
+    else{editMove=id;$('#mvP').value=x.person;$('#mvAcc').value=x.account;$('#mvC').value=x.cat&&cats().includes(x.cat)?x.cat:'';$('#mvA').value=fm(x.amount);$('#mvD').value=x.date;$('#mvN').value=x.note||'';$('#mvBtn').textContent='Ruaj ndryshimin';$('#mvCancel').hidden=false;syncMv();$('#fMove').closest('details').open=true;$('#fMove').scrollIntoView({block:'center'})}
     return}
   if(t.dataset.ck){if(!need())return;const [g,p,d]=t.dataset.ck.split('|');const id=g+'_'+p+'_'+d;S.checkins.some(c=>c.id===id)?del('checkins',id):put('checkins',id,{id,goal:g,person:p,date:d})}
   if(t.dataset.del){if(!need())return;const [c,id]=t.dataset.del.split('|');if(t.dataset.sure){const inc=c==='incomes'&&S.incomes.find(i=>i.id===id);del(c,id);if(inc){const ym=String(inc.date).slice(0,7);resplit(ym,inMonth(ym,id))}}else{t.dataset.sure=1;t.textContent='Sigurt?';setTimeout(()=>{delete t.dataset.sure;t.textContent='Fshi'},3000)}}
