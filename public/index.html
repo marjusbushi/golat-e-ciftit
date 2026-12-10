@@ -646,7 +646,7 @@ const rows=snap=>snap.docs.map(d=>({id:d.id,...d.data()}));
 const B=window.Backend;let started=null,pendingMail='';
 function gate(html){document.body.classList.add('gated');$('#pgTitle').textContent='Golat e çiftit';$('#pgSub').textContent='Plani ynë';$('#gate').hidden=false;$('#gate').innerHTML=html}
 function gateErr(e){const el=$('#gate .err');if(el)el.textContent=e.message||String(e)}
-function loginView(){gate(`<form class="card" data-g="send"><h2>Hyr me email</h2><p class="mute" style="margin-top:0">Të dërgojmë një kod 6-shifror. Nuk ka fjalëkalim.</p><label>Email<input name="email" type="email" required autocomplete="email" value="${esc(pendingMail)}"></label><p class="err"></p><button class="b">Dërgo kodin</button></form>`)}
+function loginView(){gate(`<form class="card" data-g="send"><h2>Hyr me email</h2><p class="mute" style="margin-top:0">Të dërgojmë një kod me email. Nuk ka fjalëkalim.</p><label>Email<input name="email" type="email" required autocomplete="email" value="${esc(pendingMail)}"></label><p class="err"></p><button class="b">Dërgo kodin</button></form>`)}
 function codeView(){gate(`<form class="card" data-g="verify"><h2>Shkruaj kodin</h2><p class="mute" style="margin-top:0">E dërguam te ${esc(pendingMail)}. Mund të shtypësh edhe lidhjen në email.</p><label>Kodi<input name="code" inputmode="numeric" autocomplete="one-time-code" required pattern="[0-9]{6,8}"></label><p class="err"></p><div class="quick"><button class="b">Hyr</button><button type="button" class="b g" data-g="back">Ndrysho emailin</button></div></form>`)}
 function joinView(mail){gate(`<form class="card" data-g="create"><h2>Krijo familjen</h2><p class="mute" style="margin-top:0">Për të parin nga ju të dy. Pastaj i jep partnerit kodin e ftesës.</p><div class="two"><label>Emri yt<input name="me" required></label><label>Emri i partnerit<input name="partner" required></label></div><p class="err"></p><button class="b">Krijo</button></form>
   <form class="card" data-g="join"><h2>Bashkohu me kod</h2><p class="mute" style="margin-top:0">Nëse partneri e ka krijuar tashmë familjen, kodin e gjen te Rregullat.</p><label>Kodi i ftesës<input name="code" required autocapitalize="none" autocomplete="off"></label><p class="err"></p><button class="b">Bashkohu</button></form>
@@ -668,7 +668,7 @@ async function route(){
   catch(e){gate(`<div class="card"><h2>Nuk u lidh</h2><p class="err">${esc(e.message||e)}</p><button class="b" data-g="retry">Provo sërish</button></div>`)}}
 $('#gate').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,k=f.dataset.g,v=n=>f.elements[n].value.trim();const btn=f.querySelector('button.b');btn.disabled=true;
   try{if(k==='send'){pendingMail=v('email');await B.sendCode(pendingMail);codeView()}
-    else if(k==='verify'){await B.verify(pendingMail,v('code'));await route()}
+    else if(k==='verify'){await B.verify(pendingMail,String(v('code')).replace(/\D/g,''));await route()}
     else if(k==='create'){await B.create(v('me'),v('partner'));await route()}
     else if(k==='join'){await B.join(v('code'));await route()}}
   catch(err){const el=f.querySelector('.err');if(el)el.textContent=err.message||String(err)}
