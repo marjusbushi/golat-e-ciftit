@@ -30,6 +30,7 @@ nav{display:flex;gap:4px;overflow-x:auto;padding:14px max(5vw,16px) 0;border-bot
 nav button{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;font:600 16px Figtree,sans-serif;color:var(--mute);cursor:pointer;min-height:44px}
 nav button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
 main{padding:20px max(5vw,16px) 60px;max-width:1240px}
+.grid.stack{grid-template-columns:minmax(0,1fr)}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 .card{background:var(--card);border-radius:14px;padding:16px}
 .big{font-size:clamp(28px,6vw,44px);font-weight:800;line-height:1.05;white-space:nowrap}
@@ -123,7 +124,7 @@ body.gated header .who,body.gated nav,body.gated main{display:none}
   </section>
 
   <section id="v-hyrje" hidden>
-    <div class="grid">
+    <div class="grid stack">
       <details class="card"><summary><span>Shto një të ardhur</span></summary>
         <form id="fInc">
           <div class="two">
@@ -141,14 +142,15 @@ body.gated header .who,body.gated nav,body.gated main{display:none}
       <details class="card"><summary><span>Shto një shpenzim</span></summary>
         <form id="fMove">
           <div class="two">
-            <label>Kush (për llogaritë personale)<select id="mvP"></select></label>
-            <label>Llogaria<select id="mvAcc"></select></label>
+            <label>Nga cila llogari<select id="mvAcc"></select></label>
+            <label id="mvPL">E kujt (llogari personale)<select id="mvP"></select></label>
+            <div id="mvSh" class="mute" style="align-self:end;padding-bottom:12px" hidden>Shpenzim i përbashkët. Zbritet nga kutia e të dyve.</div>
           </div>
           <div class="two">
             <label>Shuma (Lek)<input id="mvA" type="number" min="1" step="1" required inputmode="numeric"></label>
             <label>Data<input id="mvD" type="date" required></label>
           </div>
-          <label>Për çfarë<input id="mvN" placeholder="Pushime, qera…"></label>
+          <label>Për çfarë<input id="mvN" placeholder="Udhëtim, pushime, investim, qera…"></label>
           <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="b" id="mvBtn">Zbrit nga llogaria</button><button type="button" class="b g" id="mvCancel" hidden>Anulo</button></div>
         </form>
       </details>
@@ -171,7 +173,7 @@ body.gated header .who,body.gated nav,body.gated main{display:none}
   </section>
 
   <section id="v-gola" hidden>
-    <div class="grid">
+    <div class="grid stack">
       <details class="card"><summary><span id="gTitle">Gol i ri</span></summary>
         <form id="fGoal">
           <label>Emri<input id="gN" required placeholder="Kursim për shtëpinë, Palestër…"></label>
@@ -199,7 +201,7 @@ body.gated header .who,body.gated nav,body.gated main{display:none}
   </section>
 
   <section id="v-rregulla" hidden>
-    <div class="grid">
+    <div class="grid stack">
       <div class="card">
         <h2>1. Shpenzimet fikse</h2>
         <p class="mute" style="margin-top:0">Shuma të caktuara çdo muaj. Dalin të parat nga e ardhura. "Sipas kontributit" do të thotë që secili paguan në raport me të ardhurat reale që ka futur atë muaj. Para se të hyjë rroga e tjetrit, përdoret rroga e deklaruar si vlerësim.</p>
@@ -292,7 +294,9 @@ function resplit(ym,list){const {splits}=monthSplits(list);for(const i of list){
 function owners(o){return o==='shared'?people().map(p=>p.id):[o]}
 function isShared(acc){if(String(acc).startsWith('fx_'))return true;return !!accounts().find(a=>a.id===acc)?.shared}
 function contrib(acc,pid){return S.incomes.filter(i=>i.person===pid).reduce((s,i)=>s+(i.split?.[acc]||0),0)}
-function balance(acc,ownerList,from){let t=0;if(isShared(acc))ownerList=people().map(p=>p.id);
+function opening(acc,ownerList){const a=accounts().find(x=>x.id===acc);if(!a)return 0;if(a.shared)return +a.open||0;return (ownerList||people().map(p=>p.id)).reduce((s,p)=>s+(+(a.openBy||{})[p]||0),0)}
+const bankOf=id=>accounts().find(x=>x.id===id)?.bank||'';
+function balance(acc,ownerList,from){let t=0;if(isShared(acc))ownerList=people().map(p=>p.id);if(!from)t+=opening(acc,ownerList);
   for(const i of S.incomes){if(!ownerList.includes(i.person))continue;if(from&&i.date<from)continue;t+=(i.split?.[acc]||0)}
   for(const m of S.moves){if(m.account!==acc||!ownerList.includes(m.person))continue;if(from&&m.date<from)continue;t-=m.amount}
   return t}
@@ -309,6 +313,7 @@ function render(){
   for(const s of ['#incP','#mvP'])if(document.activeElement!==$(s)){const v=$(s).value;$(s).innerHTML=pOpts;if((editInc||editMove)&&v)$(s).value=v}
   const opt=l=>l.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}${a.fixed?' (fikse)':''}</option>`).join('');
   for(const [s,l] of [['#mvAcc',allAcc()],['#gA',accounts()]]){const v=$(s).value;$(s).innerHTML=opt(l);if(v)$(s).value=v}
+  syncMv();
   if(!editingGoal){const v=$('#gO').value;$('#gO').innerHTML=`<option value="shared">Të përbashkët</option>`+pp.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');if(v)$('#gO').value=v}
   renderSummary();renderGoals();renderIncome();renderMonths();renderRules();renderPreview();
 }
@@ -407,12 +412,12 @@ function renderMonths(){
 function renderIncome(){
   const pp=people();
   {const bm=localStorage.getItem('balMode')||'cards';$('#balances').hidden=bm!=='cards';$('#balList').hidden=bm!=='list';document.querySelectorAll('#balMode button').forEach(x=>x.classList.toggle('on',x.dataset.bm===bm));
-   const all=pp.map(p=>p.id),sp=id=>S.moves.filter(m=>m.account===id).reduce((s,m)=>s+m.amount,0);let tc={},ts=0,tb=0;
-   const body=allAcc().map(a=>{const sh=isShared(a.id),o=sp(a.id),bal=balance(a.id,all);ts+=o;tb+=bal;
-     return `<tr><td><span class="dot" style="background:${accColor(a.id)}"></span><strong>${esc(a.name)}</strong><div class="mute" style="font-size:13px">${a.fixed?'Fikse':sh?'E përbashkët':'Personale'}</div></td>${pp.map(p=>{const c=contrib(a.id,p.id);tc[p.id]=(tc[p.id]||0)+c;return `<td class="pc">${nf(c)}</td>`}).join('')}<td>${nf(o)}</td><td><strong>${nf(bal)}</strong></td></tr>`}).join('');
-   $('#balList').innerHTML=`<table id="bTab"><thead><tr><th>Llogaria</th>${pp.map(p=>`<th class="pc">Futi ${esc(String(p.name).split(' ')[0])}</th>`).join('')}<th>Shpenzuar</th><th>Gjendja (Lek)</th></tr></thead><tbody>${body}<tr><td>Gjithsej</td>${pp.map(p=>`<td class="pc">${nf(tc[p.id]||0)}</td>`).join('')}<td>${nf(ts)}</td><td>${nf(tb)}</td></tr></tbody></table>`}
-  $('#balances').innerHTML=allAcc().map(a=>`<div class="card"><div style="display:flex;gap:8px;align-items:center"><span style="width:12px;height:12px;border-radius:3px;background:${accColor(a.id)}"></span><strong>${esc(a.name)}</strong></div><div class="mute">${a.fixed?'Fikse · e përbashkët':isShared(a.id)?'E përbashkët':'Personale'}</div>
-   <div class="big" style="font-size:28px;margin-top:6px">${lek(balance(a.id,pp.map(p=>p.id)))}</div>${isShared(a.id)?pp.map(p=>`<div class="row"><span class="mute">Kontributi i ${esc(p.name)}</span><span class="num">${lek(contrib(a.id,p.id))}</span></div>`).join('')+`<div class="row"><span class="mute">Shpenzuar nga kutia</span><span class="num">${lek(S.moves.filter(m=>m.account===a.id).reduce((s,m)=>s+m.amount,0))}</span></div>`:pp.map(p=>`<div class="row"><span class="mute">${esc(p.name)}</span><span class="num">${lek(balance(a.id,[p.id]))}</span></div>`).join('')}</div>`).join('');
+   const all=pp.map(p=>p.id),sp=id=>S.moves.filter(m=>m.account===id).reduce((s,m)=>s+m.amount,0);let tc={},ts=0,tb=0,to=0;
+   const body=allAcc().map(a=>{const sh=isShared(a.id),o=sp(a.id),bal=balance(a.id,all),op=opening(a.id,all);ts+=o;tb+=bal;to+=op;
+     return `<tr><td><span class="dot" style="background:${accColor(a.id)}"></span><strong>${esc(a.name)}</strong><div class="mute" style="font-size:13px">${a.fixed?'Fikse':sh?'E përbashkët':'Personale'}${bankOf(a.id)?' · '+esc(bankOf(a.id)):''}</div></td><td class="pc">${nf(op)}</td>${pp.map(p=>{const c=contrib(a.id,p.id);tc[p.id]=(tc[p.id]||0)+c;return `<td class="pc">${nf(c)}</td>`}).join('')}<td>${nf(o)}</td><td><strong>${nf(bal)}</strong></td></tr>`}).join('');
+   $('#balList').innerHTML=`<table id="bTab"><thead><tr><th>Llogaria</th><th class="pc">Hapëse</th>${pp.map(p=>`<th class="pc">Futi ${esc(String(p.name).split(' ')[0])}</th>`).join('')}<th>Shpenzuar</th><th>Gjendja (Lek)</th></tr></thead><tbody>${body}<tr><td>Gjithsej</td><td class="pc">${nf(to)}</td>${pp.map(p=>`<td class="pc">${nf(tc[p.id]||0)}</td>`).join('')}<td>${nf(ts)}</td><td>${nf(tb)}</td></tr></tbody></table>`}
+  $('#balances').innerHTML=allAcc().map(a=>`<div class="card"><div style="display:flex;gap:8px;align-items:center"><span style="width:12px;height:12px;border-radius:3px;background:${accColor(a.id)}"></span><strong>${esc(a.name)}</strong></div><div class="mute">${a.fixed?'Fikse · e përbashkët':isShared(a.id)?'E përbashkët':'Personale'}${bankOf(a.id)?' · '+esc(bankOf(a.id)):''}</div>
+   <div class="big" style="font-size:28px;margin-top:6px">${lek(balance(a.id,pp.map(p=>p.id)))}</div>${opening(a.id)?`<div class="row"><span class="mute">Gjendja hapëse</span><span class="num">${lek(opening(a.id))}</span></div>`:''}${isShared(a.id)?pp.map(p=>`<div class="row"><span class="mute">Kontributi i ${esc(p.name)}</span><span class="num">${lek(contrib(a.id,p.id))}</span></div>`).join('')+`<div class="row"><span class="mute">Shpenzuar nga kutia</span><span class="num">${lek(S.moves.filter(m=>m.account===a.id).reduce((s,m)=>s+m.amount,0))}</span></div>`:pp.map(p=>`<div class="row"><span class="mute">${esc(p.name)}</span><span class="num">${lek(balance(a.id,[p.id]))}</span></div>`).join('')}</div>`).join('');
   const ev=[...S.incomes.map(i=>({...i,t:'in'})),...S.moves.map(m=>({...m,t:'out'}))].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30);
   $('#log').innerHTML=ev.length?ev.map(e=>`<div class="row"><span>${esc(e.date)} · ${esc(pName(e.person))} · ${e.t==='in'?'E ardhur':esc(accName(e.account))}${e.note?' · '+esc(e.note):''}</span><span class="num ${e.t==='in'?'ok':''}">${e.t==='in'?'+':'−'}${lek(e.amount)} <button class="x" data-ed="${e.t==='in'?'incomes':'moves'}|${esc(e.id)}">Ndrysho</button><button class="x" data-del="${e.t==='in'?'incomes':'moves'}|${esc(e.id)}" aria-label="Fshi">Fshi</button></span></div>`).join(''):'<span class="mute">Asgjë ende.</span>';
 }
@@ -433,7 +438,7 @@ function renderRules(){
   drawAcc();drawPpl();drawFx();
 }
 function drawAcc(){
-  $('#accEdit').innerHTML=accDraft.map((a,i)=>`<div class="two" style="grid-template-columns:minmax(0,1fr) 90px auto;align-items:end;margin-bottom:8px"><label>Llogaria<input data-ai="${i}" data-f="name" value="${esc(a.name)}"></label><label>%<input data-ai="${i}" data-f="pct" type="number" min="0" max="100" step="0.5" value="${esc(a.pct)}"></label><button class="x" data-arm="${i}" type="button">Hiq</button></div><label style="display:flex;gap:8px;align-items:center;margin:-2px 0 14px;color:var(--ink)"><input type="checkbox" data-ai="${i}" data-f="shared" style="width:22px;min-height:22px"${a.shared?' checked':''}> E përbashkët (kuti e të dyve)</label>`).join('');
+  $('#accEdit').innerHTML=accDraft.map((a,i)=>`<div class="two" style="grid-template-columns:minmax(0,1fr) 90px auto;align-items:end;margin-bottom:8px"><label>Llogaria<input data-ai="${i}" data-f="name" value="${esc(a.name)}"></label><label>%<input data-ai="${i}" data-f="pct" type="number" min="0" max="100" step="0.5" value="${esc(a.pct)}"></label><button class="x" data-arm="${i}" type="button">Hiq</button></div><label style="display:flex;gap:8px;align-items:center;margin:-2px 0 14px;color:var(--ink)"><input type="checkbox" data-ai="${i}" data-f="shared" style="width:22px;min-height:22px"${a.shared?' checked':''}> E përbashkët (kuti e të dyve)</label><div class="two" style="margin:-6px 0 18px"><label>Ku mbahet (banka)<input data-ai="${i}" data-f="bank" value="${esc(a.bank||'')}" placeholder="Credins, Raiffeisen, cash…"></label>${a.shared?`<label>Gjendja hapëse (Lek)<input data-ai="${i}" data-f="open" type="number" min="0" step="1" inputmode="numeric" value="${esc(a.open||'')}" placeholder="0"></label>`:people().map(p=>`<label>Gjendja hapëse, ${esc(String(p.name).split(' ')[0])} (Lek)<input data-ai="${i}" data-f="ob_${p.id}" type="number" min="0" step="1" inputmode="numeric" value="${esc((a.openBy||{})[p.id]||'')}" placeholder="0"></label>`).join('')}</div>`).join('');
   const sum=accDraft.reduce((s,a)=>s+(+a.pct||0),0);$('#accMsg').innerHTML=`Totali: <span class="${Math.abs(sum-100)<.01?'ok':'warn'}">${sum}%</span>`;
   $('#yearly').innerHTML=people().map(p=>{const fr=freeOf(p);return `<div class="row"><strong>${esc(p.name)}</strong><span class="num">${lek(p.income)}/muaj</span></div>`+fixed().map(f=>`<div class="row"><span class="mute">${esc(f.name)} · fikse</span><span class="num">${lek(fixedShare(f,p.id))}</span></div>`).join('')+`<div class="row"><span>Mbetet për buxhete</span><span class="num">${lek(fr)}</span></div>`+accounts().map(a=>`<div class="row"><span class="mute">${esc(a.name)} · ${esc(a.pct)}%</span><span class="num">${lek(fr*a.pct/100)}/muaj<br><span class="mute">${lek(fr*a.pct/100*12)}/vit</span></span></div>`).join('')}).join('<div style="height:16px"></div>');
 }
@@ -446,7 +451,7 @@ $('#fxEdit').onclick=e=>{const i=e.target.dataset.frm;if(i==null)return;fxDraft.
 $('#fxAdd').onclick=()=>{fxDraft.push({id:uid(),name:'Shpenzim i ri',amount:0,mode:'prop'});drawFx()};
 $('#fxSave').onclick=()=>{if(!need())return;saveConfig({...S.config,fixed:fxDraft.map(f=>({id:f.id,name:String(f.name).trim()||'Fiks',amount:+f.amount||0,mode:f.mode||'prop'}))});flash('Fikset u ruajtën. Vlejnë për të ardhurat e reja.')};
 function drawPpl(){$('#pplEdit').innerHTML=pplDraft.map((p,i)=>`<div class="two" style="margin-bottom:8px"><label>Emri<input data-pi="${i}" data-f="name" value="${esc(p.name)}"></label><label>Të ardhura mujore (Lek)<input data-pi="${i}" data-f="income" type="number" min="0" value="${esc(p.income)}"></label></div>`).map((h,i)=>h+`<div class="mute" style="margin:-4px 0 12px">${pplDraft[i].uid?(pplDraft[i].uid===myUid?'Lidhur me hyrjen tënde':'Lidhur me një hyrje tjetër')+` · <button class="x" type="button" data-unbind="${i}">Liro</button>`:'Ende pa hyrje të lidhur'}</div>`).join('')}
-$('#accEdit').oninput=e=>{const i=e.target.dataset.ai;if(i==null)return;const f=e.target.dataset.f;accDraft[i][f]=f==='shared'?e.target.checked:f==='pct'?+e.target.value:e.target.value;const sum=accDraft.reduce((s,a)=>s+(+a.pct||0),0);$('#accMsg').innerHTML=`Totali: <span class="${Math.abs(sum-100)<.01?'ok':'warn'}">${sum}%</span>`};
+$('#accEdit').oninput=e=>{const i=e.target.dataset.ai;if(i==null)return;const f=e.target.dataset.f;if(f.startsWith('ob_')){accDraft[i].openBy={...(accDraft[i].openBy||{}),[f.slice(3)]:+e.target.value||0}}else accDraft[i][f]=f==='shared'?e.target.checked:(f==='pct'||f==='open')?+e.target.value:e.target.value;if(f==='shared'){drawAcc();return}const sum=accDraft.reduce((s,a)=>s+(+a.pct||0),0);$('#accMsg').innerHTML=`Totali: <span class="${Math.abs(sum-100)<.01?'ok':'warn'}">${sum}%</span>`};
 $('#accEdit').onclick=e=>{const i=e.target.dataset.arm;if(i==null)return;accDraft.splice(+i,1);drawAcc()};
 $('#accAdd').onclick=()=>{accDraft.push({id:uid(),name:'Llogari e re',pct:0});drawAcc()};
 $('#pplEdit').oninput=e=>{const i=e.target.dataset.pi;if(i==null)return;const f=e.target.dataset.f;pplDraft[i][f]=f==='income'?+e.target.value:e.target.value};
@@ -467,6 +472,7 @@ $('#fInc').onsubmit=e=>{e.preventDefault();if(!need())return;const amount=+$('#i
   const id=editInc||uid(),d=$('#incD').value,ym=d.slice(0,7);const was=S.incomes.find(i=>i.id===id);const rec={id,person:$('#incP').value,amount,date:d,note:$('#incN').value.trim()};const list=[...inMonth(ym,id),rec];const m=monthSplits(list);
   put('incomes',id,{...rec,split:m.splits[id]});resplit(ym,list.filter(i=>i.id!==id).length?list:[]);if(was&&was.date.slice(0,7)!==ym)resplit(was.date.slice(0,7),inMonth(was.date.slice(0,7),id));resetInc()};
 function resetInc(){editInc=null;$('#incA').value='';$('#incN').value='';$('#incBtn').textContent='Ndaje dhe ruaje';$('#incCancel').hidden=true;renderPreview()}
+function syncMv(){const sh=isShared($('#mvAcc').value);$('#mvPL').hidden=sh;$('#mvSh').hidden=!sh}
 function resetMove(){editMove=null;$('#mvA').value='';$('#mvN').value='';$('#mvBtn').textContent='Zbrit nga llogaria';$('#mvCancel').hidden=true}
 $('#incCancel').onclick=resetInc;$('#mvCancel').onclick=resetMove;
 $('#mSel').onchange=e=>{mSel=e.target.value;renderMonths()};
@@ -475,7 +481,7 @@ $('#wipe').onclick=async e=>{if(!need())return;const b=e.currentTarget;if(!b.dat
   delete b.dataset.sure;b.disabled=true;let n=0;for(const c of ['incomes','moves','checkins','goals'])for(const d of [...S[c]]){b.textContent='Po fshij… '+(++n);await del(c,d.id)}
   b.disabled=false;b.textContent='Fshi të gjitha të dhënat';flash('U fshinë '+n+' shënime. Tani futni të dhënat tuaja reale.')};
 $('#fMove').onsubmit=e=>{e.preventDefault();if(!need())return;const amount=+$('#mvA').value;if(!(amount>0))return;const id=editMove||uid();
-  put('moves',id,{id,person:$('#mvP').value,account:$('#mvAcc').value,amount,date:$('#mvD').value,note:$('#mvN').value.trim()});resetMove()};
+  const acc=$('#mvAcc').value,was=S.moves.find(m=>m.id===id);put('moves',id,{id,person:isShared(acc)?(was?.person||me):$('#mvP').value,account:acc,amount,date:$('#mvD').value,note:$('#mvN').value.trim()});resetMove()};
 $('#gK').onchange=()=>{const h=$('#gK').value==='habit';$('#gHabit').hidden=!h;$('#gMoney').hidden=h};
 $('#fGoal').onsubmit=e=>{e.preventDefault();if(!need())return;const id=editingGoal||uid();const kind=$('#gK').value;
   const g={id,title:$('#gN').value.trim(),owner:$('#gO').value,kind};
@@ -487,7 +493,8 @@ $('#fGoal').onsubmit=e=>{e.preventDefault();if(!need())return;const id=editingGo
 function resetGoal(){editingGoal=null;$('#fGoal').reset();$('#gS').value=today;$('#gTitle').textContent='Gol i ri';$('#fGoal').closest('details').open=false;$('#gCancel').hidden=true;$('#gK').onchange()}
 $('#gCancel').onclick=resetGoal;
 $('#accSave').onclick=()=>{if(!need())return;const sum=accDraft.reduce((s,a)=>s+(+a.pct||0),0);if(Math.abs(sum-100)>.01){flash('Totali duhet të jetë 100%, tani është '+sum+'%.');return}
-  saveConfig({...S.config,accounts:accDraft.map(a=>({shared:!!a.shared,id:a.id,name:String(a.name).trim()||'Llogari',pct:+a.pct}))});flash('Rregullat u ruajtën. Vlejnë për të ardhurat e reja; të vjetrat mbajnë ndarjen e tyre.')};
+  saveConfig({...S.config,accounts:accDraft.map(a=>({shared:!!a.shared,id:a.id,name:String(a.name).trim()||'Llogari',pct:+a.pct,...(String(a.bank||'').trim()?{bank:String(a.bank).trim()}:{}),...(a.shared?(+a.open?{open:+a.open}:{}):(a.openBy&&Object.values(a.openBy).some(v=>+v)?{openBy:a.openBy}:{}))}))});flash('Rregullat u ruajtën. Vlejnë për të ardhurat e reja; të vjetrat mbajnë ndarjen e tyre.')};
+$('#mvAcc').onchange=syncMv;
 $('#balMode').onclick=e=>{const m=e.target.dataset.bm;if(!m)return;localStorage.setItem('balMode',m);renderIncome()};
 $('#pplSave').onclick=()=>{if(!need())return;saveConfig({...S.config,people:pplDraft.map(p=>({id:p.id,name:String(p.name).trim()||p.id,income:+p.income||0,...(p.uid?{uid:p.uid}:{})}))});flash('U ruajt.')};
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
@@ -495,7 +502,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   if(t.dataset.claim){claim(t.dataset.claim);return}
   if(t.dataset.ed){const [c,id]=t.dataset.ed.split('|');const x=S[c].find(v=>v.id===id);if(!x)return;
     if(c==='incomes'){editInc=id;$('#incP').value=x.person;$('#incA').value=x.amount;$('#incD').value=x.date;$('#incN').value=x.note||'';$('#incBtn').textContent='Ruaj ndryshimin';$('#incCancel').hidden=false;$('#fInc').closest('details').open=true;$('#fInc').scrollIntoView({block:'center'});renderPreview()}
-    else{editMove=id;$('#mvP').value=x.person;$('#mvAcc').value=x.account;$('#mvA').value=x.amount;$('#mvD').value=x.date;$('#mvN').value=x.note||'';$('#mvBtn').textContent='Ruaj ndryshimin';$('#mvCancel').hidden=false;$('#fMove').closest('details').open=true;$('#fMove').scrollIntoView({block:'center'})}
+    else{editMove=id;$('#mvP').value=x.person;$('#mvAcc').value=x.account;$('#mvA').value=x.amount;$('#mvD').value=x.date;$('#mvN').value=x.note||'';$('#mvBtn').textContent='Ruaj ndryshimin';$('#mvCancel').hidden=false;syncMv();$('#fMove').closest('details').open=true;$('#fMove').scrollIntoView({block:'center'})}
     return}
   if(t.dataset.ck){if(!need())return;const [g,p,d]=t.dataset.ck.split('|');const id=g+'_'+p+'_'+d;S.checkins.some(c=>c.id===id)?del('checkins',id):put('checkins',id,{id,goal:g,person:p,date:d})}
   if(t.dataset.del){if(!need())return;const [c,id]=t.dataset.del.split('|');if(t.dataset.sure){const inc=c==='incomes'&&S.incomes.find(i=>i.id===id);del(c,id);if(inc){const ym=String(inc.date).slice(0,7);resplit(ym,inMonth(ym,id))}}else{t.dataset.sure=1;t.textContent='Sigurt?';setTimeout(()=>{delete t.dataset.sure;t.textContent='Fshi'},3000)}}
