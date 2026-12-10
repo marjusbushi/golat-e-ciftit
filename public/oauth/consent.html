@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="robots" content="noindex">
+<title>Lejo hyrjen · Golat e çiftit</title>
+<link rel="icon" href="../icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mute:light-dark(#5b6470,#9aa4b0);--line:light-dark(#e4e7eb,#262c35);--card:light-dark(#f6f7f9,#161b22);--p:light-dark(#0f3d2e,#1f7a5a);--bad:#e6261f}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;padding:20px}
+.card{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:18px;font-weight:800}
+.brand img{width:32px;height:32px;border-radius:8px}
+h1{font-size:24px;line-height:1.15;margin:0 0 6px}
+p{margin:0 0 14px}.mute{color:var(--mute)}
+label{display:block;font-size:14px;color:var(--mute);margin:0 0 12px}
+input{display:block;width:100%;margin-top:4px;font:16px Figtree,sans-serif;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.b{display:block;width:100%;font:600 16px Figtree,sans-serif;min-height:46px;padding:0 16px;border-radius:10px;border:0;background:var(--p);color:#fff;cursor:pointer;margin-top:8px}
+.b.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.b:disabled{opacity:.6;cursor:wait}
+ul{margin:0 0 16px;padding-left:20px}li{margin:4px 0}
+.err{color:var(--bad);min-height:1.2em;font-size:14px;margin:6px 0 0}
+.who{font-size:14px;color:var(--mute);margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.who button{background:none;border:0;color:var(--ink);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="brand"><img src="../icon-192.png" alt="">Golat e çiftit</div>
+  <div id="view"><p class="mute">Po ngarkohet…</p></div>
+</main>
+<script src="supabase.js"></script>
+<script src="../config.js"></script>
+<script>
+(function () {
+  const cfg = window.APP_CONFIG;
+  const sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+  const id = new URLSearchParams(location.search).get("authorization_id");
+  const $v = document.getElementById("view");
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const msg = (e) => { const m = (e && e.message) || String(e); return /invalid login/i.test(m) ? "Email ose fjalëkalim i gabuar." : /expired|invalid.*token|otp/i.test(m) ? "Kodi është i gabuar ose ka skaduar." : m; };
+  let mail = "";
+
+  function show(html) { $v.innerHTML = html; const f = $v.querySelector("input"); if (f) f.focus(); }
+  function fail(t) { show(`<h1>Nuk u vazhdua</h1><p class="err">${esc(t)}</p><p class="mute">Kthehu te Claude dhe provo lidhjen sërish.</p>`); }
+
+  function loginView() {
+    show(`<h1>Hyr për të lidhur Claude</h1><p class="mute">Me të njëjtin email dhe fjalëkalim si te aplikacioni.</p>
+      <form id="f"><label>Email<input name="email" type="email" required autocomplete="username" value="${esc(mail)}"></label>
+      <label>Fjalëkalimi<input name="pw" type="password" required autocomplete="current-password"></label>
+      <p class="err"></p><button class="b">Hyr</button><button type="button" class="b g" id="code">Hyr me kod në email</button></form>`);
+    document.getElementById("code").onclick = () => { mail = document.querySelector("[name=email]").value.trim(); codeAsk(); };
+    form(async (f) => { mail = f.email.value.trim(); const { error } = await sb.auth.signInWithPassword({ email: mail, password: f.pw.value }); if (error) throw error; await consent(); });
+  }
+  function codeAsk() {
+    show(`<h1>Hyr me kod</h1><p class="mute">Të dërgojmë një kod me email.</p><form id="f"><label>Email<input name="email" type="email" required autocomplete="email" value="${esc(mail)}"></label><p class="err"></p><button class="b">Dërgo kodin</button><button type="button" class="b g" id="back">Kthehu</button></form>`);
+    document.getElementById("back").onclick = loginView;
+    form(async (f) => { mail = f.email.value.trim(); const { error } = await sb.auth.signInWithOtp({ email: mail, options: { shouldCreateUser: false } }); if (error) throw error; codeView(); });
+  }
+  function codeView() {
+    show(`<h1>Shkruaj kodin</h1><p class="mute">E dërguam te ${esc(mail)}.</p><form id="f"><label>Kodi<input name="code" inputmode="numeric" autocomplete="one-time-code" required pattern="[0-9]{6,8}"></label><p class="err"></p><button class="b">Hyr</button><button type="button" class="b g" id="back">Kthehu</button></form>`);
+    document.getElementById("back").onclick = loginView;
+    form(async (f) => { const { error } = await sb.auth.verifyOtp({ email: mail, token: f.code.value.replace(/\D/g, ""), type: "email" }); if (error) throw error; await consent(); });
+  }
+  function form(fn) {
+    const f = document.getElementById("f");
+    f.onsubmit = async (e) => { e.preventDefault(); const b = f.querySelector("button.b"); b.disabled = true; f.querySelector(".err").textContent = "";
+      try { await fn(f.elements); } catch (err) { if (f.isConnected) f.querySelector(".err").textContent = msg(err); } finally { if (b.isConnected) b.disabled = false; } };
+  }
+
+  async function consent() {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) return loginView();
+    const { data, error } = await sb.auth.oauth.getAuthorizationDetails(id);
+    if (error) return fail(msg(error));
+    if (data && !data.authorization_id && (data.redirect_url || data.redirect_to)) { location.href = data.redirect_url || data.redirect_to; return; }
+    const name = (data.client && (data.client.name || data.client.client_name)) || "Një aplikacion";
+    let host = ""; try { host = new URL(data.redirect_uri).host; } catch (_) {}
+    show(`<h1>Lejo ${esc(name)}?</h1>
+      <p class="mute">${esc(name)}${host ? ` (${esc(host)})` : ""} kërkon të hyjë në të dhënat e familjes suaj te Golat e çiftit.</p>
+      <p style="margin-bottom:6px"><strong>Do të mund të:</strong></p>
+      <ul><li>Lexojë llogaritë, të ardhurat, shpenzimet, golat dhe zakonet</li><li>Shtojë të ardhura, shpenzime, pagesa fiksesh dhe shënime zakonesh</li><li>Fshijë një të ardhur ose shpenzim, kur ti ia kërkon</li></ul>
+      <p class="mute" style="font-size:14px">Nuk mund të shohë fjalëkalimin tënd dhe nuk sheh familje të tjera. Mund ta shkëpusësh kur të duash nga Claude.</p>
+      <p class="err"></p>
+      <button class="b" id="yes">Lejo</button><button class="b g" id="no">Refuzo</button>
+      <div class="who">Je i kyçur si <strong>${esc(session.user.email)}</strong>. <button id="out">Nuk je ti?</button></div>`);
+    const act = (fn) => async (e) => { e.target.disabled = true; const { data: r, error: er } = await fn(id); if (er) { $v.querySelector(".err").textContent = msg(er); e.target.disabled = false; return; } location.href = r.redirect_url || r.redirect_to; };
+    document.getElementById("yes").onclick = act((x) => sb.auth.oauth.approveAuthorization(x));
+    document.getElementById("no").onclick = act((x) => sb.auth.oauth.denyAuthorization(x));
+    document.getElementById("out").onclick = async () => { await sb.auth.signOut(); loginView(); };
+  }
+
+  if (!id) fail("Mungon authorization_id. Kjo faqe hapet vetëm kur lidh Claude me aplikacionin.");
+  else consent().catch((e) => fail(msg(e)));
+})();
+</script>
+</body>
+</html>
