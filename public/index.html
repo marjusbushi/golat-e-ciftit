@@ -74,7 +74,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .chk li span{flex:1}
 .addt{display:flex;gap:6px;margin-top:6px}.addt input{min-height:40px;padding:8px}
 .fc{font-size:15px;margin-top:4px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}.seg button{border:0;background:none;padding:6px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;color:var(--mute)}.seg button.on{background:#111;color:#fff}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}.seg button{white-space:nowrap;border:0;background:none;padding:6px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;color:var(--mute)}.seg button.on{background:#111;color:#fff}
 #bTab{width:100%;border-collapse:collapse}#bTab th,#bTab td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}#bTab th:first-child,#bTab td:first-child{text-align:left;white-space:normal}#bTab th{font-size:13px;color:var(--mute);font-weight:600}#bTab tr:last-child td{border-bottom:0;font-weight:700}#bTab .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
 @media(max-width:600px){#bTab .pc{display:none}}
 #mTab th,#mTab td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}#mTab th:first-child,#mTab td:first-child{text-align:left;white-space:normal}#mTab th{font-size:13px;color:var(--mute);font-weight:600}
@@ -89,6 +89,7 @@ details[open]>summary::before{content:'−'}details[open]>summary{margin-bottom:
 .today .chk button.box{width:36px;height:36px;min-height:36px;border-radius:10px;font-size:18px}
 .quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.quick .b{flex:1 1 140px}
 @media(max-width:700px){nav{position:fixed;top:auto;bottom:0;left:0;right:0;border-bottom:0;border-top:1px solid var(--line);padding:0 4px env(safe-area-inset-bottom);justify-content:space-around}nav button{flex:1;border-bottom:0;border-top:3px solid transparent;padding:12px 2px;font-size:14px}main{padding-bottom:110px}}
+@media(min-width:901px){body:not(.gated) nav{position:fixed;top:0;left:0;bottom:0;width:212px;flex-direction:column;gap:6px;padding:28px 14px;border-bottom:0;border-right:1px solid var(--line);overflow:auto}body:not(.gated) nav::before{content:"Menu";font-size:13px;color:var(--mute);padding:0 14px 8px}body:not(.gated) nav button{border-bottom:0;border-radius:12px;text-align:left;padding:12px 14px}body:not(.gated) nav button[aria-selected=true]{background:var(--card);box-shadow:inset 3px 0 0 var(--acc)}body:not(.gated) header,body:not(.gated) main{margin-left:212px}}
 body.gated header .who,body.gated nav,body.gated main{display:none}
 .gate{padding:20px max(5vw,16px) 60px;max-width:520px;display:grid;gap:16px}
 .gate .err{color:var(--bad);font-weight:600}
@@ -201,8 +202,9 @@ body.gated header .who,body.gated nav,body.gated main{display:none}
   </section>
 
   <section id="v-rregulla" hidden>
+    <div class="seg" id="rTabs" style="margin-bottom:16px;max-width:100%;overflow-x:auto"><button type="button" data-rt="fx">Fikset</button><button type="button" data-rt="acc">Buxhetet</button><button type="button" data-rt="fam">Familja</button></div>
     <div class="grid stack">
-      <div class="card">
+      <div class="card" data-rp="fx">
         <h2>1. Shpenzimet fikse</h2>
         <p class="mute" style="margin-top:0">Shuma të caktuara çdo muaj. Dalin të parat nga e ardhura. "Sipas kontributit" do të thotë që secili paguan në raport me të ardhurat reale që ka futur atë muaj. Para se të hyjë rroga e tjetrit, përdoret rroga e deklaruar si vlerësim.</p>
         <div id="fxEdit"></div>
@@ -211,7 +213,7 @@ body.gated header .who,body.gated nav,body.gated main{display:none}
           <button class="b" id="fxSave" type="button">Ruaj fikset</button>
         </div>
       </div>
-      <div class="card">
+      <div class="card" data-rp="acc">
         <h2>2. Buxhetet me përqindje</h2>
         <p class="mute" style="margin-top:0">Pjesa që mbetet pas fikseve ndahet me këto përqindje, për secilin sipas asaj që fut. Totali duhet të jetë 100%.</p>
         <div id="accEdit"></div>
@@ -221,7 +223,7 @@ body.gated header .who,body.gated nav,body.gated main{display:none}
         </div>
         <p id="accMsg" class="mute"></p>
       </div>
-      <div class="card">
+      <div class="card" data-rp="fam">
         <h2>Të ardhurat e zakonshme mujore</h2>
         <div id="pplEdit"></div>
         <button class="b" id="pplSave" type="button" style="margin-top:10px">Ruaj</button>
@@ -494,6 +496,8 @@ function resetGoal(){editingGoal=null;$('#fGoal').reset();$('#gS').value=today;$
 $('#gCancel').onclick=resetGoal;
 $('#accSave').onclick=()=>{if(!need())return;const sum=accDraft.reduce((s,a)=>s+(+a.pct||0),0);if(Math.abs(sum-100)>.01){flash('Totali duhet të jetë 100%, tani është '+sum+'%.');return}
   saveConfig({...S.config,accounts:accDraft.map(a=>({shared:!!a.shared,id:a.id,name:String(a.name).trim()||'Llogari',pct:+a.pct,...(String(a.bank||'').trim()?{bank:String(a.bank).trim()}:{}),...(a.shared?(+a.open?{open:+a.open}:{}):(a.openBy&&Object.values(a.openBy).some(v=>+v)?{openBy:a.openBy}:{}))}))});flash('Rregullat u ruajtën. Vlejnë për të ardhurat e reja; të vjetrat mbajnë ndarjen e tyre.')};
+function rTab(t){document.querySelectorAll('[data-rp]').forEach(c=>c.hidden=c.dataset.rp!==t);document.querySelectorAll('#rTabs button').forEach(b=>b.classList.toggle('on',b.dataset.rt===t))}
+$('#rTabs').onclick=e=>{const t=e.target.dataset.rt;if(t)rTab(t)};rTab('fx');
 $('#mvAcc').onchange=syncMv;
 $('#balMode').onclick=e=>{const m=e.target.dataset.bm;if(!m)return;localStorage.setItem('balMode',m);renderIncome()};
 $('#pplSave').onclick=()=>{if(!need())return;saveConfig({...S.config,people:pplDraft.map(p=>({id:p.id,name:String(p.name).trim()||p.id,income:+p.income||0,...(p.uid?{uid:p.uid}:{})}))});flash('U ruajt.')};
