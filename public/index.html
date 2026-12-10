@@ -226,6 +226,16 @@ dialog#sheet::backdrop{background:rgba(10,25,20,.45)}
 .wk{margin-top:14px}.wkh{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600}.wkh .av{width:22px;height:22px;font-size:11px;margin:0}.wkh b{margin-left:auto;font-variant-numeric:tabular-nums}
 .gc .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:8px}.gc .days button{width:auto;height:48px;border-radius:10px;font:700 14px Figtree,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:var(--bg);padding:0}.gc .days button i{font-style:normal;font-size:11px;font-weight:600;color:var(--mute)}.gc .days button.on{background:var(--p);border-color:var(--p);color:#fff}.gc .days button.on i{color:rgba(255,255,255,.75)}.gc .days button.td:not(.on){border-color:var(--p);border-width:2px}.gc .days button:disabled{opacity:.45;cursor:default}
 details.st{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}details.st>summary{font-size:14px;font-weight:700;min-height:38px;gap:8px;justify-content:flex-start}details.st>summary::before{width:22px;height:22px;font-size:15px}details.st>summary .mute{margin-left:auto;font-weight:500;font-size:13px}details.st[open]>summary{margin-bottom:2px}details.st .chk{border:0;margin:0}
+/* ===== User / family */
+.sech{margin:28px 0 12px}.sech:first-child{margin-top:0}.sech h2{margin:0 0 2px}.sech .mute{font-size:14px}
+.erow.r2{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:600px){.erow.r2{grid-template-columns:minmax(0,1fr)}}
+.ehead .pill{margin-left:auto}.ehead .pill+.x{margin-left:4px}
+.acct{padding:4px 16px}.arow{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.arow:last-child{border-bottom:0}.ainfo{flex:1;min-width:160px}.ainfo strong{display:block}.ainfo .mute{font-size:13.5px;word-break:break-word}
+.av.big{width:44px;height:44px;font-size:18px;margin:0}
+#invCode{font:700 15px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;background:var(--card);border:1px dashed var(--line2,var(--line));border-radius:8px;padding:8px 12px}
+.arow .b{min-height:40px;padding:0 16px}
+.danger{border-color:color-mix(in srgb,var(--bad) 35%,var(--line));background:color-mix(in srgb,var(--bad) 4%,var(--card));padding:4px 16px}.danger .b{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
+.who{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 6px 4px 4px;gap:4px;box-shadow:var(--sh)}.who .av{width:30px;height:30px;margin:0}.who select{border:0;background-color:transparent;box-shadow:none;font-weight:700;color:var(--ink);min-height:30px;padding:0 26px 0 6px}.who{flex:none}.who #meName{display:none;padding:0 10px 0 6px;font-size:14.5px;color:var(--ink);white-space:nowrap}.who.lock select{display:none}.who.lock #meName{display:block}
 /* app feel on phones: no zoom, no sideways scroll */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;max-width:100%;overscroll-behavior-x:none}
 body{overflow-x:hidden;max-width:100%;overscroll-behavior-x:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
@@ -242,8 +252,8 @@ body.gated header .who,body.gated nav,body.gated main{display:none}
 <body class="gated">
 <header>
   <div><div class="mute" id="pgSub">Plani ynë</div><h1 id="pgTitle">Golat e çiftit</h1></div>
-  <div class="who">Unë jam
-    <select id="me" style="width:auto"></select>
+  <div class="who"><span class="av" id="meAv"></span>
+    <strong id="meName"></strong><select id="me" style="width:auto" aria-label="Kush je ti"></select>
   </div>
 </header>
 <div id="gate" class="gate"><div class="card mute">Po hapet…</div></div>
@@ -374,18 +384,19 @@ body.gated header .who,body.gated nav,body.gated main{display:none}
         <div class="savebar" id="accBar" hidden><span>Ke ndryshime të paruajtura</span><button class="b g" data-undo="acc" type="button">Anulo</button><button class="b" id="accSave" type="button">Ruaj</button></div>
       </div>
       <div class="card" data-rp="fam">
-        <h2>Të ardhurat e zakonshme mujore</h2>
+        <div class="sech"><h2>Anëtarët</h2><span class="mute">Emri dhe rroga e zakonshme mujore. Rroga përdoret si vlerësim derisa të futet e ardhura reale.</span></div>
         <div id="pplEdit"></div>
         <div class="savebar" id="pplBar" hidden><span>Ke ndryshime të paruajtura</span><button class="b g" data-undo="ppl" type="button">Anulo</button><button class="b" id="pplSave" type="button">Ruaj</button></div>
-        <h2 style="margin-top:24px">Familja dhe hyrja</h2>
-        <div class="row"><span class="mute">Kodi i ftesës për partnerin</span><strong id="invCode" class="num" style="letter-spacing:1px">…</strong></div>
-        <div class="row"><span class="mute">Je kyçur si</span><span id="whoMail" class="num"></span></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="b g" id="pwBtn" type="button">Vendos ose ndrysho fjalëkalimin</button><button class="b g" id="logout" type="button">Dil nga llogaria</button></div>
-        <h2 style="margin-top:24px">Nis nga e para</h2>
-        <p class="mute" style="margin-top:0">Fshin të gjitha të ardhurat, shpenzimet, golat dhe shënimet e zakoneve. Rregullat e ndarjes dhe emrat mbeten.</p>
-        <button class="b g" id="wipe" type="button" style="color:var(--bad)">Fshi të gjitha të dhënat</button>
-        <h2 style="margin-top:24px">Ndarja mujore e secilit</h2>
+        <div class="sech"><h2>Ndarja mujore e secilit</h2><span class="mute">Shtyp një emër për të parë ku shkon çdo lek.</span></div>
         <div id="yearly"></div>
+        <div class="sech"><h2>Llogaria ime</h2></div>
+        <div class="ebox acct">
+          <div class="arow"><span class="av big" id="acAv"></span><div class="ainfo"><strong id="acName"></strong><span id="whoMail" class="mute"></span></div><button class="b g" id="logout" type="button">Dil</button></div>
+          <div class="arow"><div class="ainfo"><strong>Fjalëkalimi</strong><span class="mute">Hyr pa pritur kod me email.</span></div><button class="b g" id="pwBtn" type="button">Vendos ose ndrysho</button></div>
+          <div class="arow"><div class="ainfo"><strong>Kodi i ftesës</strong><span class="mute">Jepja partnerit që të hyjë në të njëjtën familje.</span></div><code id="invCode">…</code><button class="b g" id="invCopy" type="button">Kopjo</button></div>
+        </div>
+        <div class="sech"><h2>Zona e rrezikut</h2></div>
+        <div class="ebox danger"><div class="arow"><div class="ainfo"><strong>Nis nga e para</strong><span class="mute">Fshin të gjitha të ardhurat, shpenzimet, golat dhe shënimet e zakoneve. Rregullat dhe emrat mbeten.</span></div><button class="b g" id="wipe" type="button">Fshi të gjitha të dhënat</button></div></div>
       </div>
     </div>
   </section>
@@ -467,7 +478,7 @@ function weekStart(){const d=new Date();const k=(d.getDay()+6)%7;d.setDate(d.get
 
 /* ---------- render ---------- */
 function render(){
-  const pp=people();const bp=bound();if(bp)me=bp.id;$('#me').disabled=!!bp;
+  const pp=people();const bp=bound();if(bp)me=bp.id;$('#me').disabled=!!bp;{const mp=pp.find(p=>p.id===me),ini=String(mp?.name||'?').slice(0,1).toUpperCase(),bg=me==='a'?'var(--a)':'var(--m)';for(const q of ['#meAv','#acAv']){$(q).textContent=ini;$(q).style.background=bg}$('#acName').textContent=mp?.name||'';$('#meName').textContent=f1(mp?.name||'');$('.who').classList.toggle('lock',!!bp)}
   $('#me').innerHTML=pp.map(p=>`<option value="${esc(p.id)}"${p.id===me?' selected':''}>${esc(p.name)}</option>`).join('');
   const pOpts=pp.map(p=>`<option value="${esc(p.id)}"${p.id===me?' selected':''}>${esc(p.name)}</option>`).join('');
   for(const s of ['#incP','#mvP'])if(document.activeElement!==$(s)){const v=$(s).value;$(s).innerHTML=pOpts;if((editInc||editMove)&&v)$(s).value=v}
@@ -634,7 +645,7 @@ $('#fxEdit').addEventListener('change',e=>{if(e.target.dataset.fi!=null)setDirty
 $('#fxEdit').onclick=e=>{const i=e.target.dataset.frm;if(i==null)return;fxDraft.splice(+i,1);setDirty('fx',1);drawFx()};
 $('#fxAdd').onclick=()=>{fxDraft.push({id:uid(),name:'Shpenzim i ri',amount:0,mode:'prop'});setDirty('fx',1);drawFx()};
 $('#fxSave').onclick=()=>{if(!need())return;saveConfig({...S.config,fixed:fxDraft.map(f=>({id:f.id,name:String(f.name).trim()||'Fiks',amount:+f.amount||0,mode:f.mode||'prop'}))});setDirty('fx',0);flash('Fikset u ruajtën. Vlejnë për të ardhurat e reja.')};
-function drawPpl(){$('#pplEdit').innerHTML=pplDraft.map((p,i)=>`<div class="two" style="margin-bottom:8px"><label>Emri<input data-pi="${i}" data-f="name" value="${esc(p.name)}"></label><label>Të ardhura mujore (Lek)<input data-pi="${i}" data-f="income" class="money" type="text" inputmode="numeric" autocomplete="off" value="${p.income?fm(p.income):''}" placeholder="0"></label></div>`).map((h,i)=>h+`<div class="mute" style="margin:-4px 0 12px">${pplDraft[i].uid?(pplDraft[i].uid===myUid?'Lidhur me hyrjen tënde':'Lidhur me një hyrje tjetër')+` · <button class="x" type="button" data-unbind="${i}">Liro</button>`:'Ende pa hyrje të lidhur'}</div>`).join('')}
+function drawPpl(){$('#pplEdit').innerHTML=pplDraft.map((p,i)=>`<div class="ebox"><div class="ehead"><span class="av" style="background:${p.id==='a'?'var(--a)':'var(--m)'};margin:0">${esc(String(p.name||'?').slice(0,1).toUpperCase())}</span><strong>${esc(p.name||'Pa emër')}</strong><span class="pill ${p.uid?(p.uid===myUid?'ok':'mid'):'mid'}">${p.uid?(p.uid===myUid?'Ti':'Me hyrje të lidhur'):'Pa hyrje ende'}</span>${p.uid?`<button class="x" type="button" data-unbind="${i}" title="Shkëput këtë emër nga hyrja e tij">Liro</button>`:''}</div><div class="erow r2"><label>Emri<input data-pi="${i}" data-f="name" value="${esc(p.name)}" autocomplete="off"></label><label>Rroga mujore (Lek)<input data-pi="${i}" data-f="income" class="money" type="text" inputmode="numeric" autocomplete="off" value="${p.income?fm(p.income):''}" placeholder="0"></label></div></div>`).join('')}
 $('#accEdit').oninput=e=>{const i=e.target.dataset.ai;if(i==null)return;const f=e.target.dataset.f;if(f.startsWith('ob_')){accDraft[i].openBy={...(accDraft[i].openBy||{}),[f.slice(3)]:num(e.target.value)}}else accDraft[i][f]=f==='shared'?e.target.value==='1':f==='pct'?+e.target.value:f==='open'?num(e.target.value):e.target.value;setDirty('acc',1);if(f==='shared'){drawAcc();return}const sum=accDraft.reduce((s,a)=>s+(+a.pct||0),0);$('#accMsg').innerHTML=`Totali: <span class="${Math.abs(sum-100)<.01?'ok':'warn'}">${sum}%</span>`};
 $('#accEdit').onclick=e=>{const i=e.target.dataset.arm;if(i==null)return;accDraft.splice(+i,1);setDirty('acc',1);drawAcc()};
 $('#accAdd').onclick=()=>{accDraft.push({id:uid(),name:'Llogari e re',pct:0,shared:true});setDirty('acc',1);drawAcc()};
@@ -810,7 +821,7 @@ $('#gate').addEventListener('submit',async e=>{e.preventDefault();const f=e.targ
   catch(err){const el=f.querySelector('.err');if(el)el.textContent=authMsg(err)}
   finally{if(btn.isConnected)btn.disabled=false}});
 $('#gate').addEventListener('click',e=>{const k=e.target.dataset.g;if(k==='tocode'){const m=$('#gate input[name=email]');if(m&&m.value.trim())pendingMail=m.value.trim();mailView()}if(k==='back')loginView();if(k==='retry')route();if(k==='logout')B.signOut().then(route,route)});
-$('#pwBtn').onclick=()=>pwSheet(false);$('#logout').onclick=()=>B.signOut().then(route,e=>flash(e.message||String(e)));
+$('#invCopy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('#invCode').textContent.trim());b.textContent='U kopjua';setTimeout(()=>b.textContent='Kopjo',1800)}catch(_){flash('Nuk u kopjua. Shënoje me dorë: '+$('#invCode').textContent)}};$('#pwBtn').onclick=()=>pwSheet(false);$('#logout').onclick=()=>B.signOut().then(route,e=>flash(e.message||String(e)));
 render();
 if(B&&B.configured)B.onAuth(ev=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')route()});
 route();
