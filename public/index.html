@@ -175,6 +175,29 @@ nav button[aria-selected=true]{color:var(--pt)}
  .card{padding:16px}.savebar{bottom:76px}
  #banner{top:auto;bottom:84px;left:16px;right:16px}
 }
+/* fixed-cost pay + account sheet */
+.fxp{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.fxp:last-child{border-bottom:0}
+.fxp .ck{width:28px;height:28px;border-radius:50%;border:2px solid var(--line2,var(--line));flex:none;display:grid;place-items:center;font-size:15px;color:#fff}
+.fxp.done .ck{background:var(--p);border-color:var(--p)}.fxp.part .ck{border-color:var(--acc)}
+.fxp .nm{flex:1;min-width:0}.fxp .nm strong{display:block}.fxp .nm span{font-size:13px;color:var(--mute)}
+.fxp .am{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.fxhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.acard{cursor:pointer;transition:box-shadow .15s,transform .15s}.acard:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,0,0,.08)}.acard .more{font-size:13px;font-weight:600;color:var(--p);margin-top:10px}
+#bTab tbody tr[data-acc]{cursor:pointer}#bTab tbody tr[data-acc]:hover{background:var(--bg)}
+dialog#sheet{border:0;padding:0;border-radius:18px;background:var(--card);color:inherit;width:min(560px,calc(100vw - 24px));max-height:min(86vh,760px);box-shadow:0 24px 70px rgba(0,0,0,.3);overflow:hidden}
+dialog#sheet[open]{display:flex;flex-direction:column}
+dialog#sheet::backdrop{background:rgba(10,25,20,.45)}
+#shHead{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}#shHead h3{margin:0;font-size:18px;flex:1;min-width:0}#shHead .dot{width:12px;height:12px;border-radius:3px;flex:none}
+#shBody{padding:16px 18px 20px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.hrow{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.hrow:last-child{border-bottom:0}
+.hrow .d{flex:1;min-width:0}.hrow .d b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis}.hrow .d span{font-size:13px;color:var(--mute)}
+.hrow .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.hrow .v b{display:block}.hrow .v span{font-size:12px;color:var(--mute)}
+.hmon{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);padding:14px 0 2px}
+@media(max-width:700px){dialog#sheet{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:20px 20px 0 0;max-height:88vh}#shBody{padding-bottom:max(20px,env(safe-area-inset-bottom))}}
+.yp{border:1px solid var(--line);border-radius:14px;background:var(--bg);margin-bottom:12px;overflow:hidden}.yp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;flex-wrap:wrap}.yp>summary::-webkit-details-marker{display:none}
+.yp>summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);transition:transform .15s;flex:none}.yp[open]>summary::before{transform:rotate(45deg)}
+.yn{flex:1;min-width:120px}.yn strong{display:block}.yn .mute{font-size:13px}.yt{display:flex;gap:18px}.yt span{text-align:right}.yt i{display:block;font-style:normal;font-size:12px;font-weight:600;color:var(--mute)}.yt b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ybody{padding:0 16px 12px;background:var(--card);border-top:1px solid var(--line)}
 /* app feel on phones: no zoom, no sideways scroll */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;max-width:100%;overscroll-behavior-x:none}
 body{overflow-x:hidden;max-width:100%;overscroll-behavior-x:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
@@ -218,6 +241,7 @@ body.gated header .who,body.gated nav,body.gated main{display:none}
   </section>
 
   <section id="v-hyrje" hidden>
+    <div class="card" id="fxPay" style="margin-bottom:16px" hidden></div>
     <div class="grid stack">
       <details class="card"><summary><span>Shto një të ardhur</span></summary>
         <form id="fInc">
@@ -255,6 +279,7 @@ body.gated header .who,body.gated nav,body.gated main{display:none}
     <div class="card" id="balList" style="margin-top:14px;overflow-x:auto" hidden></div>
     <h2 style="margin-top:28px">Lëvizjet e fundit</h2>
     <div class="card" id="log"></div>
+    <dialog id="sheet"><div id="shHead"><span class="dot" id="shDot"></span><h3 id="shTitle"></h3><button type="button" class="x" id="shX">Mbyll</button></div><div id="shBody"></div></dialog>
   </section>
 
   <section id="v-muaj" hidden>
@@ -511,10 +536,10 @@ function renderIncome(){
   {const bm=localStorage.getItem('balMode')||'cards';$('#balances').hidden=bm!=='cards';$('#balList').hidden=bm!=='list';document.querySelectorAll('#balMode button').forEach(x=>x.classList.toggle('on',x.dataset.bm===bm));
    const all=pp.map(p=>p.id),sp=id=>S.moves.filter(m=>m.account===id).reduce((s,m)=>s+m.amount,0);let tc={},ts=0,tb=0,to=0;
    const body=allAcc().map(a=>{const sh=isShared(a.id),o=sp(a.id),bal=balance(a.id,all),op=opening(a.id,all);ts+=o;tb+=bal;to+=op;
-     return `<tr><td><span class="dot" style="background:${accColor(a.id)}"></span><strong>${esc(a.name)}</strong><div class="mute" style="font-size:13px">${a.fixed?'Fikse':sh?'E përbashkët':'Personale'}${bankOf(a.id)?' · '+esc(bankOf(a.id)):''}</div></td><td class="pc">${nf(op)}</td>${pp.map(p=>{const c=contrib(a.id,p.id);tc[p.id]=(tc[p.id]||0)+c;return `<td class="pc">${nf(c)}</td>`}).join('')}<td>${nf(o)}</td><td><strong>${nf(bal)}</strong></td></tr>`}).join('');
+     return `<tr data-acc="${esc(a.id)}"><td><span class="dot" style="background:${accColor(a.id)}"></span><strong>${esc(a.name)}</strong><div class="mute" style="font-size:13px">${a.fixed?'Fikse':sh?'E përbashkët':'Personale'}${bankOf(a.id)?' · '+esc(bankOf(a.id)):''}</div></td><td class="pc">${nf(op)}</td>${pp.map(p=>{const c=contrib(a.id,p.id);tc[p.id]=(tc[p.id]||0)+c;return `<td class="pc">${nf(c)}</td>`}).join('')}<td>${nf(o)}</td><td><strong>${nf(bal)}</strong></td></tr>`}).join('');
    $('#balList').innerHTML=`<table id="bTab"><thead><tr><th>Llogaria</th><th class="pc">Hapëse</th>${pp.map(p=>`<th class="pc">Futi ${esc(String(p.name).split(' ')[0])}</th>`).join('')}<th>Shpenzuar</th><th>Gjendja (Lek)</th></tr></thead><tbody>${body}<tr><td>Gjithsej</td><td class="pc">${nf(to)}</td>${pp.map(p=>`<td class="pc">${nf(tc[p.id]||0)}</td>`).join('')}<td>${nf(ts)}</td><td>${nf(tb)}</td></tr></tbody></table>`}
-  $('#balances').innerHTML=allAcc().map(a=>`<div class="card"><div style="display:flex;gap:8px;align-items:center"><span style="width:12px;height:12px;border-radius:3px;background:${accColor(a.id)}"></span><strong>${esc(a.name)}</strong></div><div class="mute">${a.fixed?'Fikse · e përbashkët':isShared(a.id)?'E përbashkët':'Personale'}${bankOf(a.id)?' · '+esc(bankOf(a.id)):''}</div>
-   <div class="big" style="font-size:28px;margin-top:6px">${lek(balance(a.id,pp.map(p=>p.id)))}</div>${opening(a.id)?`<div class="row"><span class="mute">Gjendja hapëse</span><span class="num">${lek(opening(a.id))}</span></div>`:''}${isShared(a.id)?pp.map(p=>`<div class="row"><span class="mute">Kontributi i ${esc(p.name)}</span><span class="num">${lek(contrib(a.id,p.id))}</span></div>`).join('')+`<div class="row"><span class="mute">Shpenzuar nga kutia</span><span class="num">${lek(S.moves.filter(m=>m.account===a.id).reduce((s,m)=>s+m.amount,0))}</span></div>`:pp.map(p=>`<div class="row"><span class="mute">${esc(p.name)}</span><span class="num">${lek(balance(a.id,[p.id]))}</span></div>`).join('')}</div>`).join('');
+  $('#balances').innerHTML=allAcc().map(a=>`<div class="card acard" data-acc="${esc(a.id)}" tabindex="0" role="button"><div style="display:flex;gap:8px;align-items:center"><span style="width:12px;height:12px;border-radius:3px;background:${accColor(a.id)}"></span><strong>${esc(a.name)}</strong></div><div class="mute">${a.fixed?'Fikse · e përbashkët':isShared(a.id)?'E përbashkët':'Personale'}${bankOf(a.id)?' · '+esc(bankOf(a.id)):''}</div>
+   <div class="big" style="font-size:28px;margin-top:6px">${lek(balance(a.id,pp.map(p=>p.id)))}</div>${opening(a.id)?`<div class="row"><span class="mute">Gjendja hapëse</span><span class="num">${lek(opening(a.id))}</span></div>`:''}${isShared(a.id)?pp.map(p=>`<div class="row"><span class="mute">Kontributi i ${esc(p.name)}</span><span class="num">${lek(contrib(a.id,p.id))}</span></div>`).join('')+`<div class="row"><span class="mute">Shpenzuar nga kutia</span><span class="num">${lek(S.moves.filter(m=>m.account===a.id).reduce((s,m)=>s+m.amount,0))}</span></div>`:pp.map(p=>`<div class="row"><span class="mute">${esc(p.name)}</span><span class="num">${lek(balance(a.id,[p.id]))}</span></div>`).join('')}<div class="more">Shiko historinë</div></div>`).join('');renderFxPay();if(sheetAcc&&$('#sheet').open)accSheet(sheetAcc);
   const ev=[...S.incomes.map(i=>({...i,t:'in'})),...S.moves.map(m=>({...m,t:'out'}))].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30);
   $('#log').innerHTML=ev.length?ev.map(e=>`<div class="row"><span>${esc(e.date)} · ${esc(pName(e.person))} · ${e.t==='in'?'E ardhur':esc(accName(e.account))}${e.note?' · '+esc(e.note):''}</span><span class="num ${e.t==='in'?'ok':''}">${e.t==='in'?'+':'−'}${lek(e.amount)} <button class="x" data-ed="${e.t==='in'?'incomes':'moves'}|${esc(e.id)}">Ndrysho</button><button class="x" data-del="${e.t==='in'?'incomes':'moves'}|${esc(e.id)}" aria-label="Fshi">Fshi</button></span></div>`).join(''):'<span class="mute">Asgjë ende.</span>';
 }
@@ -542,7 +567,8 @@ function drawAcc(){
    <div class="erow r3"><label>Emri i llogarisë<input data-ai="${i}" data-f="name" value="${esc(a.name)}"></label><label>Përqindja (%)<input data-ai="${i}" data-f="pct" type="number" min="0" max="100" step="0.5" value="${esc(a.pct)}"></label><label>Lloji<select data-ai="${i}" data-f="shared"><option value="1"${a.shared?' selected':''}>E përbashkët (kuti e të dyve)</option><option value="0"${a.shared?'':' selected'}>Personale (secili të vetën)</option></select></label></div>
    <div class="erow r3"><label>Ku mbahet (banka)<select data-ai="${i}" data-f="bank"><option value="">Pa zgjedhur</option>${[...BANKS,...(a.bank&&!BANKS.includes(a.bank)?[a.bank]:[])].map(b=>`<option${a.bank===b?' selected':''}>${esc(b)}</option>`).join('')}</select></label>${a.shared?`<label>Gjendja hapëse (Lek)<input data-ai="${i}" data-f="open" class="money" type="text" inputmode="numeric" autocomplete="off" value="${a.open?fm(a.open):''}" placeholder="0"></label>`:people().map(p=>`<label>Gjendja hapëse, ${esc(String(p.name).split(' ')[0])} (Lek)<input data-ai="${i}" data-f="ob_${p.id}" class="money" type="text" inputmode="numeric" autocomplete="off" value="${(a.openBy||{})[p.id]?fm(a.openBy[p.id]):''}" placeholder="0"></label>`).join('')}</div></div>`).join('');
   const sum=accDraft.reduce((s,a)=>s+(+a.pct||0),0);$('#accMsg').innerHTML=`Totali: <span class="${Math.abs(sum-100)<.01?'ok':'warn'}">${sum}%</span>`;
-  $('#yearly').innerHTML=people().map(p=>{const fr=freeOf(p);return `<div class="row"><strong>${esc(p.name)}</strong><span class="num">${lek(p.income)}/muaj</span></div>`+fixed().map(f=>`<div class="row"><span class="mute">${esc(f.name)} · fikse</span><span class="num">${lek(fixedShare(f,p.id))}</span></div>`).join('')+`<div class="row"><span>Mbetet për buxhete</span><span class="num">${lek(fr)}</span></div>`+accounts().map(a=>`<div class="row"><span class="mute">${esc(a.name)} · ${esc(a.pct)}%</span><span class="num">${lek(fr*a.pct/100)}/muaj<br><span class="mute">${lek(fr*a.pct/100*12)}/vit</span></span></div>`).join('')}).join('<div style="height:16px"></div>');
+  {const openY=new Set([...document.querySelectorAll('#yearly details[open]')].map(d=>d.dataset.p));
+  $('#yearly').innerHTML=people().map(p=>{const fr=freeOf(p),fxT=fixed().reduce((t,f)=>t+fixedShare(f,p.id),0);return `<details class="yp" data-p="${esc(p.id)}"${openY.has(p.id)?' open':''}><summary><span class="yn"><strong>${esc(p.name)}</strong><span class="mute">${lek(p.income)}/muaj</span></span><span class="yt"><span><i>Fikse</i><b>${nf(fxT)}</b></span><span><i>Për buxhete</i><b>${nf(fr)}</b></span></span></summary><div class="ybody"><div class="hmon">Fikset · ${lek(fxT)}</div>`+(fixed().map(f=>`<div class="row"><span class="mute">${esc(f.name)}</span><span class="num">${lek(fixedShare(f,p.id))}</span></div>`).join('')||'<div class="mute">Asnjë fiks.</div>')+`<div class="hmon">Buxhetet · ${lek(fr)}/muaj</div>`+accounts().map(a=>`<div class="row"><span class="mute">${esc(a.name)} · ${esc(a.pct)}%</span><span class="num">${lek(fr*a.pct/100)}/muaj<br><span class="mute">${lek(fr*a.pct/100*12)}/vit</span></span></div>`).join('')+`</div></details>`}).join('')}
 }
 function drawFx(){const mo=[...Object.entries(MODES),...people().map(p=>[p.id,'Vetëm '+p.name])];
   $('#fxEdit').innerHTML=fxDraft.length?fxDraft.map((f,i)=>`<div class="ebox"><div class="ehead"><span class="dot" style="background:${accColor('fx_'+f.id)}"></span><strong>${esc(f.name||'Fiks')}</strong><span class="mute">Fikse</span><button class="x" data-frm="${i}" type="button">Hiq</button></div><div class="erow r3"><label>Emri<input data-fi="${i}" data-f="name" value="${esc(f.name)}"></label><label>Shuma (Lek/muaj)<input data-fi="${i}" data-f="amount" class="money" type="text" inputmode="numeric" autocomplete="off" value="${f.amount?fm(f.amount):''}" placeholder="0"></label><label>Kush e paguan<select data-fi="${i}" data-f="mode">${mo.map(([k,v])=>`<option value="${esc(k)}"${f.mode===k?' selected':''}>${esc(v)}</option>`).join('')}</select></label></div></div>`).join(''):'<p class="mute">Asnjë shpenzim fiks.</p>';
@@ -586,6 +612,41 @@ $('#fMove').onsubmit=e=>{e.preventDefault();if(!need())return;const amount=num($
   const acc=$('#mvAcc').value,was=S.moves.find(m=>m.id===id);put('moves',id,{id,person:isShared(acc)?(was?.person||me):$('#mvP').value,account:acc,amount,date:$('#mvD').value,note:$('#mvN').value.trim()});resetMove()};
 $('#gK').onchange=()=>{const h=$('#gK').value==='habit';$('#gHabit').hidden=!h;$('#gMoney').hidden=h;$('#gMrow').hidden=h;$('#gPlan').hidden=h;renderPlan()};
 const MNP=['Jan','Shk','Mar','Pri','Maj','Qer','Kor','Gus','Sht','Tet','Nën','Dhj'];
+/* ---------- fixed costs: pay with one tap ---------- */
+let sheetAcc=null;const MNF=['Janar','Shkurt','Mars','Prill','Maj','Qershor','Korrik','Gusht','Shtator','Tetor','Nëntor','Dhjetor'];
+const curYM=()=>ymd(new Date()).slice(0,7);
+const fxPaid=(f,ym)=>S.moves.filter(m=>m.account==='fx_'+f.id&&String(m.date).slice(0,7)===ym);
+const dShort=d=>{const x=parse(d);return x.getDate()+' '+MNP[x.getMonth()]};
+function renderFxPay(){const el=$('#fxPay');if(!el)return;const fx=fixed();el.hidden=!fx.length;if(!fx.length)return;const ym=curYM();let tp=0,ta=0,nd=0;
+  const rows=fx.map(f=>{const ms=fxPaid(f,ym),paid=ms.reduce((s,m)=>s+m.amount,0),left=Math.max(0,f.amount-paid),done=paid>=f.amount&&paid>0;tp+=Math.min(paid,f.amount);ta+=f.amount;if(done)nd++;
+    const last=ms.slice().sort((a,b)=>b.date.localeCompare(a.date))[0];
+    return `<div class="fxp ${done?'done':paid?'part':''}"><span class="ck">${done?'✓':''}</span><div class="nm"><strong>${esc(f.name)}</strong><span>${done?'E paguar më '+dShort(last.date)+(last.person?' nga '+esc(String(pName(last.person)).split(' ')[0]):''):paid?'Paguar '+nf(paid)+', mbeten '+nf(left):'Pa paguar këtë muaj'}</span></div><span class="am">${nf(f.amount)}</span>${done?`<button type="button" class="x" data-acc="fx_${esc(f.id)}">Historia</button>`:`<button type="button" class="b" data-pay="${esc(f.id)}" style="min-height:38px;padding:0 16px">Paguaj</button>`}</div>`}).join('');
+  el.innerHTML=`<div class="fxhead"><h2 style="margin:0">Fikset e ${MNF[new Date().getMonth()].toLowerCase()}it</h2><span class="mute">${nd} nga ${fx.length} të paguara · ${nf(tp)} nga ${nf(ta)} Lek</span></div><div class="rail" style="margin:6px 0 4px"><i style="width:${ta?tp/ta*100:0}%;background:var(--p)"></i></div>${rows}`}
+function openSheet(title,color,html){$('#shTitle').textContent=title;$('#shDot').style.background=color;$('#shBody').innerHTML=html;const d=$('#sheet');if(!d.open)d.showModal();$('#shBody').scrollTop=0}
+function closeSheet(){sheetAcc=null;const d=$('#sheet');if(d.open)d.close()}
+function openPay(fid){const f=fixed().find(x=>x.id===fid);if(!f)return;sheetAcc=null;const paid=fxPaid(f,curYM()).reduce((s,m)=>s+m.amount,0),left=Math.max(0,f.amount-paid)||f.amount;
+  openSheet('Paguaj '+f.name,accColor('fx_'+f.id),`<form id="fPay" data-fid="${esc(f.id)}"><p class="mute" style="margin-top:0">Shuma është vendosur vetë sipas rregullit${paid?' (mbetja e këtij muaji)':''}. Ndryshoje vetëm nëse fatura doli ndryshe.</p><div class="two"><label>Shuma (Lek)<input id="payA" class="money" type="text" inputmode="numeric" autocomplete="off" required value="${fm(left)}"></label><label>Data<input id="payD" type="date" required value="${today}"></label></div><label>Shënim<input id="payN" value="${esc(f.name)} ${esc(MNP[new Date().getMonth()])}"></label><div style="display:flex;gap:8px;margin-top:6px"><button class="b" style="flex:1">Shëno si të paguar</button><button type="button" class="b g" data-shx>Anulo</button></div></form>`)}
+/* ---------- account history ---------- */
+function accEntries(acc){const sh=isShared(acc),ev=[];
+  for(const i of S.incomes){const v=i.split?.[acc]||0;if(v)ev.push({date:i.date,v,who:i.person,label:i.note||'E ardhur',t:'in'})}
+  for(const m of S.moves)if(m.account===acc)ev.push({date:m.date,v:-m.amount,who:m.person,label:m.note||'Shpenzim',t:'out',id:m.id});
+  ev.sort((a,b)=>String(a.date).localeCompare(String(b.date))||(a.t==='in'?-1:1));let run=opening(acc);for(const e of ev){run+=e.v;e.run=run}return ev}
+function accSheet(acc){const a=allAcc().find(x=>x.id===acc);if(!a){closeSheet();return}sheetAcc=acc;const ev=accEntries(acc),op=opening(acc),bal=ev.length?ev[ev.length-1].run:op;
+  const tin=ev.filter(e=>e.v>0).reduce((s,e)=>s+e.v,0),tout=Math.abs(ev.filter(e=>e.v<0).reduce((s,e)=>s+e.v,0));
+  let chart='';const pts=[op,...ev.map(e=>e.run)];if(pts.length>1){const W=520,H=120,mn=Math.min(0,...pts),mx=Math.max(1,...pts),X=i=>8+i*(W-16)/(pts.length-1),Y=v=>H-10-(v-mn)/(mx-mn||1)*(H-24);let d='M'+X(0)+' '+Y(pts[0]);for(let i=1;i<pts.length;i++)d+=' H'+X(i)+' V'+Y(pts[i]);
+    chart=`<svg class="pchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Ecuria e gjendjes"><path d="${d} V${H-10} H${X(0)} Z" fill="${accColor(acc)}" opacity=".12"/><path d="${d}" fill="none" stroke="${accColor(acc)}" stroke-width="2.5" stroke-linejoin="round"/>${mn<0?`<line x1="8" x2="${W-8}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--bad)" stroke-dasharray="4 4"/>`:''}</svg>`}
+  let rows='',cm='';for(const e of ev.slice().reverse()){const m=String(e.date).slice(0,7);if(m!==cm){cm=m;rows+=`<div class="hmon">${MNF[+m.slice(5)-1]||''} ${m.slice(0,4)}</div>`}
+    rows+=`<div class="hrow"><div class="d"><b>${esc(e.label)}</b><span>${dShort(e.date)} · ${esc(String(pName(e.who)).split(' ')[0])}${e.t==='in'?' · nga e ardhura':''}</span></div><div class="v"><b class="${e.v>0?'ok':''}">${e.v>0?'+':'−'}${nf(Math.abs(e.v))}</b><span>gjendja ${nf(e.run)}</span></div>${e.id?`<button type="button" class="x" data-del="moves|${esc(e.id)}" aria-label="Fshi">Fshi</button>`:''}</div>`}
+  if(op)rows+=`<div class="hmon">Fillimi</div><div class="hrow"><div class="d"><b>Gjendja hapëse</b><span>${bankOf(acc)?esc(bankOf(acc)):'E vendosur te Rregullat'}</span></div><div class="v"><b>${nf(op)}</b></div></div>`;
+  openSheet(a.name,accColor(acc),`<div class="mute">${a.fixed?'Fikse · e përbashkët':isShared(acc)?'E përbashkët':'Personale'}${bankOf(acc)?' · '+esc(bankOf(acc)):''}</div><div class="big ${bal<0?'warn':''}" style="font-size:32px;margin:4px 0 12px">${lek(bal)}</div><div class="ptiles" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><span>Hapëse</span><b>${nf(op)}</b></div><div><span>Hyrë</span><b>${nf(tin)}</b></div><div><span>Dalë</span><b>${nf(tout)}</b></div></div>${chart}${rows||'<p class="mute">Asnjë lëvizje ende në këtë llogari.</p>'}`)}
+document.addEventListener('click',e=>{const t=e.target;if(t.closest('[data-shx]')||t.id==='shX'){closeSheet();return}if(t.id==='sheet'){closeSheet();return}
+  const pb=t.closest('[data-pay]');if(pb){if(need())openPay(pb.dataset.pay);return}
+  if(t.closest('[data-del],[data-ed]'))return;const ab=t.closest('[data-acc]');if(ab)accSheet(ab.dataset.acc)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('.acard'))accSheet(e.target.dataset.acc)});
+document.addEventListener('submit',e=>{if(e.target.id!=='fPay')return;e.preventDefault();if(!need())return;const f=fixed().find(x=>x.id===e.target.dataset.fid),amount=num($('#payA').value);if(!f||!(amount>0))return;const id=uid();
+  put('moves',id,{id,person:me,account:'fx_'+f.id,amount,date:$('#payD').value||today,note:$('#payN').value.trim()});closeSheet();flash(f.name+' u shënua e paguar: '+lek(amount)+'.')});
+$('#sheet').addEventListener('close',()=>{sheetAcc=null});
+
 const isoD=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const monY=d=>MNP[d.getMonth()]+' '+d.getFullYear();
 const addM=(d,m)=>new Date(d.getTime()+m*30.44*864e5);
