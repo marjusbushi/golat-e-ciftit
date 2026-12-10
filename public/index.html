@@ -2,7 +2,9 @@
 <html lang="sq">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Golat e çiftit</title>
 <meta name="theme-color" content="#0f3d2e">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -173,6 +175,13 @@ nav button[aria-selected=true]{color:var(--pt)}
  .card{padding:16px}.savebar{bottom:76px}
  #banner{top:auto;bottom:84px;left:16px;right:16px}
 }
+/* app feel on phones: no zoom, no sideways scroll */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;max-width:100%;overscroll-behavior-x:none}
+body{overflow-x:hidden;max-width:100%;overscroll-behavior-x:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+#balList,[style*="overflow-x:auto"],.seg{touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+nav,nav button,button,summary,.seg button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
+@media(max-width:900px){input,select,textarea{font-size:16px}}
+@media(max-width:700px){header{padding-top:max(16px,env(safe-area-inset-top))}}
 body.gated header .who,body.gated nav,body.gated main{display:none}
 .gate{padding:20px max(5vw,16px) 60px;max-width:520px;display:grid;gap:16px}
 .gate .err{color:var(--bad);font-weight:600}
@@ -330,6 +339,8 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lek=n=>Math.round(n).toLocaleString('sq-AL')+' Lek';
 const fm=n=>Math.round(+n||0).toLocaleString('en-US');const num=v=>+String(v??'').replace(/[^\d]/g,'')||0;
+for(const ev of ['gesturestart','gesturechange','gestureend'])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 document.addEventListener('input',e=>{const el=e.target;if(!el.matches||!el.matches('input.money'))return;const before=el.value.slice(0,el.selectionStart).replace(/\D/g,'').length;const d=el.value.replace(/\D/g,'').replace(/^0+(?=\d)/,'');const v=d?(+d).toLocaleString('en-US'):'';if(v===el.value)return;el.value=v;let pos=0,c=0;while(pos<v.length&&c<before){if(/\d/.test(v[pos]))c++;pos++}try{el.setSelectionRange(pos,pos)}catch(_){}},true);
 const nf=n=>Math.round(n).toLocaleString('sq-AL');
 const pad=n=>String(n).padStart(2,'0');
