@@ -249,6 +249,26 @@ select.qc{width:auto;max-width:150px;min-height:34px;padding:0 28px 0 10px;font-
 .tkadd:not(.q) #tkT{grid-column:1 / -1}.tkadd:not(.q) select,.tkadd:not(.q) input[type=date]{width:100%}.tkadd:not(.q) textarea{grid-column:1 / 4;min-height:44px;resize:vertical}.tkadd:not(.q) .b{grid-column:4;align-self:stretch}.tkt{cursor:pointer}.tkd{color:var(--mute);font-size:13.5px;line-height:1.4;margin:2px 0;white-space:pre-line;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-decoration:none}.pf{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:middle}.pf.hi{background:var(--bad)}.pf.lo{background:#b6bcc6}
 @media(max-width:700px){.tkadd:not(.q){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tkadd:not(.q) #tkT,.tkadd:not(.q) textarea{grid-column:1 / -1}.tkadd:not(.q) .b{grid-column:1 / -1}.tkadd select,.tkadd input[type=date]{width:100%}}
 .chk.tk{border:0;margin-top:0}#tkList>.chk.tk>li:first-child{padding-top:0}.chk.tk li{padding:7px 0;border-bottom:1px solid var(--line)}.chk.tk li:last-child{border-bottom:0}.chk li .tkm{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:13px;color:var(--mute);margin-top:2px;text-decoration:none}.chk li.done .tkm,.chk li .tkm span{text-decoration:none}.chk li small.tkm span{flex:none}
+/* ===== Account menu + profile */
+.navuser{display:none}
+@media(min-width:901px){body:not(.gated) nav .navuser{display:flex;align-items:center;gap:10px;margin-top:auto;padding:10px;border-radius:12px;border:1px solid var(--line);cursor:pointer;text-decoration:none;color:var(--ink);transition:background .15s}body:not(.gated) nav .navuser:hover{background:var(--bg)}.navuser .av{margin:0;flex:none}.nvt{min-width:0}.nvt strong{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nvt small{font-size:12px;color:var(--mute)}body:not(.gated) .who.lock{display:none}}
+.who [data-um]{cursor:pointer}
+.umenu{display:grid;gap:6px;margin-top:10px}.umenu button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:12px;cursor:pointer;font-weight:600}.umenu button:hover{background:var(--bg)}.umenu small{display:block;font-weight:400;font-size:13px;color:var(--mute)}.umenu .ic{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bg);font-size:15px;flex:none}.umenu [data-um-out]{color:var(--bad)}
+.pfh{display:flex;align-items:center;gap:14px}.pfh .av{width:56px;height:56px;font-size:22px;margin:0;flex:none}.pfh strong{font-size:20px}
+.pfx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:8px;margin-bottom:8px;align-items:center}
+/* ===== Task board */
+.tg{margin-bottom:22px}.tgh{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;cursor:pointer;padding:6px 4px;margin-bottom:6px}.tgh strong{font-size:17px;color:var(--g)}.tgh span{font-size:13px;color:var(--mute)}.chev{width:8px;height:8px;border-right:2.5px solid var(--g);border-bottom:2.5px solid var(--g);transform:rotate(45deg);transition:transform .15s;margin:0 4px 3px 2px}.tg.closed .chev{transform:rotate(-45deg);margin-bottom:0}
+.tbl{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--g);border-radius:10px;overflow:hidden;box-shadow:var(--sh)}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) 132px 132px 122px 150px;border-bottom:1px solid var(--line);min-height:42px}.trow:last-child{border-bottom:0}.trow>div{display:flex;align-items:center;border-left:1px solid var(--line);min-width:0}.trow>div:first-child{border-left:0}
+.thd{min-height:34px;background:var(--bg)}.thd>div{justify-content:center;font-size:12.5px;font-weight:600;color:var(--mute)}.thd .tn{justify-content:flex-start}
+.tn{gap:10px;padding:6px 12px}.tn .box{width:20px;height:20px;min-height:20px;border-radius:6px;border:2px solid var(--line2,var(--line));background:none;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:800;padding:0;cursor:pointer;flex:none}.isdone .tn .box{background:#12a560;border-color:#12a560}.isdone .tkt{text-decoration:line-through;color:var(--mute)}.tn .tkt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px}.tn .tkt:hover{color:var(--pt,var(--p))}.tic{font-style:normal;color:var(--mute);font-size:13px;margin-left:4px}
+.tc{position:relative;justify-content:center}.tc select,.tc input{appearance:none;-webkit-appearance:none;border:0;background:transparent;box-shadow:none;width:100%;height:100%;min-height:42px;padding:0 6px;text-align:center;text-align-last:center;font:600 13.5px Figtree,sans-serif;color:var(--ink);cursor:pointer;border-radius:0;background-image:none}
+.tc.fill select{color:#fff}.tc.fill select option{color:#111;background:#fff}.tc.fill{transition:filter .15s}.tc.fill:hover{filter:brightness(1.07)}
+.tc .avs{display:flex;position:absolute;left:8px;pointer-events:none}.tc .avs .av{width:24px;height:24px;font-size:11px;margin:0 -6px 0 0;border:2px solid var(--card)}.tc .avs+select{padding-left:44px;text-align:left;text-align-last:left;font-weight:500}.tc .avs.two+select{padding-left:70px}
+.tc.late input{color:var(--bad);font-weight:700}.tc input[type=date]{font-weight:500;font-variant-numeric:tabular-nums}
+.tadd{grid-template-columns:minmax(0,1fr)}.tadd .tn{padding:0 12px 0 42px}.tadd input{border:0;background:transparent;box-shadow:none;width:100%;min-height:40px;padding:0;font-size:14.5px}.tadd input:focus{outline:none}
+.tft{min-height:30px;background:var(--bg)}.tft>div{border-left:0}.dist{gap:0;padding:7px 8px}.dist i{height:16px;min-width:6px}.dist i:first-child{border-radius:4px 0 0 4px}.dist i:last-child{border-radius:0 4px 4px 0}.dist i:only-child{border-radius:4px}
+@media(max-width:760px){.thd,.tft{display:none}.trow{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 10px 10px 12px;gap:6px}.trow>div{border-left:0}.trow .tn{grid-column:1 / -1;padding:0 0 4px}.tn .tkt{white-space:normal;font-size:15.5px;font-weight:600}.tn .box{width:24px;height:24px;min-height:24px}.tc{border-radius:8px;background:var(--bg);overflow:hidden}.tc select,.tc input{min-height:38px;font-size:16px}.tadd{padding:0 12px}.tadd .tn{padding:0}.tadd input{font-size:16px}.tc::before{content:none}}
 /* app feel on phones: no zoom, no sideways scroll */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;max-width:100%;overscroll-behavior-x:none}
 body{overflow-x:hidden;max-width:100%;overscroll-behavior-x:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
@@ -265,8 +285,8 @@ body.gated header .who,body.gated nav,body.gated main{display:none}
 <body class="gated">
 <header>
   <div><div class="mute" id="pgSub">Plani ynë</div><h1 id="pgTitle">Golat e çiftit</h1></div>
-  <div class="who"><span class="av" id="meAv"></span>
-    <strong id="meName"></strong><select id="me" style="width:auto" aria-label="Kush je ti"></select>
+  <div class="who"><span class="av" id="meAv" data-um role="button" tabindex="0" aria-label="Hap menunë e llogarisë"></span>
+    <strong id="meName" data-um role="button" tabindex="0"></strong><select id="me" style="width:auto" aria-label="Kush je ti"></select>
   </div>
 </header>
 <div id="gate" class="gate"><div class="card mute">Po hapet…</div></div>
@@ -277,7 +297,7 @@ body.gated header .who,body.gated nav,body.gated main{display:none}
   <button data-t="muaj"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span>Muajt</span></button>
   <button data-t="gola"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".6"/></svg><span>Golat</span></button>
   <button data-t="detyra"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><span>Detyrat</span></button>
-  <button data-t="rregulla"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Rregullat</span></button>
+  <a class="navuser" role="button" tabindex="0" data-um><span class="av" id="nvAv"></span><span class="nvt"><strong id="nvName"></strong><small>Profili dhe rregullat</small></span></a>
 </nav>
 <main>
   <div id="banner" class="note" style="margin-bottom:16px"></div>
@@ -357,13 +377,27 @@ body.gated header .who,body.gated nav,body.gated main{display:none}
     <div class="card" id="mCmp"></div>
   </section>
 
+  <section id="v-profil" hidden>
+    <div class="seg" id="pfWho" style="margin-bottom:16px"></div>
+    <div class="card" id="pfHead" style="margin-bottom:16px"></div>
+    <form class="card" id="fProf" autocomplete="off">
+      <div class="sech"><h2>Të dhënat bazë</h2></div>
+      <div class="erow r3"><label>Emri<input data-pf="first" maxlength="40"></label><label>Mbiemri<input data-pf="last" maxlength="40"></label><label>Datëlindja<input data-pf="birth" type="date"></label></div>
+      <div class="erow r3"><label>Gjatësia (cm)<input data-pf="height" inputmode="decimal" maxlength="5" placeholder="p.sh. 178"></label><label>Pesha (kg)<input data-pf="weight" inputmode="decimal" maxlength="5" placeholder="p.sh. 74"></label><label>Telefoni<input data-pf="phone" type="tel" maxlength="20"></label></div>
+      <div class="sech"><h2>Masat e veshjeve</h2><span class="mute">Të dobishme kur i blini gjëra njëri-tjetrit.</span></div>
+      <div class="erow r3"><label>Bluzë, këmishë<input data-pf="top" maxlength="12" placeholder="p.sh. M ose 40"></label><label>Pantallona<input data-pf="bottom" maxlength="12" placeholder="p.sh. 32/32 ose 38"></label><label>Këpucë<input data-pf="shoe" maxlength="8" placeholder="p.sh. 43"></label></div>
+      <div class="erow r3"><label>Xhaketë, fustan<input data-pf="outer" maxlength="12" placeholder="p.sh. 50 ose S"></label><label>Të brendshme<input data-pf="under" maxlength="12"></label><label>Unazë<input data-pf="ring" maxlength="8" placeholder="p.sh. 54"></label></div>
+      <div class="sech"><h2>Të tjera</h2><span class="mute">Shto çfarëdo: grupi i gjakut, alergji, numri i pasaportës nuk rekomandohet, parfumi i preferuar.</span></div>
+      <div id="pfExtra"></div>
+      <button type="button" class="b g" id="pfAdd" style="margin-top:4px">+ Shto një fushë</button>
+      <label style="margin-top:16px;display:block">Shënime<textarea data-pf="notes" rows="3" maxlength="800" placeholder="Çfarë i pëlqen, ide dhuratash, gjëra për t'u mbajtur mend…"></textarea></label>
+      <div class="savebar" id="profBar" hidden><span>Ke ndryshime të paruajtura</span><button class="b g" type="button" id="pfUndo">Anulo</button><button class="b">Ruaj profilin</button></div>
+    </form>
+  </section>
+
   <section id="v-detyra" hidden>
-    <div class="card" id="taskCard" style="margin-bottom:16px">
-      <div class="ct"><h3>Detyrë e re</h3></div>
-      <form id="fTask" class="tkadd"><input id="tkT" placeholder="Shto një detyrë, p.sh. Paguaj siguracionin" maxlength="140" required autocomplete="off"><select id="tkO" aria-label="Kujt i caktohet"></select><select id="tkP" aria-label="Prioriteti"><option value="2">Prioritet normal</option><option value="1">Prioritet i lartë</option><option value="3">Prioritet i ulët</option></select><input id="tkD" type="date" aria-label="Afati"><select id="tkR" aria-label="Përsëritja"><option value="">Nuk përsëritet</option><option value="day">Çdo ditë</option><option value="week">Çdo javë</option><option value="month">Çdo muaj</option><option value="year">Çdo vit</option></select><textarea id="tkN" rows="2" maxlength="600" placeholder="Përshkrim (jo i detyrueshëm)" aria-label="Përshkrimi"></textarea><button class="b">Shto detyrën</button></form>
-    </div>
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0 12px"><span class="mute" id="tkCount"></span><div class="seg" id="tkWho"></div></div>
-    <div class="card"><div id="tkList"></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px"><span class="mute" id="tkCount"></span><div class="seg" id="tkWho"></div></div>
+    <div id="tkList"></div>
   </section>
 
   <section id="v-gola" hidden>
@@ -469,7 +503,7 @@ const MODES={prop:'Sipas kontributit',half:'Përgjysmë'};
 
 /* ---------- tabs ---------- */
 const tabs=[...document.querySelectorAll('nav button')];
-const PG={sot:['Sot','Çfarë ka për sot'],hyrje:['Paratë','Të ardhura, shpenzime dhe gjendja e llogarive'],muaj:['Muajt','Si shkoi çdo muaj'],gola:['Golat','Zakonet dhe objektivat financiare'],detyra:['Detyrat','Çfarë duhet bërë, nga kush dhe deri kur'],rregulla:['Rregullat','Si ndahen paratë dhe kush jeni ju']};
+const PG={sot:['Sot','Çfarë ka për sot'],hyrje:['Paratë','Të ardhura, shpenzime dhe gjendja e llogarive'],muaj:['Muajt','Si shkoi çdo muaj'],gola:['Golat','Zakonet dhe objektivat financiare'],detyra:['Detyrat','Çfarë duhet bërë, nga kush dhe deri kur'],profil:['Profili','Të dhënat personale të secilit'],rregulla:['Rregullat','Si ndahen paratë dhe kush jeni ju']};
 function show(t){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));if(PG[t]&&!document.body.classList.contains('gated')){$('#pgTitle').textContent=PG[t][0];$('#pgSub').textContent=PG[t][1]}document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+t);if(location.hash.slice(1)!==t)history.replaceState(null,'','#'+t)}
 tabs.forEach(b=>b.onclick=()=>show(b.dataset.t));
 const h0=location.hash.slice(1);if(['sot','hyrje','muaj','gola','rregulla'].includes(h0))show(h0);
@@ -514,7 +548,7 @@ function weekStart(){const d=new Date();const k=(d.getDay()+6)%7;d.setDate(d.get
 
 /* ---------- render ---------- */
 function render(){
-  const pp=people();const bp=bound();if(bp)me=bp.id;$('#me').disabled=!!bp;{const mp=pp.find(p=>p.id===me),ini=String(mp?.name||'?').slice(0,1).toUpperCase(),bg=me==='a'?'var(--a)':'var(--m)';for(const q of ['#meAv','#acAv']){$(q).textContent=ini;$(q).style.background=bg}$('#acName').textContent=mp?.name||'';$('#meName').textContent=f1(mp?.name||'');$('.who').classList.toggle('lock',!!bp)}
+  const pp=people();const bp=bound();if(bp)me=bp.id;$('#me').disabled=!!bp;{const mp=pp.find(p=>p.id===me),ini=String(mp?.name||'?').slice(0,1).toUpperCase(),bg=me==='a'?'var(--a)':'var(--m)';for(const q of ['#meAv','#acAv','#nvAv']){$(q).textContent=ini;$(q).style.background=bg}$('#acName').textContent=mp?.name||'';$('#meName').textContent=f1(mp?.name||'');$('#nvName').textContent=mp?.name||'Llogaria';$('.who').classList.toggle('lock',!!bp)}
   $('#me').innerHTML=pp.map(p=>`<option value="${esc(p.id)}"${p.id===me?' selected':''}>${esc(p.name)}</option>`).join('');
   const pOpts=pp.map(p=>`<option value="${esc(p.id)}"${p.id===me?' selected':''}>${esc(p.name)}</option>`).join('');
   for(const s of ['#incP','#mvP'])if(document.activeElement!==$(s)){const v=$(s).value;$(s).innerHTML=pOpts;if((editInc||editMove)&&v)$(s).value=v}
@@ -522,10 +556,9 @@ function render(){
   for(const [s,l] of [['#mvAcc',allAcc()],['#gA',accounts()]]){const v=$(s).value;$(s).innerHTML=opt(l);if(v)$(s).value=v}
   {const v=$('#incTo').value;$('#incTo').innerHTML='<option value="">Ndaje sipas buxheteve</option>'+accounts().map(a=>`<option value="${esc(a.id)}">Të gjitha te ${esc(a.name)}</option>`).join('');$('#incTo').value=v}
   {const v=$('#mvC').value;$('#mvC').innerHTML='<option value="">Pa kategori</option>'+cats().map(c=>`<option>${esc(c)}</option>`).join('')+'<option value="__new">+ Kategori e re…</option>';if(v&&[...$('#mvC').options].some(o=>o.value===v))$('#mvC').value=v}
-  {const v=$('#tkO').value;$('#tkO').innerHTML='<option value="shared">Të dy</option>'+pp.map(p=>`<option value="${esc(p.id)}">${esc(f1(p.name))}</option>`).join('');$('#tkO').value=v||me}
   syncMv();
   if(!editingGoal){const v=$('#gO').value;$('#gO').innerHTML=`<option value="shared">Të përbashkët</option>`+pp.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');if(v)$('#gO').value=v}
-  renderSummary();renderTasks();renderGoals();renderIncome();renderMonths();renderRules();renderPreview();
+  renderSummary();renderTasks();renderProfile();renderGoals();renderIncome();renderMonths();renderRules();renderPreview();
 }
 
 const DAYS=['E diel','E hënë','E martë','E mërkurë','E enjte','E premte','E shtunë'];
@@ -542,6 +575,7 @@ function renderToday(){const ws=ymd(weekStart());
   for(const g of hs){const wk=S.checkins.filter(c=>c.goal===g.id&&c.person===me&&c.date>=ws).length;const on=S.checkins.some(c=>c.goal===g.id&&c.person===me&&c.date===today);const needW=g.perWeek-wk;if(needW>0&&needW>=dLeft-(on?1:0))N.push(`<span>${esc(g.title)}: të duhen edhe ${needW} herë këtë javë, kanë mbetur ${dLeft} ditë.</span>`)}
   if(S.loaded)for(const p of people()){const q=salState(p);if(q.st==='today'||q.st==='late'||q.st==='part'||(q.st==='open'&&now.getDate()>=3&&p.id===me))N.push(`<span>Rroga (${esc(f1(p.name))}): ${q.st==='part'?'mbeten '+lek(q.left)+' për t\'u plotësuar':q.st==='today'?'pritet sot, '+lek(q.exp):q.st==='late'?'duhej më '+dShort(q.due)+', '+lek(q.exp):'nuk është futur ende'}.</span><a href="#hyrje" data-sal="${esc(p.id)}">Konfirmo</a>`)}
   if(S.loaded&&now.getDate()>=5){const un=fixed().filter(f=>fxPaid(f,ym).reduce((t,m)=>t+m.amount,0)<f.amount);if(un.length)N.push(`<span>${un.length===1?esc(un[0].name)+' nuk është paguar':un.length+' fikse nuk janë paguar'} këtë muaj (${lek(un.reduce((t,f)=>t+f.amount,0))}).</span><a href="#hyrje">Paguaj</a>`)}
+  for(const p of people()){const bd=bdayIn(p.profile?.birth);if(bd!=null&&bd<=14&&p.id!==me)N.push(`<span>Ditëlindja e ${esc(f1(p.name))} ${bd===0?'është sot':bd===1?'është nesër':'është pas '+bd+' ditësh'}.</span><a href="#profil" data-prof="${esc(p.id)}">Shiko masat</a>`)}
   $('#dAlerts').innerHTML=N.map(t=>`<div class="dal">${t}</div>`).join('');
   $('#dToday').innerHTML=`<div class="ct"><h3>Për sot</h3><span>${hs.length?(left?left+' për t\'u shënuar':'Të gjitha u shënuan'):''}</span></div>`+`<form id="fTaskQ" class="tkadd q"><input id="tkQ" placeholder="Shto një detyrë për sot…" maxlength="140" autocomplete="off" aria-label="Detyrë e re"><button class="b g">Shto</button></form>`+((hs.length||ts.length||tk.length)?`<ul class="chk">${tk.length?`<li class="hmon">Detyrat</li>`+tk.map(t=>tkRow(t,1)).join('')+(tkLater?`<li class="mute" style="font-size:13px"><a href="#detyra">edhe ${tkLater} me afat më vonë</a></li>`:''):''}${hs.length?`<li class="hmon" style="padding-top:12px">Zakonet</li>`:''}${hs.map(g=>{const on=S.checkins.some(c=>c.goal===g.id&&c.person===me&&c.date===today);const wk=S.checkins.filter(c=>c.goal===g.id&&c.person===me&&c.date>=ws).length;
     return `<li class="${on?'done':''}"><button class="box" data-ck="${esc(g.id)}|${esc(me)}|${today}" aria-pressed="${on}" aria-label="${esc(g.title)}">${on?'✓':''}</button><span>${esc(g.title)}</span><span class="mute" style="flex:none;text-decoration:none;font-size:13px">${wk} / ${esc(g.perWeek)} këtë javë</span></li>`}).join('')}
@@ -735,6 +769,32 @@ $('#fMove').onsubmit=e=>{e.preventDefault();if(!need())return;const amount=num($
 $('#mvC').onchange=()=>{syncMv();if($('#mvC').value==='__new')$('#mvCN').focus()};
 $('#gK').onchange=()=>{const h=$('#gK').value==='habit';$('#gHabit').hidden=!h;$('#gMoney').hidden=h;$('#gMrow').hidden=h;$('#gPlan').hidden=h;renderPlan()};
 const MNP=['Jan','Shk','Mar','Pri','Maj','Qer','Kor','Gus','Sht','Tet','Nën','Dhj'];
+/* ---------- account menu + profiles ---------- */
+let pfId=null,pfDraft=null,pfDirty=false;
+function userMenu(){const pp=people(),mp=pp.find(p=>p.id===me),bg=me==='a'?'var(--a)':'var(--m)';sheetAcc=null;
+  openSheet('Llogaria',bg,`<div class="arow" style="padding-top:0"><span class="av big" style="background:${bg}">${esc(String(mp?.name||'?').slice(0,1).toUpperCase())}</span><div class="ainfo"><strong>${esc(mp?.name||'')}</strong><span class="mute">${esc($('#whoMail').textContent)}</span></div></div><div class="umenu">${pp.map(p=>`<button type="button" data-prof="${esc(p.id)}"><span class="av" style="background:${p.id==='a'?'var(--a)':'var(--m)'};margin:0">${esc(String(p.name).slice(0,1).toUpperCase())}</span><span>${p.id===me?'Profili im':'Profili i '+esc(f1(p.name))}<small>Datëlindja, masat, shënime</small></span></button>`).join('')}<button type="button" data-goto="rregulla"><span class="ic">⚙</span><span>Rregullat<small>Fikset, buxhetet, familja, fjalëkalimi</small></span></button><button type="button" data-um-out><span class="ic">↪</span><span>Dil nga llogaria</span></button></div>`)}
+const pfOf=id=>({...(people().find(p=>p.id===id)?.profile||{})});
+function ageOf(b){if(!b)return null;const d=parse(b),n=new Date();let a=n.getFullYear()-d.getFullYear();if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))a--;return a}
+function bdayIn(b){if(!b)return null;const d=parse(b),n=new Date();n.setHours(0,0,0,0);let x=new Date(n.getFullYear(),d.getMonth(),d.getDate());if(x<n)x=new Date(n.getFullYear()+1,d.getMonth(),d.getDate());return Math.round((x-n)/864e5)}
+function drawExtra(){$('#pfExtra').innerHTML=(pfDraft.extra||[]).map((x,i)=>`<div class="pfx"><input data-px="${i}" data-k="k" maxlength="30" placeholder="Emri i fushës" value="${esc(x.k||'')}"><input data-px="${i}" data-k="v" maxlength="80" placeholder="Vlera" value="${esc(x.v||'')}"><button type="button" class="x" data-pxrm="${i}" aria-label="Hiq fushën">×</button></div>`).join('')}
+function renderProfile(force){const pp=people();if(!pp.length)return;if(!pfId||!pp.some(p=>p.id===pfId))pfId=me;
+  $('#pfWho').innerHTML=pp.map(p=>`<button type="button" data-pfw="${esc(p.id)}" class="${p.id===pfId?'on':''}">${p.id===me?'Unë':esc(f1(p.name))}</button>`).join('');
+  if(force||!pfDirty||!pfDraft){pfDraft=pfOf(pfId);pfDraft.extra=(pfDraft.extra||[]).map(x=>({...x}));pfDirty=false;$('#profBar').hidden=true;document.querySelectorAll('#fProf [data-pf]').forEach(el=>el.value=pfDraft[el.dataset.pf]||'');drawExtra()}
+  const p=pp.find(x=>x.id===pfId),pr=pfOf(pfId),full=[pr.first,pr.last].filter(Boolean).join(' ')||p.name,age=ageOf(pr.birth),bd=bdayIn(pr.birth),h=parseFloat(String(pr.height||'').replace(',','.')),w=parseFloat(String(pr.weight||'').replace(',','.'));
+  $('#pfHead').innerHTML=`<div class="pfh"><span class="av" style="background:${p.id==='a'?'var(--a)':'var(--m)'}">${esc(String(full).slice(0,1).toUpperCase())}</span><div class="ainfo"><strong>${esc(full)}</strong><span class="mute">${age!=null?age+' vjeç':'Shto datëlindjen më poshtë'}${bd!=null?' · ditëlindja '+(bd===0?'është sot':bd===1?'është nesër':'pas '+bd+' ditësh'):''}</span></div></div><div class="ptiles" style="margin:14px 0 0">${[['Gjatësia',h?h+' cm':'—'],['Pesha',w?w+' kg':'—'],['Bluzë',pr.top||'—'],['Pantallona',pr.bottom||'—'],['Këpucë',pr.shoe||'—']].map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>`}
+const pfTouch=()=>{pfDirty=true;$('#profBar').hidden=false};
+$('#fProf').addEventListener('input',e=>{const el=e.target;if(el.dataset.pf){pfDraft[el.dataset.pf]=el.value;pfTouch()}else if(el.dataset.px!=null){pfDraft.extra[+el.dataset.px][el.dataset.k]=el.value;pfTouch()}});
+$('#pfAdd').onclick=()=>{(pfDraft.extra=pfDraft.extra||[]).push({k:'',v:''});drawExtra();pfTouch();const q=$('#pfExtra').querySelectorAll('input[data-k=k]');q[q.length-1].focus()};
+$('#pfExtra').addEventListener('click',e=>{const b=e.target.closest('[data-pxrm]');if(!b)return;pfDraft.extra.splice(+b.dataset.pxrm,1);drawExtra();pfTouch()});
+$('#pfUndo').onclick=()=>renderProfile(true);
+$('#fProf').onsubmit=e=>{e.preventDefault();if(!need())return;const pr={};for(const [k,v] of Object.entries(pfDraft)){if(k==='extra')continue;const t=String(v||'').trim();if(t)pr[k]=t}const ex=(pfDraft.extra||[]).map(x=>({k:String(x.k||'').trim(),v:String(x.v||'').trim()})).filter(x=>x.k||x.v);if(ex.length)pr.extra=ex;
+  saveConfig({...S.config,people:people().map(p=>p.id===pfId?{...p,profile:pr}:p)});pfDirty=false;$('#profBar').hidden=true;flash('Profili u ruajt.')};
+document.addEventListener('click',e=>{const t=e.target;if(t.closest('[data-um]')){userMenu();return}
+  const pb=t.closest('[data-prof]');if(pb){closeSheet();pfId=pb.dataset.prof;show('profil');renderProfile(true);window.scrollTo(0,0);return}
+  const pw=t.closest('[data-pfw]');if(pw){pfId=pw.dataset.pfw;renderProfile(true);return}
+  const g=t.closest('[data-goto]');if(g){closeSheet();show(g.dataset.goto);window.scrollTo(0,0);return}
+  if(t.closest('[data-um-out]')){closeSheet();B.signOut().then(route,er=>flash(er.message||String(er)))}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('[data-um]'))userMenu()});
 /* ---------- tasks ---------- */
 const tkMine=t=>t.owner==='shared'||t.owner===me;
 const REP={day:'çdo ditë',week:'çdo javë',month:'çdo muaj',year:'çdo vit'};let tkWho='all';
@@ -743,20 +803,38 @@ const PRI={1:['E lartë','hi'],2:['Normale','no'],3:['E ulët','lo']};const pri=
 const tkSort=(a,b)=>(pri(a)-pri(b))||(a.due||'9999').localeCompare(b.due||'9999')||String(a.id).localeCompare(String(b.id));
 function tkRow(t,short){const late=!t.done&&t.due&&t.due<today,td=!t.done&&t.due===today;
   return `<li class="${t.done?'done':''}"><button class="box" data-tk="${esc(t.id)}" aria-pressed="${!!t.done}" aria-label="${esc(t.text)}">${t.done?'✓':''}</button><span class="tkt" data-tkopen="${esc(t.id)}" role="button" tabindex="0">${pri(t)===1?'<i class="pf hi" title="Prioritet i lartë"></i>':pri(t)===3?'<i class="pf lo" title="Prioritet i ulët"></i>':''}${esc(t.text)}${t.desc&&!short?`<small class="tkd">${esc(t.desc)}</small>`:''}<small class="tkm"><span class="own O-${esc(t.owner)}" style="margin:0">${esc(t.owner==='shared'?'Të dy':f1(pName(t.owner)))}</span>${t.due?`<span class="${late?'warn':td?'ok':''}">${late?'me vonesë, ':''}${td?'sot':dShort(t.due)+(t.due.slice(0,4)!==today.slice(0,4)?' '+t.due.slice(0,4):'')}</span>`:''}${t.rep?`<span>↻ ${REP[t.rep]||''}</span>`:''}</small></span>${short?'':`<button class="x" data-tkdel="${esc(t.id)}" aria-label="Fshi detyrën">×</button>`}</li>`}
+const TST={todo:['Për të bërë','#aab1bd'],doing:['Në punë','#f5a524'],stuck:['Bllokuar','#e5484d'],done:['Kryer','#12a560']};const TPC={1:'#7c3aed',2:'#3b82f6',3:'#9fb4d9'};
+const tst=t=>t.done?'done':(TST[t.status]?t.status:'todo');const tkClosed=new Set(['done']);
+function setDone(x,d){if(!!x.done===d)return;const n={...x,done:d,doneAt:d?today:null};if(d)n.status='done';else if(n.status==='done')delete n.status;put('tasks',x.id,n);
+  if(d&&x.rep&&!S.tasks.some(v=>v.from===x.id)){const nid=uid(),nd=nextDue(x.rep==='day'||!x.due?today:x.due,x.rep),{doneAt,status,...rest}=x;put('tasks',nid,{...rest,id:nid,due:nd,done:false,from:x.id});flash('U krye. Hera tjetër: '+dShort(nd)+'.')}}
+function trow(t,col){const pp=people(),late=!t.done&&t.due&&t.due<today,k=tst(t);
+  return `<div class="trow${t.done?' isdone':''}" style="--g:${col}"><div class="tn"><button class="box" data-tk="${esc(t.id)}" aria-pressed="${!!t.done}" aria-label="Shëno të kryer">${t.done?'✓':''}</button><span class="tkt" data-tkopen="${esc(t.id)}" role="button" tabindex="0">${esc(t.text)}${t.rep?` <i class="tic" title="Përsëritet ${REP[t.rep]}">↻</i>`:''}${t.desc?' <i class="tic" title="Ka përshkrim">≡</i>':''}</span></div>
+  <div class="tc" data-l="Personi"><span class="avs${t.owner==='shared'?' two':''}">${(t.owner==='shared'?pp:pp.filter(p=>p.id===t.owner)).map(p=>`<span class="av" style="background:${p.id==='a'?'var(--a)':'var(--m)'}">${esc(String(p.name).slice(0,1).toUpperCase())}</span>`).join('')}</span><select data-tc="owner" data-id="${esc(t.id)}" aria-label="Personi"><option value="shared"${t.owner==='shared'?' selected':''}>Të dy</option>${pp.map(p=>`<option value="${esc(p.id)}"${t.owner===p.id?' selected':''}>${esc(f1(p.name))}</option>`).join('')}</select></div>
+  <div class="tc fill" data-l="Statusi" style="background:${TST[k][1]}"><select data-tc="status" data-id="${esc(t.id)}" aria-label="Statusi">${Object.entries(TST).map(([v,[l]])=>`<option value="${v}"${k===v?' selected':''}>${l}</option>`).join('')}</select></div>
+  <div class="tc fill" data-l="Prioriteti" style="background:${TPC[pri(t)]}"><select data-tc="pri" data-id="${esc(t.id)}" aria-label="Prioriteti">${[1,2,3].map(v=>`<option value="${v}"${pri(t)===v?' selected':''}>${PRI[v][0]}</option>`).join('')}</select></div>
+  <div class="tc${late?' late':''}" data-l="Afati"><input type="date" data-tc="due" data-id="${esc(t.id)}" value="${esc(t.due||'')}" aria-label="Afati"></div></div>`}
 function renderTasks(){const pp=people(),other=pp.find(p=>p.id!==me);$('#tkWho').innerHTML=[['all','Të gjitha'],['me','Të miat'],...(other?[['ot','Të '+f1(other.name)]]:[])].map(([k,v])=>`<button type="button" data-tw="${k}" class="${tkWho===k?'on':''}">${esc(v)}</button>`).join('');const vis=t=>tkWho==='all'||(tkWho==='me'?tkMine(t):(t.owner==='shared'||t.owner===other?.id));
-  const open=S.tasks.filter(t=>!t.done&&vis(t)).sort(tkSort),done=S.tasks.filter(t=>t.done&&vis(t)).sort((a,b)=>String(b.doneAt||'').localeCompare(String(a.doneAt||''))),late=open.filter(t=>t.due&&t.due<today).length;
-  $('#tkCount').textContent=open.length?open.length+' të hapura'+(late?', '+late+' me vonesë':''):'';
-  $('#tkList').innerHTML=(open.length?`<ul class="chk tk">${open.map(t=>tkRow(t)).join('')}</ul>`:'<p class="mute" style="margin:12px 0 0">Asnjë detyrë e hapur.</p>')+(done.length?`<details class="st" data-g="_tkdone"${stOpen.has('_tkdone')?' open':''}><summary><span>Të kryera</span><span class="mute">${done.length}</span></summary><ul class="chk tk">${done.slice(0,30).map(t=>tkRow(t)).join('')}</ul></details>`:'')}
-document.addEventListener('submit',e=>{if(e.target.id!=='fTask'&&e.target.id!=='fTaskQ')return;e.preventDefault();if(!need())return;const q=e.target.id==='fTaskQ',inp=q?$('#tkQ'):$('#tkT'),text=inp.value.trim();if(!text)return;const id=uid();
-  const desc=q?'':$('#tkN').value.trim(),pr=q?2:+$('#tkP').value||2;put('tasks',id,{id,text,owner:q?me:($('#tkO').value||'shared'),...(q?{due:today}:$('#tkD').value?{due:$('#tkD').value}:{}),...(pr!==2?{pri:pr}:{}),...(desc?{desc}:{}),...(!q&&$('#tkR').value?{rep:$('#tkR').value,due:$('#tkD').value||today}:{}),done:false,by:me});inp.value='';if(!q){$('#tkD').value='';$('#tkN').value='';$('#tkP').value='2';$('#tkR').value=''}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-tw]');if(b){tkWho=b.dataset.tw;renderTasks()}});
+  if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#tkList')&&document.activeElement.matches('input[type=text],input[type=date]')&&document.activeElement.value&&document.activeElement.dataset.tadd)return;
+  const all=S.tasks.filter(vis),open=all.filter(t=>!t.done).sort(tkSort),wk=ymd(new Date(Date.now()+7*864e5));
+  const G=[['late','Me vonesë','#e5484d',open.filter(t=>t.due&&t.due<today)],['todo','Për të bërë','#3b82f6',open.filter(t=>!t.due||(t.due>=today&&t.due<=wk))],['later','Më vonë','#8b5cf6',open.filter(t=>t.due&&t.due>wk)],['done','Të kryera','#12a560',all.filter(t=>t.done).sort((a,b)=>String(b.doneAt||'').localeCompare(String(a.doneAt||''))).slice(0,40)]];
+  $('#tkCount').textContent=open.length?open.length+' të hapura'+(G[0][3].length?', '+G[0][3].length+' me vonesë':''):'Asnjë detyrë e hapur';
+  $('#tkList').innerHTML=G.filter(([k,,,l])=>l.length||k==='todo').map(([k,name,col,l])=>{const cl=tkClosed.has(k),dist={};l.forEach(t=>dist[tst(t)]=(dist[tst(t)]||0)+1);
+    return `<section class="tg${cl?' closed':''}" style="--g:${col}"><button type="button" class="tgh" data-tg="${k}" aria-expanded="${!cl}"><i class="chev"></i><strong>${name}</strong><span>${l.length} ${l.length===1?'detyrë':'detyra'}</span></button>${cl?'':`<div class="tbl"><div class="trow thd"><div class="tn">Detyra</div><div>Personi</div><div>Statusi</div><div>Prioriteti</div><div>Afati</div></div>${l.map(t=>trow(t,col)).join('')}${k==='done'?'':`<form class="trow tadd" data-tadd="${k}"><div class="tn"><input type="text" data-tadd="1" maxlength="140" placeholder="+ Shto detyrë" aria-label="Detyrë e re"></div></form>`}${l.length?`<div class="trow tft"><div class="tn"></div><div></div><div class="dist">${Object.entries(dist).map(([s2,n])=>`<i style="flex:${n};background:${TST[s2][1]}" title="${TST[s2][0]}: ${n}"></i>`).join('')}</div><div></div><div></div></div>`:''}</div>`}</section>`}).join('')}
+document.addEventListener('submit',e=>{const f=e.target;if(f.id!=='fTaskQ'&&!(f.dataset&&f.dataset.tadd))return;e.preventDefault();if(!need())return;const q=f.id==='fTaskQ',inp=q?$('#tkQ'):f.querySelector('input'),text=inp.value.trim();if(!text)return;const id=uid(),g=f.dataset.tadd;
+  const due=q?today:g==='late'?ymd(new Date(Date.now()-864e5)):g==='later'?ymd(new Date(Date.now()+14*864e5)):'';inp.value='';put('tasks',id,{id,text,owner:tkWho==='ot'?(people().find(p=>p.id!==me)?.id||me):me,...(due?{due}:{}),done:false,by:me});if(!q)setTimeout(()=>{const n=document.querySelector(`form[data-tadd="${g}"] input`);if(n)n.focus()},50)});
+document.addEventListener('change',e=>{const el=e.target;if(!el.dataset||!el.dataset.tc||!need())return;const t=S.tasks.find(x=>x.id===el.dataset.id);if(!t)return;const f=el.dataset.tc,v=el.value;
+  if(f==='status'){if(v==='done'){setDone(t,true);return}const n={...t,done:false,doneAt:null};v==='todo'?delete n.status:n.status=v;put('tasks',t.id,n)}
+  else if(f==='pri'){const n={...t};+v===2?delete n.pri:n.pri=+v;put('tasks',t.id,n)}
+  else if(f==='owner')put('tasks',t.id,{...t,owner:v});
+  else if(f==='due'){const n={...t};v?n.due=v:delete n.due;put('tasks',t.id,n)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tw]');if(b){tkWho=b.dataset.tw;renderTasks();return}const g=e.target.closest('[data-tg]');if(g){tkClosed.has(g.dataset.tg)?tkClosed.delete(g.dataset.tg):tkClosed.add(g.dataset.tg);renderTasks()}});
 function tkSheet(id){const t=S.tasks.find(x=>x.id===id);if(!t)return;sheetAcc=null;const pp=people();
-  openSheet('Detyra',pri(t)===1?'var(--bad)':pri(t)===3?'#8b93a1':'var(--p)',`<form id="fTkE" data-id="${esc(t.id)}"><label>Detyra<input id="teT" required maxlength="140" value="${esc(t.text)}" autocomplete="off"></label><label>Përshkrimi<textarea id="teN" rows="4" maxlength="600" placeholder="Hollësi, lidhje, shuma…">${esc(t.desc||'')}</textarea></label><div class="two"><label>Caktuar te<select id="teO"><option value="shared"${t.owner==='shared'?' selected':''}>Të dy</option>${pp.map(p=>`<option value="${esc(p.id)}"${t.owner===p.id?' selected':''}>${esc(f1(p.name))}</option>`).join('')}</select></label><label>Prioriteti<select id="teP">${[1,2,3].map(k=>`<option value="${k}"${pri(t)===k?' selected':''}>${PRI[k][0]}</option>`).join('')}</select></label></div><div class="two"><label>Afati<input id="teD" type="date" value="${esc(t.due||'')}"></label><label>Përsëritja<select id="teR"><option value="">Nuk përsëritet</option>${Object.entries(REP).map(([k,v])=>`<option value="${k}"${t.rep===k?' selected':''}>${v[0].toUpperCase()+v.slice(1)}</option>`).join('')}</select></label></div><div class="two"><div class="mute" style="align-self:end;padding-bottom:12px;font-size:13.5px">${t.by?'Shtuar nga '+esc(f1(pName(t.by))):''}${t.done&&t.doneAt?' · kryer më '+dShort(t.doneAt):''}</div></div><div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap"><button class="b" style="flex:1">Ruaj</button><button type="button" class="b g" data-tk="${esc(t.id)}" data-shx>${t.done?'Rihape':'Shëno të kryer'}</button></div></form>`)}
+  openSheet('Detyra',pri(t)===1?'var(--bad)':pri(t)===3?'#8b93a1':'var(--p)',`<form id="fTkE" data-id="${esc(t.id)}"><label>Detyra<input id="teT" required maxlength="140" value="${esc(t.text)}" autocomplete="off"></label><label>Përshkrimi<textarea id="teN" rows="4" maxlength="600" placeholder="Hollësi, lidhje, shuma…">${esc(t.desc||'')}</textarea></label><div class="two"><label>Caktuar te<select id="teO"><option value="shared"${t.owner==='shared'?' selected':''}>Të dy</option>${pp.map(p=>`<option value="${esc(p.id)}"${t.owner===p.id?' selected':''}>${esc(f1(p.name))}</option>`).join('')}</select></label><label>Prioriteti<select id="teP">${[1,2,3].map(k=>`<option value="${k}"${pri(t)===k?' selected':''}>${PRI[k][0]}</option>`).join('')}</select></label></div><div class="two"><label>Afati<input id="teD" type="date" value="${esc(t.due||'')}"></label><label>Përsëritja<select id="teR"><option value="">Nuk përsëritet</option>${Object.entries(REP).map(([k,v])=>`<option value="${k}"${t.rep===k?' selected':''}>${v[0].toUpperCase()+v.slice(1)}</option>`).join('')}</select></label></div><div class="two"><div class="mute" style="align-self:end;padding-bottom:12px;font-size:13.5px">${t.by?'Shtuar nga '+esc(f1(pName(t.by))):''}${t.done&&t.doneAt?' · kryer më '+dShort(t.doneAt):''}</div></div><div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap"><button class="b" style="flex:1">Ruaj</button><button type="button" class="b g" data-tk="${esc(t.id)}" data-shx>${t.done?'Rihape':'Shëno të kryer'}</button><button type="button" class="b g" data-tkdel="${esc(t.id)}" style="color:var(--bad)">Fshi</button></div></form>`)}
 document.addEventListener('submit',e=>{if(e.target.id!=='fTkE')return;e.preventDefault();if(!need())return;const t=S.tasks.find(x=>x.id===e.target.dataset.id),text=$('#teT').value.trim();if(!t||!text)return;const n={...t,text,owner:$('#teO').value};const d=$('#teN').value.trim(),pr=+$('#teP').value||2,du=$('#teD').value;d?n.desc=d:delete n.desc;pr!==2?n.pri=pr:delete n.pri;du?n.due=du:delete n.due;const rp=$('#teR').value;if(rp){n.rep=rp;if(!n.due)n.due=today}else delete n.rep;put('tasks',t.id,n);closeSheet();flash('Detyra u ruajt.')});
 document.addEventListener('click',e=>{const o=e.target.closest('[data-tkopen]');if(o&&!e.target.closest('button,a'))tkSheet(o.dataset.tkopen)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('[data-tkopen]'))tkSheet(e.target.dataset.tkopen)});
-document.addEventListener('click',e=>{const t=e.target.closest('[data-tk]'),d=e.target.closest('[data-tkdel]');if(t){if(!need())return;const x=S.tasks.find(v=>v.id===t.dataset.tk);if(x){put('tasks',x.id,{...x,done:!x.done,...(x.done?{doneAt:null}:{doneAt:today})});if(!x.done&&x.rep&&!S.tasks.some(v=>v.from===x.id)){const nid=uid(),nd=nextDue(x.rep==='day'||!x.due?today:x.due,x.rep),{doneAt,...rest}=x;put('tasks',nid,{...rest,id:nid,due:nd,done:false,from:x.id});flash('U krye. Hera tjetër: '+dShort(nd)+'.')}}return}
-  if(d){if(!need())return;if(d.dataset.sure)del('tasks',d.dataset.tkdel);else{d.dataset.sure=1;d.textContent='Sigurt?';setTimeout(()=>{if(d.isConnected){delete d.dataset.sure;d.textContent='×'}},4000)}}});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tk]'),d=e.target.closest('[data-tkdel]');if(t){if(!need())return;const x=S.tasks.find(v=>v.id===t.dataset.tk);if(x)setDone(x,!x.done);return}
+  if(d){if(!need())return;if(d.dataset.sure){del('tasks',d.dataset.tkdel);if(d.closest('#sheet'))closeSheet()}else{const o=d.textContent;d.dataset.sure=1;d.textContent='Sigurt?';setTimeout(()=>{if(d.isConnected){delete d.dataset.sure;d.textContent=o}},4000)}}});
 /* ---------- fixed costs: pay with one tap ---------- */
 let sheetAcc=null;const MNF=['Janar','Shkurt','Mars','Prill','Maj','Qershor','Korrik','Gusht','Shtator','Tetor','Nëntor','Dhjetor'];
 const curYM=()=>ymd(new Date()).slice(0,7);
@@ -855,7 +933,7 @@ function rTab(t){document.querySelectorAll('[data-rp]').forEach(c=>c.hidden=c.da
 $('#rTabs').onclick=e=>{const t=e.target.dataset.rt;if(t)rTab(t)};rTab('fx');
 $('#mvAcc').onchange=syncMv;
 $('#balMode').onclick=e=>{const m=e.target.dataset.bm;if(!m)return;localStorage.setItem('balMode',m);renderIncome()};
-$('#pplSave').onclick=()=>{if(!need())return;saveConfig({...S.config,people:pplDraft.map(p=>({id:p.id,name:String(p.name).trim()||p.id,income:+p.income||0,...(+p.payDay?{payDay:+p.payDay}:{}),...(p.uid?{uid:p.uid}:{})}))});setDirty('ppl',0);flash('U ruajt.')};
+$('#pplSave').onclick=()=>{if(!need())return;saveConfig({...S.config,people:pplDraft.map(p=>({id:p.id,name:String(p.name).trim()||p.id,income:+p.income||0,...(+p.payDay?{payDay:+p.payDay}:{}),...(p.profile?{profile:p.profile}:{}),...(p.uid?{uid:p.uid}:{})}))});setDirty('ppl',0);flash('U ruajt.')};
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
   if(t.dataset.go){show('hyrje');const f=$('#'+t.dataset.go);f.closest('details').open=true;f.scrollIntoView({block:'center'});f.querySelector('input.money')?.focus();return}
   if(t.dataset.claim){claim(t.dataset.claim);return}
