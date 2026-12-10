@@ -510,6 +510,7 @@ function joinView(mail){gate(`<form class="card" data-g="create"><h2>Krijo famil
 function start(hh,sess){if(started===hh.id)return;if(db&&db.close)db.close();started=hh.id;db=B.db(hh.id);
   $('#gate').hidden=true;document.body.classList.remove('gated');$('#invCode').textContent=hh.invite_code;$('#whoMail').textContent=sess.user.email||'';
   $('#banner').textContent='Po lidhem me të dhënat…';
+  db.ready.then(()=>setTimeout(()=>{if(!S.config||started!==hh.id)return;const ym=new Date().toISOString().slice(0,7);resplit(ym,inMonth(ym))},800)).catch(()=>{});
   db.ready.catch(e=>{$('#banner').textContent='Nuk u lexuan të dhënat: '+(e.message||e)});
   db.doc('config/main').onSnapshot(s=>{S.config=s.exists?s.data():{people:[],accounts:[]};S.loaded=true;if($('#banner').textContent.startsWith('Po lidhem'))$('#banner').textContent='';render()});
   for(const c of ['incomes','goals','checkins','moves'])db.collection(c).onSnapshot(s=>{S[c]=rows(s);render()});}
