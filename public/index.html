@@ -425,7 +425,7 @@ function renderSummary(){
 function renderHero(){
   const g=S.goals.filter(x=>x.kind==='money'&&x.owner==='shared').sort((a,b)=>b.target-a.target)[0];
   let left='<div class="mute">Shtoni një gol të përbashkët financiar për ta parë këtu.</div>';
-  if(g){const own=owners('shared');const cur=balance(g.account,own,g.start);const pct=Math.max(0,Math.min(100,cur/g.target*100));const C=2*Math.PI*44;
+  if(g){const own=owners('shared');const cur=balance(g.account,own,g.start)+opening(g.account,own);const pct=Math.max(0,Math.min(100,cur/g.target*100));const C=2*Math.PI*44;
     left=`<div><div class="mute" style="text-align:center">Goli i përbashkët</div><h2 style="text-align:center;margin:4px 0 12px">${esc(g.title)}</h2>
     <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="9"/><circle cx="50" cy="50" r="44" fill="none" stroke="#ffb400" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct/100)}"/></svg>
     <div><b>${pct.toFixed(0)}%</b><span class="mute">${lek(cur)}<br>nga ${lek(g.target)}</span></div></div></div>`}
@@ -443,13 +443,13 @@ function checklist(g){const t=g.tasks||[];const d=t.filter(x=>x.done).length;
   return `<ul class="chk">${t.length?`<li class="mute" style="font-size:13px">Hapat: ${d} nga ${t.length} të kryer</li>`:''}${t.map(x=>`<li class="${x.done?'done':''}"><button class="box" data-task="${esc(g.id)}|${esc(x.id)}" aria-pressed="${!!x.done}" aria-label="${esc(x.text)}">${x.done?'✓':''}</button><span>${esc(x.text)}</span><button class="x" data-tdel="${esc(g.id)}|${esc(x.id)}" aria-label="Hiq hapin">×</button></li>`).join('')}</ul>
   <form class="addt" data-addt="${esc(g.id)}"><input placeholder="Shto një hap…" aria-label="Shto një hap"><button class="b g" style="min-height:40px">Shto</button></form>`}
 function moneyCard(g){
-  const own=owners(g.owner);const cur=balance(g.account,own,g.start);const pct=cur/g.target*100;
+  const own=owners(g.owner);const op0=opening(g.account,own);const cur=balance(g.account,own,g.start)+op0;const pct=cur/g.target*100;
   const perM=monthlyInto(g.account,own);let verdict='',mark=null;
-  if(g.deadline){const st=parse(g.start||today),en=parse(g.deadline),now=new Date();const tot=monthsBetween(st,en),el=monthsBetween(st,now);mark=tot?el/tot*100:null;
+  if(g.deadline){const st=parse(g.start||today),en=parse(g.deadline),now=new Date();const tot=monthsBetween(st,en),el=monthsBetween(st,now);mark=tot?(op0+Math.max(0,g.target-op0)*Math.min(1,Math.max(0,el/tot)))/g.target*100:null;
     const left=monthsBetween(now,en);const proj=cur+perM*left;const need=left>0?(g.target-cur)/left:g.target-cur;
     verdict=cur>=g.target?`<div class="fc ok">Goli u arrit.</div>`:proj>=g.target?`<div class="fc ok">Në rrugë: parashikimi ${lek(proj)} deri më ${esc(g.deadline)}.</div>`:`<div class="fc warn">Larg objektivit: parashikimi ${lek(proj)} (${Math.round(proj/g.target*100)}%). Duhen ${lek(Math.max(0,need))}/muaj, tani shkojnë ${lek(perM)}/muaj.</div>`}
   return `<div class="card">${head(g)}<div class="mute">Ushqehet nga ${esc(accName(g.account))}${g.deadline?' · deri më '+esc(g.deadline):''}</div>
-  ${bar(pct,g,mark)}<div class="row"><span class="num">${lek(cur)}</span><span class="mute">${Math.max(0,pct).toFixed(0)}% e ${lek(g.target)}</span></div>${verdict}${checklist(g)}</div>`}
+  ${bar(pct,g,mark)}<div class="row"><span class="num">${lek(cur)}</span><span class="mute">${Math.max(0,pct).toFixed(0)}% e ${lek(g.target)}</span></div>${op0?`<div class="mute">Përfshin gjendjen hapëse ${lek(op0)}.</div>`:''}${verdict}${checklist(g)}</div>`}
 function habitCard(g){
   const ws=weekStart();const own=owners(g.owner);const days=[...Array(7)].map((_,i)=>{const d=new Date(ws);d.setDate(d.getDate()+i);return ymd(d)});
   const names=['Hë','Ma','Më','En','Pr','Sh','Di'];const st=g.start||today;
