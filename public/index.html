@@ -198,6 +198,22 @@ dialog#sheet::backdrop{background:rgba(10,25,20,.45)}
 .yp[open]>summary{margin-bottom:0}.yp>summary{font-size:16px;font-weight:400}
 .yn{flex:1;min-width:120px}.yn strong{display:block}.yn .mute{font-size:13px}.yt{display:flex;gap:18px}.yt span{text-align:right}.yt i{display:block;font-style:normal;font-size:12px;font-weight:600;color:var(--mute)}.yt b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .ybody{padding:0 16px 12px;background:var(--card);border-top:1px solid var(--line)}
+/* ===== Dashboard v2 */
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}.dhead h2{margin:0;font-size:24px}.dact{display:flex;gap:8px}
+.dal{display:flex;align-items:center;gap:10px;background:light-dark(#fff8e6,#2a2410);border:1px solid light-dark(#f3e3ad,#4a3f17);border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:15px}.dal::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none}.dal span{flex:1}.dal a{font-weight:700;color:var(--pt,var(--p));white-space:nowrap;text-decoration:none}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--sh);min-width:0}
+.kpi .l{font-size:13px;font-weight:600;color:var(--mute)}.kpi .v{font-size:clamp(20px,2.3vw,28px);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em;margin:4px 0 2px}.kpi .v small{font-size:13px;font-weight:600;color:var(--mute);margin-left:4px}.kpi .s{font-size:13px;color:var(--mute)}.kpi .rail{height:6px;margin:10px 0 0}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.ct{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px}.ct h3{margin:0;font-size:17px}.ct span{font-size:13px;color:var(--mute)}
+.donut{display:flex;gap:20px;align-items:center}.donut svg{width:150px;height:150px;flex:none;transform:rotate(-90deg)}.dz{position:relative;flex:none}.dz div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.dz b{font-size:16px;font-variant-numeric:tabular-nums}.dz span{font-size:12px;color:var(--mute)}
+.lg{flex:1;min-width:0}.lg button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;padding:7px 6px;border-radius:8px;cursor:pointer;font-size:14.5px}.lg button:hover{background:var(--bg)}.lg i{width:10px;height:10px;border-radius:3px;flex:none}.lg .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lg b{font-variant-numeric:tabular-nums}.lg em{font-style:normal;color:var(--mute);font-size:12.5px;width:36px;text-align:right}
+.pp{padding:12px 0;border-bottom:1px solid var(--line)}.pp:last-of-type{border-bottom:0}.pp .h{display:flex;align-items:center;gap:8px}.pp .h strong{flex:1}.pp .h b{font-variant-numeric:tabular-nums}.pp p{margin:6px 0 0;font-size:14px;color:var(--mute);line-height:1.45}.pp .split{height:10px;margin:10px 0 0;border-radius:5px}.pp .split span{font-size:0}
+.gring{display:flex;gap:20px;align-items:center}.gring .dz svg{width:130px;height:130px;transform:rotate(-90deg);display:block}.gring .dz b{font-size:26px}.gring p{margin:6px 0 0;font-size:14.5px;line-height:1.5;color:var(--mute)}.gring h4{margin:0;font-size:17px}
+.tr{display:block;width:100%;height:auto}.tr text{font:600 11px Figtree,sans-serif;fill:var(--mute)}
+#dToday .chk{border:0;margin-top:0}#dToday .chk li{padding:7px 0}#dToday .chk button.box{width:32px;height:32px;min-height:32px;border-radius:9px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.donut{flex-direction:column;align-items:stretch}.donut .dz{align-self:center}.dact{width:100%}.dact .b{flex:1}.gring .dz svg{width:104px;height:104px}.gring .dz b{font-size:21px}}
 /* app feel on phones: no zoom, no sideways scroll */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;max-width:100%;overscroll-behavior-x:none}
 body{overflow-x:hidden;max-width:100%;overscroll-behavior-x:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
@@ -231,9 +247,13 @@ body.gated header .who,body.gated nav,body.gated main{display:none}
   <div id="banner" class="note" style="margin-bottom:16px"></div>
 
   <section id="v-sot">
-    <div id="todayBox" style="margin-bottom:16px"></div>
-    <div class="hero" id="hero"></div>
-    <div class="grid" id="sumTop"></div>
+    <div id="dAsk"></div>
+    <div class="dhead"><div><h2 id="dHi"></h2><div class="mute" id="dDate"></div></div><div class="dact"><button class="b" data-go="fMove">+ Shpenzim</button><button class="b g" data-go="fInc">+ E ardhur</button></div></div>
+    <div id="dAlerts"></div>
+    <div class="kpis" id="dKpi"></div>
+    <div class="dgrid"><div class="card" id="dDonut"></div><div class="card" id="dPeople"></div></div>
+    <div class="dgrid"><div class="card" id="dGoal"></div><div class="card" id="dToday"></div></div>
+    <div class="card" id="dTrend" style="margin-top:16px"></div>
     <h2 style="margin-top:28px">Golat financiarë</h2>
     <div class="grid" id="moneyGoals"></div>
     <h2 style="margin-top:28px">Zakonet e kësaj jave</h2>
@@ -279,7 +299,6 @@ body.gated header .who,body.gated nav,body.gated main{display:none}
     <div class="card" id="balList" style="margin-top:14px;overflow-x:auto" hidden></div>
     <h2 style="margin-top:28px">Lëvizjet e fundit</h2>
     <div class="card" id="log"></div>
-    <dialog id="sheet"><div id="shHead"><span class="dot" id="shDot"></span><h3 id="shTitle"></h3><button type="button" class="x" id="shX">Mbyll</button></div><div id="shBody"></div></dialog>
   </section>
 
   <section id="v-muaj" hidden>
@@ -354,6 +373,7 @@ body.gated header .who,body.gated nav,body.gated main{display:none}
       </div>
     </div>
   </section>
+<dialog id="sheet"><div id="shHead"><span class="dot" id="shDot"></span><h3 id="shTitle"></h3><button type="button" class="x" id="shX">Mbyll</button></div><div id="shBody"></div></dialog>
 </main>
 <script src="vendor/supabase.js"></script>
 <script src="config.js"></script>
@@ -440,51 +460,61 @@ function render(){
   renderSummary();renderGoals();renderIncome();renderMonths();renderRules();renderPreview();
 }
 
-function renderToday(){const ws=ymd(weekStart());const nm=pName(me);
+const DAYS=['E diel','E hënë','E martë','E mërkurë','E enjte','E premte','E shtunë'];
+const f1=n=>String(n).split(' ')[0];
+function renderToday(){const ws=ymd(weekStart());
   const hs=S.goals.filter(g=>g.kind==='habit'&&owners(g.owner).includes(me));
-  const ts=S.goals.filter(g=>g.owner==='shared'||g.owner===me).flatMap(g=>(g.tasks||[]).filter(t=>!t.done).map(t=>({g,t}))).slice(0,5);
+  const ts=S.goals.filter(g=>g.owner==='shared'||g.owner===me).flatMap(g=>(g.tasks||[]).filter(t=>!t.done).map(t=>({g,t}))).slice(0,4);
   const left=hs.filter(g=>!S.checkins.some(c=>c.goal===g.id&&c.person===me&&c.date===today)).length;
-  const ask=myUid&&S.loaded&&!bound()?`<div class="card" style="margin-bottom:16px"><h2>Kush je ti?</h2><p class="mute" style="margin-top:0">Zgjidhe një herë. Pastaj faqja të njeh vetë sa herë e hap nga llogaria jote.</p><div class="quick">${people().filter(p=>!p.uid).map(p=>`<button class="b" data-claim="${esc(p.id)}">Unë jam ${esc(p.name)}</button>`).join('')||'<span class="mute">Të dy emrat janë lidhur me hyrje të tjera. Liroje njërin te Rregullat.</span>'}</div></div>`:'';
-  const N=[];const now=new Date();const ym=today.slice(0,7);const dLeft=7-((now.getDay()+6)%7);
-  for(const g of hs){const wk=S.checkins.filter(c=>c.goal===g.id&&c.person===me&&c.date>=ws).length;const on=S.checkins.some(c=>c.goal===g.id&&c.person===me&&c.date===today);const needW=g.perWeek-wk;if(needW>0&&needW>=dLeft-(on?1:0))N.push(`${esc(g.title)}: të duhen edhe ${needW} herë këtë javë dhe kanë mbetur ${dLeft} ditë.`)}
-  if(S.loaded&&now.getDate()>=3&&!S.incomes.some(i=>i.person===me&&i.date.slice(0,7)===ym))N.push('Rroga e këtij muaji nuk është futur ende.');
-  if(S.loaded&&now.getDate()>=5)for(const f of fixed()){if(!S.moves.some(m=>m.account==='fx_'+f.id&&m.date.slice(0,7)===ym))N.push(`${esc(f.name)} nuk është shënuar si e paguar këtë muaj.`)}
-  const nud=N.map(t=>`<div class="nudge">${t}</div>`).join('');
-  $('#todayBox').innerHTML=ask+`<div class="card today"><h2 style="margin-bottom:2px">Sot · ${esc(nm)}</h2><div class="mute">${hs.length?(left?`${left} zakone për t'u shënuar sot`:'Të gjitha zakonet e sotme u shënuan'):'Shto një zakon te Golat për ta parë këtu'}</div>
-  ${nud}<ul class="chk">${hs.map(g=>{const on=S.checkins.some(c=>c.goal===g.id&&c.person===me&&c.date===today);const wk=S.checkins.filter(c=>c.goal===g.id&&c.person===me&&c.date>=ws).length;
-    return `<li class="${on?'done':''}"><button class="box" data-ck="${esc(g.id)}|${esc(me)}|${today}" aria-pressed="${on}" aria-label="${esc(g.title)}">${on?'✓':''}</button><span>${esc(g.title)}</span><span class="mute" style="flex:none;text-decoration:none">${wk} / ${esc(g.perWeek)} këtë javë</span></li>`}).join('')}
-  ${ts.length?`<li class="mute" style="font-size:13px;padding-top:12px">Hapat e radhës</li>`:''}${ts.map(({g,t})=>`<li><button class="box" data-task="${esc(g.id)}|${esc(t.id)}" aria-pressed="false" aria-label="${esc(t.text)}"></button><span>${esc(t.text)}<br><small class="mute" style="font-size:13px">${esc(g.title)}</small></span></li>`).join('')}</ul>
-  <div class="quick"><button class="b" data-go="fMove">+ Shpenzim</button><button class="b g" data-go="fInc">+ E ardhur</button></div></div>`}
+  $('#dAsk').innerHTML=myUid&&S.loaded&&!bound()?`<div class="card" style="margin-bottom:16px"><h2>Kush je ti?</h2><p class="mute" style="margin-top:0">Zgjidhe një herë. Pastaj faqja të njeh vetë sa herë e hap nga llogaria jote.</p><div class="quick">${people().filter(p=>!p.uid).map(p=>`<button class="b" data-claim="${esc(p.id)}">Unë jam ${esc(p.name)}</button>`).join('')||'<span class="mute">Të dy emrat janë lidhur me hyrje të tjera. Liroje njërin te Rregullat.</span>'}</div></div>`:'';
+  const now=new Date(),h=now.getHours();$('#dHi').textContent=(h<12?'Mirëmëngjes':h<18?'Mirëdita':'Mirëmbrëma')+(people().length?', '+f1(pName(me)):'');
+  $('#dDate').textContent=DAYS[now.getDay()]+', '+now.getDate()+' '+MNF[now.getMonth()].toLowerCase();
+  const N=[];const ym=today.slice(0,7);const dLeft=7-((now.getDay()+6)%7);
+  for(const g of hs){const wk=S.checkins.filter(c=>c.goal===g.id&&c.person===me&&c.date>=ws).length;const on=S.checkins.some(c=>c.goal===g.id&&c.person===me&&c.date===today);const needW=g.perWeek-wk;if(needW>0&&needW>=dLeft-(on?1:0))N.push(`<span>${esc(g.title)}: të duhen edhe ${needW} herë këtë javë, kanë mbetur ${dLeft} ditë.</span>`)}
+  if(S.loaded&&people().length&&now.getDate()>=3&&!S.incomes.some(i=>i.person===me&&i.date.slice(0,7)===ym))N.push('<span>Rroga jote e këtij muaji nuk është futur ende.</span><a href="#hyrje">Shtoje</a>');
+  if(S.loaded&&now.getDate()>=5){const un=fixed().filter(f=>fxPaid(f,ym).reduce((t,m)=>t+m.amount,0)<f.amount);if(un.length)N.push(`<span>${un.length===1?esc(un[0].name)+' nuk është paguar':un.length+' fikse nuk janë paguar'} këtë muaj (${lek(un.reduce((t,f)=>t+f.amount,0))}).</span><a href="#hyrje">Paguaj</a>`)}
+  $('#dAlerts').innerHTML=N.map(t=>`<div class="dal">${t}</div>`).join('');
+  $('#dToday').innerHTML=`<div class="ct"><h3>Për sot</h3><span>${hs.length?(left?left+' për t\'u shënuar':'Të gjitha u shënuan'):''}</span></div>`+((hs.length||ts.length)?`<ul class="chk">${hs.map(g=>{const on=S.checkins.some(c=>c.goal===g.id&&c.person===me&&c.date===today);const wk=S.checkins.filter(c=>c.goal===g.id&&c.person===me&&c.date>=ws).length;
+    return `<li class="${on?'done':''}"><button class="box" data-ck="${esc(g.id)}|${esc(me)}|${today}" aria-pressed="${on}" aria-label="${esc(g.title)}">${on?'✓':''}</button><span>${esc(g.title)}</span><span class="mute" style="flex:none;text-decoration:none;font-size:13px">${wk} / ${esc(g.perWeek)} këtë javë</span></li>`}).join('')}
+  ${ts.length?`<li class="hmon" style="padding-top:12px">Hapat e radhës</li>`:''}${ts.map(({g,t})=>`<li><button class="box" data-task="${esc(g.id)}|${esc(t.id)}" aria-pressed="false" aria-label="${esc(t.text)}"></button><span>${esc(t.text)}<br><small class="mute" style="font-size:13px">${esc(g.title)}</small></span></li>`).join('')}</ul>`:'<p class="mute" style="margin:0">Asgjë për sot. Shto një zakon ose hapa te <a href="#gola">Golat</a>.</p>')}
 function renderSummary(){
-  renderToday();renderHero();
-  const pp=people();const ym=today.slice(0,7);
-  const month=S.incomes.filter(i=>i.date.slice(0,7)===ym);
-  const tot=month.reduce((s,i)=>s+i.amount,0);
-  const expected=pp.reduce((s,p)=>s+p.income,0);
-  const last=[...S.incomes].sort((a,b)=>b.date.localeCompare(a.date))[0];
-  let html=`<div class="card"><div class="mute">Të ardhura këtë muaj</div><div class="big">${lek(tot)}</div><div class="mute">nga ${lek(expected)} të pritura, nga të cilat ${lek(fixed().reduce((s,f)=>s+f.amount,0))} fikse · ${pp.map(p=>esc(p.name)+' '+lek(month.filter(i=>i.person===p.id).reduce((s,i)=>s+i.amount,0))).join(' · ')}</div></div>`;
-  if(last){html+=`<div class="card"><div class="mute">Ndarja e të ardhurës së fundit · ${esc(pName(last.person))} · ${esc(last.date)}</div><div class="big">${lek(last.amount)}</div>${splitBar(last.split,last.amount)}</div>`}
-  else html+=`<div class="card"><div class="mute">Ende asnjë e ardhur</div><p>Shtoni rrogën e parë te <a href="#hyrje">Të ardhurat</a> dhe ajo ndahet vetë në llogari.</p></div>`;
-  $('#sumTop').innerHTML=html;
-
+  renderToday();renderDash();
   const mg=S.goals.filter(g=>g.kind==='money');
   $('#moneyGoals').innerHTML=mg.length?mg.map(moneyCard).join(''):`<div class="card mute">Asnjë gol financiar. Shtoni një te <a href="#gola">Golat</a>.</div>`;
   const hg=S.goals.filter(g=>g.kind==='habit');
   $('#habitGoals').innerHTML=hg.length?hg.map(habitCard).join(''):`<div class="card mute">Asnjë zakon. Shtoni palestër, meditim, ushqim të shëndetshëm te <a href="#gola">Golat</a>.</div>`;
 }
-function renderHero(){
-  const g=S.goals.filter(x=>x.kind==='money'&&x.owner==='shared').sort((a,b)=>b.target-a.target)[0];
-  let left='<div class="mute">Shtoni një gol të përbashkët financiar për ta parë këtu.</div>';
-  if(g){const own=owners('shared');const cur=balance(g.account,own,g.start)+opening(g.account,own);const pct=Math.max(0,Math.min(100,cur/g.target*100));const C=2*Math.PI*44;
-    left=`<div><div class="mute" style="text-align:center">Goli i përbashkët</div><h2 style="text-align:center;margin:4px 0 12px">${esc(g.title)}</h2>
-    <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="9"/><circle cx="50" cy="50" r="44" fill="none" stroke="#ffb400" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct/100)}"/></svg>
-    <div><b>${pct.toFixed(0)}%</b><span class="mute">${lek(cur)}<br>nga ${lek(g.target)}</span></div></div></div>`}
-  const pp=people();const ym=today.slice(0,7);
-  const right=`<div><div class="mute">Si u nda paraja këtë muaj</div>${pp.map(p=>{const inc=S.incomes.filter(i=>i.person===p.id&&i.date.slice(0,7)===ym);const tot=inc.reduce((s,i)=>s+i.amount,0);const sp={};inc.forEach(i=>Object.entries(i.split||{}).forEach(([k,v])=>sp[k]=(sp[k]||0)+v));
-    return `<div class="pbar"><div class="row" style="border-color:rgba(255,255,255,.12)"><span><span class="av" style="background:${p.id==='a'?'var(--a)':'var(--m)'}">${esc(p.name.slice(0,1))}</span>${esc(p.name)}</span><span class="num">${lek(tot)}</span></div>${tot?`<div class="split">${Object.entries(sp).map(([k,v])=>`<span style="width:${(v/tot*100).toFixed(2)}%;background:${accColor(k)}" title="${esc(accName(k))}"></span>`).join('')}</div>`:'<div class="mute">Pa të ardhura këtë muaj</div>'}</div>`}).join('')}
-    <div style="display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px">${allAcc().map(a=>`<span class="mute" style="font-size:13px"><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${accColor(a.id)}"></span> ${esc(a.name)} ${a.fixed?'fikse':esc(a.pct)+'%'}</span>`).join('')}</div></div>`;
-  $('#hero').innerHTML=left+right;
-}
+function renderDash(){const pp=people(),all=pp.map(p=>p.id),ym=today.slice(0,7);
+  const inc=S.incomes.filter(i=>String(i.date).slice(0,7)===ym),mv=S.moves.filter(m=>String(m.date).slice(0,7)===ym);
+  const tin=inc.reduce((t,i)=>t+i.amount,0),tout=mv.reduce((t,m)=>t+m.amount,0),exp=pp.reduce((t,p)=>t+(+p.income||0),0);
+  const bals=allAcc().map(a=>({a,b:balance(a.id,all)})),total=bals.reduce((t,x)=>t+x.b,0);
+  const fx=fixed(),fxA=fx.reduce((t,f)=>t+f.amount,0),fxP=fx.reduce((t,f)=>t+Math.min(f.amount,fxPaid(f,ym).reduce((q,m)=>q+m.amount,0)),0),fxN=fx.filter(f=>fxPaid(f,ym).reduce((q,m)=>q+m.amount,0)>=f.amount).length;
+  const mon=MNF[new Date().getMonth()].toLowerCase();
+  $('#dKpi').innerHTML=`<div class="kpi"><div class="l">Gjendja gjithsej</div><div class="v">${nf(total)}<small>Lek</small></div><div class="s">në ${allAcc().length} llogari</div></div>
+  <div class="kpi"><div class="l">Hynë në ${mon}</div><div class="v">${nf(tin)}<small>Lek</small></div><div class="s">${exp?Math.round(tin/exp*100)+'% e '+nf(exp)+' të pritura':'pa rroga të vendosura'}</div><div class="rail"><i style="width:${exp?Math.min(100,tin/exp*100):0}%;background:var(--s)"></i></div></div>
+  <div class="kpi"><div class="l">Dolën në ${mon}</div><div class="v">${nf(tout)}<small>Lek</small></div><div class="s">${tin?Math.round(tout/tin*100)+'% e asaj që hyri':mv.length+' shpenzime'}</div><div class="rail"><i style="width:${tin?Math.min(100,tout/tin*100):0}%;background:var(--acc)"></i></div></div>
+  <div class="kpi"><div class="l">Fikset e paguara</div><div class="v">${fxN}<small>nga ${fx.length}</small></div><div class="s">${nf(fxP)} nga ${nf(fxA)} Lek</div><div class="rail"><i style="width:${fxA?fxP/fxA*100:0}%;background:var(--p)"></i></div></div>`;
+  /* donut: where the money is */
+  const sl=[...bals.filter(x=>!x.a.fixed&&x.b>0).map(x=>({id:x.a.id,n:x.a.name,v:x.b,c:accColor(x.a.id)}))];const fb=bals.filter(x=>x.a.fixed).reduce((t,x)=>t+Math.max(0,x.b),0);
+  const pos=sl.reduce((t,x)=>t+x.v,0)+fb,R=40,C=2*Math.PI*R;let off=0;const arcs=[...sl,...(fb?[{n:'Fikset (të papaguara ende)',v:fb,c:'#8b93a1'}]:[])];
+  $('#dDonut').innerHTML=`<div class="ct"><h3>Ku janë paratë</h3><span>shtyp një llogari për historinë</span></div>`+(pos>0?`<div class="donut"><div class="dz"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${R}" fill="none" stroke="var(--line)" stroke-width="13"/>${arcs.map(x=>{const L=x.v/pos*C,g=arcs.length>1?1.2:0;const o=`<circle cx="50" cy="50" r="${R}" fill="none" stroke="${x.c}" stroke-width="13" stroke-dasharray="${Math.max(0,L-g)} ${C}" stroke-dashoffset="${-off}"/>`;off+=L;return o}).join('')}</svg><div><b>${nf(pos)}</b><span>Lek</span></div></div>
+   <div class="lg">${sl.map(x=>`<button type="button" data-acc="${esc(x.id)}"><i style="background:${x.c}"></i><span class="n">${esc(x.n)}</span><b>${nf(x.v)}</b><em>${Math.round(x.v/pos*100)}%</em></button>`).join('')}${fb?`<button type="button" data-go2="hyrje"><i style="background:#8b93a1"></i><span class="n">Fikset, në pritje</span><b>${nf(fb)}</b><em>${Math.round(fb/pos*100)}%</em></button>`:''}</div></div>`:'<p class="mute" style="margin:0">Ende pa para në llogari. Shto të ardhurën e parë dhe ajo ndahet vetë.</p>');
+  /* per person */
+  $('#dPeople').innerHTML=`<div class="ct"><h3>Secili këtë muaj</h3><span>${mon}</span></div>`+(pp.length?pp.map(p=>{const mine=inc.filter(i=>i.person===p.id),t=mine.reduce((q,i)=>q+i.amount,0),sp={};mine.forEach(i=>Object.entries(i.split||{}).forEach(([k,v])=>sp[k]=(sp[k]||0)+v));
+    const fxS=Object.entries(sp).filter(([k])=>k.startsWith('fx_')).reduce((q,[,v])=>q+v,0),bd=t-fxS,top=Object.entries(sp).filter(([k])=>!k.startsWith('fx_')).sort((a,b)=>b[1]-a[1])[0];
+    return `<div class="pp"><div class="h"><span class="av" style="background:${p.id==='a'?'var(--a)':'var(--m)'}">${esc(String(p.name).slice(0,1))}</span><strong>${esc(p.name)}</strong><b>${t?lek(t):'—'}</b></div>${t?`<div class="split">${Object.entries(sp).map(([k,v])=>`<span style="width:${(v/t*100).toFixed(2)}%;background:${accColor(k)}" title="${esc(accName(k))}"></span>`).join('')}</div><p>Solli ${tin?+(t/tin*100).toFixed(1):0}% të të ardhurave. ${nf(fxS)} shkuan te fikset dhe ${nf(bd)} te buxhetet${top?', më shumë te '+esc(accName(top[0]))+' ('+nf(top[1])+')':''}.</p>`:`<p>Ende pa të ardhur këtë muaj. Pritet ${lek(+p.income||0)}.</p>`}</div>`}).join(''):'<p class="mute" style="margin:0">Shto dy personat te Rregullat.</p>');
+  /* main goal */
+  const g=S.goals.filter(x=>x.kind==='money').sort((a,b)=>(b.owner==='shared')-(a.owner==='shared')||b.target-a.target)[0];
+  if(!g)$('#dGoal').innerHTML=`<div class="ct"><h3>Goli kryesor</h3></div><p class="mute" style="margin:0">Asnjë gol financiar ende. Shto një te <a href="#gola">Golat</a> dhe këtu del ecuria.</p>`;
+  else{const own=owners(g.owner),cur=balance(g.account,own,g.start)+opening(g.account,own),pct=Math.max(0,Math.min(100,cur/g.target*100)),rem=Math.max(0,g.target-cur),pace=g.monthly||monthlyInto(g.account,own),GC=2*Math.PI*42;let txt;
+    if(rem<=0)txt='Objektivi u arrit.';else if(g.deadline){const ml=Math.max(.5,monthsBetween(new Date(),parse(g.deadline))),need=rem/ml,ok=pace>=need*.98;txt=`Mbeten <b>${lek(rem)}</b>. Deri më ${monY(parse(g.deadline))} duhen ${nf(need)} Lek në muaj; ritmi yt është ${nf(pace)}. <span class="${ok?'ok':'warn'}">${ok?'Je në rrugë të mbarë.':'Mungojnë '+nf(need-pace)+' në muaj.'}</span>`}
+    else txt=`Mbeten <b>${lek(rem)}</b>.${pace>0?' Me '+nf(pace)+' Lek në muaj e arrin për rreth '+Math.ceil(rem/pace)+' muaj.':''}`;
+    $('#dGoal').innerHTML=`<div class="ct"><h3>Goli kryesor</h3><span>${esc(pName(g.owner))}</span></div><div class="gring"><div class="dz"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="50" cy="50" r="42" fill="none" stroke="var(--p)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${GC}" stroke-dashoffset="${GC*(1-pct/100)}"/></svg><div><b>${pct.toFixed(0)}%</b></div></div><div style="min-width:0"><h4>${esc(g.title)}</h4><div class="num" style="margin-top:2px">${nf(cur)} <span class="mute">nga ${lek(g.target)}</span></div><p>${txt}</p></div></div>`}
+  /* 6-month trend */
+  const ms=[];for(let k=5;k>=0;k--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-k);ms.push(ymd(d).slice(0,7))}
+  const T=ms.map(m=>({m,i:S.incomes.filter(x=>String(x.date).slice(0,7)===m).reduce((t,x)=>t+x.amount,0),o:S.moves.filter(x=>String(x.date).slice(0,7)===m).reduce((t,x)=>t+x.amount,0)})),mx=Math.max(1,...T.map(x=>Math.max(x.i,x.o)));
+  const nar=innerWidth<700,W=nar?340:600,H=170,bw=nar?18:26,gw=W/6,Y=v=>H-26-v/mx*(H-50);
+  $('#dTrend').innerHTML=`<div class="ct"><h3>6 muajt e fundit</h3><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--s)"></i> hynë &nbsp; <i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--acc)"></i> dolën</span></div>`+(T.some(x=>x.i||x.o)?`<svg class="tr" viewBox="0 0 ${W} ${H}" role="img" aria-label="Hyrjet dhe daljet për 6 muaj"><line x1="0" x2="${W}" y1="${H-26}" y2="${H-26}" stroke="var(--line)"/>${T.map((x,k)=>{const cx=gw*k+gw/2;return `<rect x="${cx-bw-2}" y="${Y(x.i)}" width="${bw}" height="${H-26-Y(x.i)}" rx="5" fill="var(--s)"/><rect x="${cx+2}" y="${Y(x.o)}" width="${bw}" height="${H-26-Y(x.o)}" rx="5" fill="var(--acc)"/>${x.i?`<text x="${cx-bw/2-2}" y="${Y(x.i)-5}" text-anchor="middle">${Math.round(x.i/1000)}k</text>`:''}${x.o?`<text x="${cx+bw/2+2}" y="${Y(x.o)-5}" text-anchor="middle">${Math.round(x.o/1000)}k</text>`:''}<text x="${cx}" y="${H-8}" text-anchor="middle">${MNP[+x.m.slice(5)-1]}</text>`}).join('')}</svg>`:'<p class="mute" style="margin:0">Grafiku mbushet sapo të ketë lëvizje.</p>')}
 function splitBar(split,amount){if(!split)return'';return `<div class="split">${Object.entries(split).map(([id,v])=>`<span style="width:${(v/amount*100).toFixed(2)}%;background:${accColor(id)}" title="${esc(accName(id))}">${v/amount>.09?Math.round(v/amount*100)+'%':''}</span>`).join('')}</div>`+Object.entries(split).map(([id,v])=>`<div class="row"><span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${accColor(id)}"></span> ${esc(accName(id))}</span><span class="num">${lek(v)}</span></div>`).join('')}
 function head(g){return `<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong style="font-size:18px">${esc(g.title)}</strong><span class="tag T-${esc(g.owner)}">${esc(pName(g.owner))}</span></div>`}
 const col=g=>g.owner==='shared'?'var(--s)':g.owner==='a'?'var(--a)':'var(--m)';
@@ -640,7 +670,7 @@ function accSheet(acc){const a=allAcc().find(x=>x.id===acc);if(!a){closeSheet();
   if(op)rows+=`<div class="hmon">Fillimi</div><div class="hrow"><div class="d"><b>Gjendja hapëse</b><span>${bankOf(acc)?esc(bankOf(acc)):'E vendosur te Rregullat'}</span></div><div class="v"><b>${nf(op)}</b></div></div>`;
   openSheet(a.name,accColor(acc),`<div class="mute">${a.fixed?'Fikse · e përbashkët':isShared(acc)?'E përbashkët':'Personale'}${bankOf(acc)?' · '+esc(bankOf(acc)):''}</div><div class="big ${bal<0?'warn':''}" style="font-size:32px;margin:4px 0 12px">${lek(bal)}</div><div class="ptiles" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><span>Hapëse</span><b>${nf(op)}</b></div><div><span>Hyrë</span><b>${nf(tin)}</b></div><div><span>Dalë</span><b>${nf(tout)}</b></div></div>${chart}${rows||'<p class="mute">Asnjë lëvizje ende në këtë llogari.</p>'}`)}
 document.addEventListener('click',e=>{const t=e.target;if(t.closest('[data-shx]')||t.id==='shX'){closeSheet();return}if(t.id==='sheet'){closeSheet();return}
-  const pb=t.closest('[data-pay]');if(pb){if(need())openPay(pb.dataset.pay);return}
+  if(t.closest('[data-go2]')){show(t.closest('[data-go2]').dataset.go2);window.scrollTo(0,0);return}const pb=t.closest('[data-pay]');if(pb){if(need())openPay(pb.dataset.pay);return}
   if(t.closest('[data-del],[data-ed]'))return;const ab=t.closest('[data-acc]');if(ab)accSheet(ab.dataset.acc)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('.acard'))accSheet(e.target.dataset.acc)});
 document.addEventListener('submit',e=>{if(e.target.id!=='fPay')return;e.preventDefault();if(!need())return;const f=fixed().find(x=>x.id===e.target.dataset.fid),amount=num($('#payA').value);if(!f||!(amount>0))return;const id=uid();
@@ -696,7 +726,7 @@ $('#mvAcc').onchange=syncMv;
 $('#balMode').onclick=e=>{const m=e.target.dataset.bm;if(!m)return;localStorage.setItem('balMode',m);renderIncome()};
 $('#pplSave').onclick=()=>{if(!need())return;saveConfig({...S.config,people:pplDraft.map(p=>({id:p.id,name:String(p.name).trim()||p.id,income:+p.income||0,...(p.uid?{uid:p.uid}:{})}))});setDirty('ppl',0);flash('U ruajt.')};
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
-  if(t.dataset.go){show('hyrje');const f=$('#'+t.dataset.go);f.closest('details').open=true;f.scrollIntoView({block:'center'});f.querySelector('input[type=number]').focus();return}
+  if(t.dataset.go){show('hyrje');const f=$('#'+t.dataset.go);f.closest('details').open=true;f.scrollIntoView({block:'center'});f.querySelector('input.money')?.focus();return}
   if(t.dataset.claim){claim(t.dataset.claim);return}
   if(t.dataset.ed){const [c,id]=t.dataset.ed.split('|');const x=S[c].find(v=>v.id===id);if(!x)return;
     if(c==='incomes'){editInc=id;$('#incP').value=x.person;$('#incA').value=fm(x.amount);$('#incD').value=x.date;$('#incN').value=x.note||'';$('#incBtn').textContent='Ruaj ndryshimin';$('#incCancel').hidden=false;$('#fInc').closest('details').open=true;$('#fInc').scrollIntoView({block:'center'});renderPreview()}
