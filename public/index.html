@@ -285,6 +285,10 @@ body.gated header .who,body.gated nav,body.gated main{display:none}
             <label>Data<input id="incD" type="date" required></label>
             <label>Shënim<input id="incN" placeholder="Rroga, bonus…"></label>
           </div>
+          <div class="two">
+            <label>Lloji<select id="incK"><option value="rroge">Rrogë</option><option value="bonus">Bonus</option><option value="divident">Dividend</option><option value="tjeter">Tjetër</option></select></label>
+            <label id="incToL" hidden>Ku shkon<select id="incTo"></select></label>
+          </div>
           <div id="incPrev"></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="b" id="incBtn">Ndaje dhe ruaje</button><button type="button" class="b g" id="incCancel" hidden>Anulo</button></div>
         </form>
@@ -432,14 +436,16 @@ addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h)show(h)})
 
 /* ---------- math ---------- */
 function fixedShare(f,pid){const pp=people();if(f.mode==='half')return f.amount/pp.length;if(f.mode===pid)return f.amount;if(f.mode!=='prop')return 0;const tot=pp.reduce((s,p)=>s+(+p.income||0),0);const me=pp.find(p=>p.id===pid);return tot?f.amount*(me?.income||0)/tot:0}
+const KINDS={rroge:'Rrogë',bonus:'Bonus',divident:'Dividend',tjeter:'E ardhur tjetër'};const isSal=i=>!i.kind||i.kind==='rroge';
 function monthSplits(list){const pp=people();const act={},basis={};
-  pp.forEach(p=>{act[p.id]=list.filter(i=>i.person===p.id).reduce((s,i)=>s+i.amount,0);basis[p.id]=act[p.id]>0?act[p.id]:(+p.income||0)});
+  pp.forEach(p=>{act[p.id]=list.filter(i=>i.person===p.id&&isSal(i)).reduce((s,i)=>s+i.amount,0);basis[p.id]=act[p.id]>0?act[p.id]:(+p.income||0)});
   const tot=pp.reduce((s,p)=>s+basis[p.id],0);
   const share=(f,pid)=>f.mode==='half'?f.amount/pp.length:f.mode===pid?f.amount:f.mode==='prop'&&tot?f.amount*basis[pid]/tot:0;
   const splits={};const acc=accounts();
   for(const p of pp){const due={};fixed().forEach(f=>due[f.id]=Math.round(share(f,p.id)));
     for(const i of list.filter(x=>x.person===p.id).sort((a,b)=>(a.date+a.id).localeCompare(b.date+b.id))){const out={};let left=i.amount;
-      for(const f of fixed()){const v=Math.max(0,Math.min(left,due[f.id]));if(v){out['fx_'+f.id]=v;left-=v;due[f.id]-=v}}
+      if(!isSal(i)&&i.to&&acc.some(a=>a.id===i.to)){out[i.to]=i.amount;splits[i.id]=out;continue}
+      if(isSal(i))for(const f of fixed()){const v=Math.max(0,Math.min(left,due[f.id]));if(v){out['fx_'+f.id]=v;left-=v;due[f.id]-=v}}
       let used=0;acc.forEach((a,k)=>{const v=k===acc.length-1?left-used:Math.round(left*a.pct/100);out[a.id]=v;used+=v});splits[i.id]=out}}
   return {splits,ratio:Object.fromEntries(pp.map(p=>[p.id,tot?basis[p.id]/tot:0])),est:pp.filter(p=>!act[p.id]).map(p=>p.id)}}
 const inMonth=(ym,skip)=>S.incomes.filter(i=>String(i.date).slice(0,7)===ym&&i.id!==skip);
@@ -467,6 +473,7 @@ function render(){
   for(const s of ['#incP','#mvP'])if(document.activeElement!==$(s)){const v=$(s).value;$(s).innerHTML=pOpts;if((editInc||editMove)&&v)$(s).value=v}
   const opt=l=>l.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}${a.fixed?' (fikse)':''}</option>`).join('');
   for(const [s,l] of [['#mvAcc',allAcc()],['#gA',accounts()]]){const v=$(s).value;$(s).innerHTML=opt(l);if(v)$(s).value=v}
+  {const v=$('#incTo').value;$('#incTo').innerHTML='<option value="">Ndaje sipas buxheteve</option>'+accounts().map(a=>`<option value="${esc(a.id)}">Të gjitha te ${esc(a.name)}</option>`).join('');$('#incTo').value=v}
   syncMv();
   if(!editingGoal){const v=$('#gO').value;$('#gO').innerHTML=`<option value="shared">Të përbashkët</option>`+pp.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');if(v)$('#gO').value=v}
   renderSummary();renderGoals();renderIncome();renderMonths();renderRules();renderPreview();
@@ -483,7 +490,7 @@ function renderToday(){const ws=ymd(weekStart());
   $('#dDate').textContent=DAYS[now.getDay()]+', '+now.getDate()+' '+MNF[now.getMonth()].toLowerCase();
   const N=[];const ym=today.slice(0,7);const dLeft=7-((now.getDay()+6)%7);
   for(const g of hs){const wk=S.checkins.filter(c=>c.goal===g.id&&c.person===me&&c.date>=ws).length;const on=S.checkins.some(c=>c.goal===g.id&&c.person===me&&c.date===today);const needW=g.perWeek-wk;if(needW>0&&needW>=dLeft-(on?1:0))N.push(`<span>${esc(g.title)}: të duhen edhe ${needW} herë këtë javë, kanë mbetur ${dLeft} ditë.</span>`)}
-  if(S.loaded&&people().length&&now.getDate()>=3&&!S.incomes.some(i=>i.person===me&&i.date.slice(0,7)===ym))N.push('<span>Rroga jote e këtij muaji nuk është futur ende.</span><a href="#hyrje">Shtoje</a>');
+  if(S.loaded&&people().length&&now.getDate()>=3&&!S.incomes.some(i=>i.person===me&&isSal(i)&&i.date.slice(0,7)===ym))N.push('<span>Rroga jote e këtij muaji nuk është futur ende.</span><a href="#hyrje">Shtoje</a>');
   if(S.loaded&&now.getDate()>=5){const un=fixed().filter(f=>fxPaid(f,ym).reduce((t,m)=>t+m.amount,0)<f.amount);if(un.length)N.push(`<span>${un.length===1?esc(un[0].name)+' nuk është paguar':un.length+' fikse nuk janë paguar'} këtë muaj (${lek(un.reduce((t,f)=>t+f.amount,0))}).</span><a href="#hyrje">Paguaj</a>`)}
   $('#dAlerts').innerHTML=N.map(t=>`<div class="dal">${t}</div>`).join('');
   $('#dToday').innerHTML=`<div class="ct"><h3>Për sot</h3><span>${hs.length?(left?left+' për t\'u shënuar':'Të gjitha u shënuan'):''}</span></div>`+((hs.length||ts.length)?`<ul class="chk">${hs.map(g=>{const on=S.checkins.some(c=>c.goal===g.id&&c.person===me&&c.date===today);const wk=S.checkins.filter(c=>c.goal===g.id&&c.person===me&&c.date>=ws).length;
@@ -590,12 +597,12 @@ function renderIncome(){
   $('#balances').innerHTML=allAcc().map(a=>`<div class="card acard" data-acc="${esc(a.id)}" tabindex="0" role="button"><div style="display:flex;gap:8px;align-items:center"><span style="width:12px;height:12px;border-radius:3px;background:${accColor(a.id)}"></span><strong>${esc(a.name)}</strong></div><div class="mute">${a.fixed?'Fikse · e përbashkët':isShared(a.id)?'E përbashkët':'Personale'}${bankOf(a.id)?' · '+esc(bankOf(a.id)):''}</div>
    <div class="big" style="font-size:28px;margin-top:6px">${lek(balance(a.id,pp.map(p=>p.id)))}</div>${opening(a.id)?`<div class="row"><span class="mute">Gjendja hapëse</span><span class="num">${lek(opening(a.id))}</span></div>`:''}${isShared(a.id)?pp.map(p=>`<div class="row"><span class="mute">Kontributi i ${esc(p.name)}</span><span class="num">${lek(contrib(a.id,p.id))}</span></div>`).join('')+`<div class="row"><span class="mute">Shpenzuar nga kutia</span><span class="num">${lek(S.moves.filter(m=>m.account===a.id).reduce((s,m)=>s+m.amount,0))}</span></div>`:pp.map(p=>`<div class="row"><span class="mute">${esc(p.name)}</span><span class="num">${lek(balance(a.id,[p.id]))}</span></div>`).join('')}<div class="more">Shiko historinë</div></div>`).join('');renderFxPay();if(sheetAcc&&$('#sheet').open)accSheet(sheetAcc);
   const ev=[...S.incomes.map(i=>({...i,t:'in'})),...S.moves.map(m=>({...m,t:'out'}))].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30);
-  $('#log').innerHTML=ev.length?ev.map(e=>`<div class="row"><span>${esc(e.date)} · ${esc(pName(e.person))} · ${e.t==='in'?'E ardhur':esc(accName(e.account))}${e.note?' · '+esc(e.note):''}</span><span class="num ${e.t==='in'?'ok':''}">${e.t==='in'?'+':'−'}${lek(e.amount)} <button class="x" data-ed="${e.t==='in'?'incomes':'moves'}|${esc(e.id)}">Ndrysho</button><button class="x" data-del="${e.t==='in'?'incomes':'moves'}|${esc(e.id)}" aria-label="Fshi">Fshi</button></span></div>`).join(''):'<span class="mute">Asgjë ende.</span>';
+  $('#log').innerHTML=ev.length?ev.map(e=>`<div class="row"><span>${esc(e.date)} · ${esc(pName(e.person))} · ${e.t==='in'?esc(KINDS[e.kind||'rroge']):esc(accName(e.account))}${e.note?' · '+esc(e.note):''}</span><span class="num ${e.t==='in'?'ok':''}">${e.t==='in'?'+':'−'}${lek(e.amount)} <button class="x" data-ed="${e.t==='in'?'incomes':'moves'}|${esc(e.id)}">Ndrysho</button><button class="x" data-del="${e.t==='in'?'incomes':'moves'}|${esc(e.id)}" aria-label="Fshi">Fshi</button></span></div>`).join(''):'<span class="mute">Asgjë ende.</span>';
 }
 function renderPreview(){const a=num($('#incA').value);if(!(a>0&&accounts().length)){$('#incPrev').innerHTML='';return}
-  const pid=$('#incP').value,d=$('#incD').value;const m=monthSplits([...inMonth(d.slice(0,7),editInc),{id:'_new',person:pid,amount:a,date:d}]);
-  $('#incPrev').innerHTML=splitBar(m.splits._new,a)+(fixed().some(f=>f.mode==='prop')?`<p class="mute">Fikset këtë muaj ndahen ${people().map(p=>esc(p.name)+' '+(m.ratio[p.id]*100).toFixed(1)+'%'+(m.est.includes(p.id)?' (vlerësim, pa rrogë ende)':'')).join(' · ')}. Kur hyn rroga tjetër, ndarja e muajit rregullohet vetë.</p>`:'')}
-$('#incP').onchange=renderPreview;$('#incD').onchange=renderPreview;
+  const pid=$('#incP').value,d=$('#incD').value;const m=monthSplits([...inMonth(d.slice(0,7),editInc),{id:'_new',person:pid,amount:a,date:d,...($('#incK').value!=='rroge'?{kind:$('#incK').value,to:$('#incTo').value||undefined}:{})}]);const xk=$('#incK').value!=='rroge';
+  $('#incPrev').innerHTML=splitBar(m.splits._new,a)+(xk?`<p class="mute">${esc(KINDS[$('#incK').value])} nuk prek ndarjen e fikseve. ${$('#incTo').value?'Shkon i gjithi te '+esc(accName($('#incTo').value))+'.':'Ndahet i gjithi sipas përqindjeve të buxheteve.'}</p>`:fixed().some(f=>f.mode==='prop')?`<p class="mute">Fikset këtë muaj ndahen ${people().map(p=>esc(p.name)+' '+(m.ratio[p.id]*100).toFixed(1)+'%'+(m.est.includes(p.id)?' (vlerësim, pa rrogë ende)':'')).join(' · ')}. Kur hyn rroga tjetër, ndarja e muajit rregullohet vetë.</p>`:'')}
+$('#incK').onchange=()=>{syncInc();renderPreview()};$('#incTo').onchange=renderPreview;$('#incP').onchange=renderPreview;$('#incD').onchange=renderPreview;
 $('#incA').oninput=renderPreview;
 
 function renderGoals(){
@@ -646,9 +653,10 @@ $('#me').onchange=e=>{me=e.target.value;try{localStorage.setItem('golat-me',me)}
 $('#incD').value=today;$('#mvD').value=today;$('#gS').value=today;
 $('#fInc').onsubmit=e=>{e.preventDefault();if(!need())return;const amount=num($('#incA').value);if(!(amount>0))return;
   if(Math.abs(accounts().reduce((s,a)=>s+a.pct,0)-100)>.01){flash('Rregullat nuk bëjnë 100%. Rregullojini te Rregullat e ndarjes.');return}
-  const id=editInc||uid(),d=$('#incD').value,ym=d.slice(0,7);const was=S.incomes.find(i=>i.id===id);const rec={id,person:$('#incP').value,amount,date:d,note:$('#incN').value.trim()};const list=[...inMonth(ym,id),rec];const m=monthSplits(list);
+  const id=editInc||uid(),d=$('#incD').value,ym=d.slice(0,7);const was=S.incomes.find(i=>i.id===id);const kind=$('#incK').value;const rec={id,person:$('#incP').value,amount,date:d,note:$('#incN').value.trim()};if(kind!=='rroge'){rec.kind=kind;if($('#incTo').value)rec.to=$('#incTo').value}const list=[...inMonth(ym,id),rec];const m=monthSplits(list);
   put('incomes',id,{...rec,split:m.splits[id]});resplit(ym,list.filter(i=>i.id!==id).length?list:[]);if(was&&was.date.slice(0,7)!==ym)resplit(was.date.slice(0,7),inMonth(was.date.slice(0,7),id));resetInc()};
-function resetInc(){editInc=null;$('#incA').value='';$('#incN').value='';$('#incBtn').textContent='Ndaje dhe ruaje';$('#incCancel').hidden=true;renderPreview()}
+function syncInc(){const x=$('#incK').value!=='rroge';$('#incToL').hidden=!x;$('#incN').placeholder=x?'Nga kush, për çfarë…':'Rroga e muajit…'}
+function resetInc(){editInc=null;$('#incK').value='rroge';$('#incTo').value='';syncInc();$('#incA').value='';$('#incN').value='';$('#incBtn').textContent='Ndaje dhe ruaje';$('#incCancel').hidden=true;renderPreview()}
 function syncMv(){const sh=isShared($('#mvAcc').value);$('#mvPL').hidden=sh;$('#mvSh').hidden=!sh}
 function resetMove(){editMove=null;$('#mvA').value='';$('#mvN').value='';$('#mvBtn').textContent='Zbrit nga llogaria';$('#mvCancel').hidden=true}
 $('#incCancel').onclick=resetInc;$('#mvCancel').onclick=resetMove;
@@ -677,7 +685,7 @@ function openPay(fid){const f=fixed().find(x=>x.id===fid);if(!f)return;sheetAcc=
   openSheet('Paguaj '+f.name,accColor('fx_'+f.id),`<form id="fPay" data-fid="${esc(f.id)}"><p class="mute" style="margin-top:0">Shuma është vendosur vetë sipas rregullit${paid?' (mbetja e këtij muaji)':''}. Ndryshoje vetëm nëse fatura doli ndryshe.</p><div class="two"><label>Shuma (Lek)<input id="payA" class="money" type="text" inputmode="numeric" autocomplete="off" required value="${fm(left)}"></label><label>Data<input id="payD" type="date" required value="${today}"></label></div><label>Shënim<input id="payN" value="${esc(f.name)} ${esc(MNP[new Date().getMonth()])}"></label><div style="display:flex;gap:8px;margin-top:6px"><button class="b" style="flex:1">Shëno si të paguar</button><button type="button" class="b g" data-shx>Anulo</button></div></form>`)}
 /* ---------- account history ---------- */
 function accEntries(acc){const sh=isShared(acc),ev=[];
-  for(const i of S.incomes){const v=i.split?.[acc]||0;if(v)ev.push({date:i.date,v,who:i.person,label:i.note||'E ardhur',t:'in'})}
+  for(const i of S.incomes){const v=i.split?.[acc]||0;if(v)ev.push({date:i.date,v,who:i.person,label:i.note||KINDS[i.kind||'rroge'],t:'in'})}
   for(const m of S.moves)if(m.account===acc)ev.push({date:m.date,v:-m.amount,who:m.person,label:m.note||'Shpenzim',t:'out',id:m.id});
   ev.sort((a,b)=>String(a.date).localeCompare(String(b.date))||(a.t==='in'?-1:1));let run=opening(acc);for(const e of ev){run+=e.v;e.run=run}return ev}
 function accSheet(acc){const a=allAcc().find(x=>x.id===acc);if(!a){closeSheet();return}sheetAcc=acc;const ev=accEntries(acc),op=opening(acc),bal=ev.length?ev[ev.length-1].run:op;
@@ -748,7 +756,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   if(t.dataset.go){show('hyrje');const f=$('#'+t.dataset.go);f.closest('details').open=true;f.scrollIntoView({block:'center'});f.querySelector('input.money')?.focus();return}
   if(t.dataset.claim){claim(t.dataset.claim);return}
   if(t.dataset.ed){const [c,id]=t.dataset.ed.split('|');const x=S[c].find(v=>v.id===id);if(!x)return;
-    if(c==='incomes'){editInc=id;$('#incP').value=x.person;$('#incA').value=fm(x.amount);$('#incD').value=x.date;$('#incN').value=x.note||'';$('#incBtn').textContent='Ruaj ndryshimin';$('#incCancel').hidden=false;$('#fInc').closest('details').open=true;$('#fInc').scrollIntoView({block:'center'});renderPreview()}
+    if(c==='incomes'){editInc=id;$('#incP').value=x.person;$('#incA').value=fm(x.amount);$('#incD').value=x.date;$('#incN').value=x.note||'';$('#incK').value=x.kind||'rroge';$('#incTo').value=x.to||'';syncInc();$('#incBtn').textContent='Ruaj ndryshimin';$('#incCancel').hidden=false;$('#fInc').closest('details').open=true;$('#fInc').scrollIntoView({block:'center'});renderPreview()}
     else{editMove=id;$('#mvP').value=x.person;$('#mvAcc').value=x.account;$('#mvA').value=fm(x.amount);$('#mvD').value=x.date;$('#mvN').value=x.note||'';$('#mvBtn').textContent='Ruaj ndryshimin';$('#mvCancel').hidden=false;syncMv();$('#fMove').closest('details').open=true;$('#fMove').scrollIntoView({block:'center'})}
     return}
   if(t.dataset.ck){if(!need())return;const [g,p,d]=t.dataset.ck.split('|');const id=g+'_'+p+'_'+d;S.checkins.some(c=>c.id===id)?del('checkins',id):put('checkins',id,{id,goal:g,person:p,date:d})}
