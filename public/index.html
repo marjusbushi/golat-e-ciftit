@@ -92,6 +92,75 @@ details[open]>summary::before{content:'−'}details[open]>summary{margin-bottom:
 .quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.quick .b{flex:1 1 140px}
 @media(max-width:700px){nav{position:fixed;top:auto;bottom:0;left:0;right:0;border-bottom:0;border-top:1px solid var(--line);padding:0 4px env(safe-area-inset-bottom);justify-content:space-around}nav button{flex:1;border-bottom:0;border-top:3px solid transparent;padding:12px 2px;font-size:14px}main{padding-bottom:110px}}
 @media(min-width:901px){body:not(.gated) nav{position:fixed;top:0;left:0;bottom:0;width:212px;flex-direction:column;gap:6px;padding:28px 14px;border-bottom:0;border-right:1px solid var(--line);overflow:auto}body:not(.gated) nav::before{content:"Menu";font-size:13px;color:var(--mute);padding:0 14px 8px}body:not(.gated) nav button{border-bottom:0;border-radius:12px;text-align:left;padding:12px 14px}body:not(.gated) nav button[aria-selected=true]{background:var(--card);box-shadow:inset 3px 0 0 var(--acc)}body:not(.gated) header,body:not(.gated) main{margin-left:212px}}
+
+/* ===== Design system v2: tokens, then components ===== */
+:root{--bg:light-dark(#f4f5f7,#0b0e13);--card:light-dark(#fff,#151a21);--field:light-dark(#fff,#0e1218);--line:light-dark(#e3e6ea,#262c35);--line2:light-dark(#cfd4da,#343c47);--ink:light-dark(#14181d,#eef1f5);--mute:light-dark(#5c6672,#9aa4b0);--p:light-dark(#0f3d2e,#1f7a5a);--pt:light-dark(#0f3d2e,#86dcb9);--ptint:light-dark(#e8f1ed,#16271f);--r1:8px;--r2:12px;--r3:16px;--sh:0 1px 2px rgb(16 24 40/.05),0 1px 3px rgb(16 24 40/.04)}
+body{font:15px/1.5 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1{font-size:clamp(24px,3.2vw,30px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:17px;font-weight:700;letter-spacing:-.005em;margin:0 0 12px}
+header{padding:24px max(4vw,16px) 0;align-items:center}
+header .mute{font-size:13px}
+main{padding:20px max(4vw,16px) 72px;max-width:1120px}
+.grid{gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r3);padding:20px;box-shadow:var(--sh)}
+.mute{font-size:13.5px}
+.row{padding:9px 0;font-size:14.5px}
+label{font-size:13px;font-weight:600;gap:6px}
+input,select,textarea{font:15px Figtree,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--field);color:var(--ink);min-height:44px;width:100%;transition:border-color .15s,box-shadow .15s}
+input::placeholder,textarea::placeholder{color:light-dark(#a3abb5,#5d6773)}
+input:hover,select:hover,textarea:hover{border-color:light-dark(#aab1ba,#4a5360)}
+input:focus,select:focus,textarea:focus,input:focus-visible,select:focus-visible{outline:0;border-color:var(--pt);box-shadow:0 0 0 3px color-mix(in srgb,var(--pt) 22%,transparent)}
+input.money{font-variant-numeric:tabular-nums;font-weight:600}
+input[type=checkbox]{accent-color:var(--p)}
+.two{gap:12px}form{gap:12px}
+button.b{font:600 15px Figtree,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--p);background:var(--p);color:#fff;transition:filter .15s,background .15s,transform .05s}
+button.b:hover{filter:brightness(1.15)}button.b:active{transform:translateY(1px)}
+button.b.g{background:var(--card);color:var(--ink);border:1px solid var(--line2)}
+button.b.g:hover{filter:none;background:var(--bg)}
+button.x{font:600 13px Figtree,sans-serif;color:var(--mute);border-radius:8px;padding:0 10px;min-height:32px;transition:background .15s,color .15s}
+button.x:hover{background:var(--bg);color:var(--ink)}
+button.x[data-arm]:hover,button.x[data-frm]:hover,button.x[data-del]:hover{color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+button:focus-visible{outline:3px solid color-mix(in srgb,var(--pt) 45%,transparent);outline-offset:2px}
+.seg{background:var(--card);border-color:var(--line);padding:4px;box-shadow:var(--sh)}
+.seg button{font:600 14px Figtree,sans-serif;padding:8px 16px;min-height:36px}
+.seg button.on{background:var(--p);color:#fff}
+summary{font-size:17px;font-weight:700}
+summary::before{width:30px;height:30px;background:var(--ptint);color:var(--pt);font-size:20px;font-weight:600}
+.today{border:1px solid var(--line);box-shadow:var(--sh),inset 0 3px 0 var(--acc)}
+.note,.nudge{border:1px solid light-dark(#f3e3ad,#4a3f17)}
+.ebox{background:var(--bg);border-color:var(--line);border-radius:var(--r2);padding:16px}
+.ehead strong{font-size:15px}
+.savebar{position:sticky;bottom:16px;z-index:3;display:flex;align-items:center;gap:10px;margin-top:16px;padding:10px 10px 10px 16px;border-radius:14px;background:var(--ink);color:var(--bg);box-shadow:0 8px 24px rgb(0 0 0/.18)}
+.savebar span{flex:1;font-weight:600;font-size:14px}
+.savebar .b{min-height:38px}.savebar .b.g{background:transparent;color:inherit;border-color:color-mix(in srgb,currentColor 35%,transparent)}.savebar .b.g:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+.savebar .b:not(.g){background:#fff;color:#14181d;border-color:#fff}
+#banner{position:fixed;z-index:20;bottom:24px;right:24px;max-width:min(420px,calc(100vw - 32px));margin:0!important;background:var(--ink);color:var(--bg);border:0;box-shadow:0 8px 24px rgb(0 0 0/.2);font-weight:600;font-size:14px}
+#bTab th,#mTab th{text-transform:uppercase;letter-spacing:.04em;font-size:11.5px}
+nav{background:var(--card)}
+nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;pointer-events:none}
+nav button{display:flex;align-items:center;gap:10px;font:600 15px Figtree,sans-serif}
+nav button span{pointer-events:none}
+nav .brand{display:none}
+nav button[aria-selected=true]{color:var(--pt)}
+@media(min-width:901px){
+ body:not(.gated) nav{width:232px;padding:20px 12px;gap:4px;background:var(--card)}
+ body:not(.gated) nav::before{content:none}
+ body:not(.gated) nav .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;padding:4px 10px 20px}
+ nav .logo{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--p);color:#fff;font-weight:800}
+ body:not(.gated) nav button{padding:10px 12px;border-radius:10px;min-height:42px;transition:background .15s,color .15s}
+ body:not(.gated) nav button:hover{background:var(--bg);color:var(--ink)}
+ body:not(.gated) nav button[aria-selected=true]{background:var(--ptint);color:var(--pt);box-shadow:none}
+ body:not(.gated) header,body:not(.gated) main{margin-left:232px}
+ body:not(.gated) header{padding:28px 40px 0;max-width:1200px}body:not(.gated) main{padding:20px 40px 72px;max-width:1200px}
+}
+@media(max-width:900px){nav{border-bottom:1px solid var(--line)}}
+@media(max-width:700px){
+ nav{border-top:1px solid var(--line);box-shadow:0 -4px 16px rgb(0 0 0/.05)}
+ nav button{flex-direction:column;gap:3px;font-size:11.5px;padding:9px 2px 8px;border-top:0;min-height:56px}
+ nav button[aria-selected=true]{border-color:transparent}
+ .card{padding:16px}.savebar{bottom:76px}
+ #banner{top:auto;bottom:84px;left:16px;right:16px}
+}
 body.gated header .who,body.gated nav,body.gated main{display:none}
 .gate{padding:20px max(5vw,16px) 60px;max-width:520px;display:grid;gap:16px}
 .gate .err{color:var(--bad);font-weight:600}
@@ -100,18 +169,19 @@ body.gated header .who,body.gated nav,body.gated main{display:none}
 </head>
 <body class="gated">
 <header>
-  <div><div class="mute">Plani ynë</div><h1>Golat e çiftit</h1></div>
+  <div><div class="mute" id="pgSub">Plani ynë</div><h1 id="pgTitle">Golat e çiftit</h1></div>
   <div class="who">Unë jam
     <select id="me" style="width:auto"></select>
   </div>
 </header>
 <div id="gate" class="gate"><div class="card mute">Po hapet…</div></div>
 <nav role="tablist">
-  <button data-t="sot" aria-selected="true">Sot</button>
-  <button data-t="hyrje">Paratë</button>
-  <button data-t="muaj">Muajt</button>
-  <button data-t="gola">Golat</button>
-  <button data-t="rregulla">Rregullat</button>
+  <div class="brand"><span class="logo">G</span><span>Golat e çiftit</span></div>
+  <button data-t="sot" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Sot</span></button>
+  <button data-t="hyrje"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg><span>Paratë</span></button>
+  <button data-t="muaj"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span>Muajt</span></button>
+  <button data-t="gola"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".6"/></svg><span>Golat</span></button>
+  <button data-t="rregulla"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Rregullat</span></button>
 </nav>
 <main>
   <div id="banner" class="note" style="margin-bottom:16px"></div>
@@ -132,7 +202,7 @@ body.gated header .who,body.gated nav,body.gated main{display:none}
         <form id="fInc">
           <div class="two">
             <label>Kush<select id="incP"></select></label>
-            <label>Shuma (Lek)<input id="incA" type="number" min="1" step="1" required inputmode="numeric"></label>
+            <label>Shuma (Lek)<input id="incA" class="money" type="text" required inputmode="numeric" autocomplete="off" placeholder="0"></label>
           </div>
           <div class="two">
             <label>Data<input id="incD" type="date" required></label>
@@ -150,7 +220,7 @@ body.gated header .who,body.gated nav,body.gated main{display:none}
             <div id="mvSh" class="mute" style="align-self:end;padding-bottom:12px" hidden>Shpenzim i përbashkët. Zbritet nga kutia e të dyve.</div>
           </div>
           <div class="two">
-            <label>Shuma (Lek)<input id="mvA" type="number" min="1" step="1" required inputmode="numeric"></label>
+            <label>Shuma (Lek)<input id="mvA" class="money" type="text" required inputmode="numeric" autocomplete="off" placeholder="0"></label>
             <label>Data<input id="mvD" type="date" required></label>
           </div>
           <label>Për çfarë<input id="mvN" placeholder="Udhëtim, pushime, investim, qera…"></label>
@@ -185,7 +255,7 @@ body.gated header .who,body.gated nav,body.gated main{display:none}
             <label>Lloji<select id="gK"><option value="money">Për të arritur (para)</option><option value="habit">Për të bërë (zakon)</option></select></label>
           </div>
           <div id="gMoney" class="two">
-            <label>Objektivi (Lek)<input id="gT" type="number" min="1" inputmode="numeric"></label>
+            <label>Objektivi (Lek)<input id="gT" class="money" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></label>
             <label>Llogaria që e ushqen<select id="gA"></select></label>
           </div>
           <div id="gHabit" hidden>
@@ -210,25 +280,20 @@ body.gated header .who,body.gated nav,body.gated main{display:none}
         <h2>1. Shpenzimet fikse</h2>
         <p class="mute" style="margin-top:0">Shuma të caktuara çdo muaj. Dalin të parat nga e ardhura. "Sipas kontributit" do të thotë që secili paguan në raport me të ardhurat reale që ka futur atë muaj. Para se të hyjë rroga e tjetrit, përdoret rroga e deklaruar si vlerësim.</p>
         <div id="fxEdit"></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-          <button class="b g" id="fxAdd" type="button">Shto shpenzim fiks</button>
-          <button class="b" id="fxSave" type="button">Ruaj fikset</button>
-        </div>
+        <button class="b g" id="fxAdd" type="button">+ Shto shpenzim fiks</button>
+        <div class="savebar" id="fxBar" hidden><span>Ke ndryshime të paruajtura</span><button class="b g" data-undo="fx" type="button">Anulo</button><button class="b" id="fxSave" type="button">Ruaj</button></div>
       </div>
       <div class="card" data-rp="acc">
         <h2>2. Buxhetet me përqindje</h2>
         <p class="mute" style="margin-top:0">Pjesa që mbetet pas fikseve ndahet me këto përqindje, për secilin sipas asaj që fut. Totali duhet të jetë 100%.</p>
         <div id="accEdit"></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-          <button class="b g" id="accAdd" type="button">Shto llogari</button>
-          <button class="b" id="accSave" type="button">Ruaj rregullat</button>
-        </div>
-        <p id="accMsg" class="mute"></p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between"><button class="b g" id="accAdd" type="button">+ Shto llogari</button><span id="accMsg" class="mute"></span></div>
+        <div class="savebar" id="accBar" hidden><span>Ke ndryshime të paruajtura</span><button class="b g" data-undo="acc" type="button">Anulo</button><button class="b" id="accSave" type="button">Ruaj</button></div>
       </div>
       <div class="card" data-rp="fam">
         <h2>Të ardhurat e zakonshme mujore</h2>
         <div id="pplEdit"></div>
-        <button class="b" id="pplSave" type="button" style="margin-top:10px">Ruaj</button>
+        <div class="savebar" id="pplBar" hidden><span>Ke ndryshime të paruajtura</span><button class="b g" data-undo="ppl" type="button">Anulo</button><button class="b" id="pplSave" type="button">Ruaj</button></div>
         <h2 style="margin-top:24px">Familja dhe hyrja</h2>
         <div class="row"><span class="mute">Kodi i ftesës për partnerin</span><strong id="invCode" class="num" style="letter-spacing:1px">…</strong></div>
         <div class="row"><span class="mute">Je kyçur si</span><span id="whoMail" class="num"></span></div>
@@ -250,6 +315,8 @@ body.gated header .who,body.gated nav,body.gated main{display:none}
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lek=n=>Math.round(n).toLocaleString('sq-AL')+' Lek';
+const fm=n=>Math.round(+n||0).toLocaleString('en-US');const num=v=>+String(v??'').replace(/[^\d]/g,'')||0;
+document.addEventListener('input',e=>{const el=e.target;if(!el.matches||!el.matches('input.money'))return;const before=el.value.slice(0,el.selectionStart).replace(/\D/g,'').length;const d=el.value.replace(/\D/g,'').replace(/^0+(?=\d)/,'');const v=d?(+d).toLocaleString('en-US'):'';if(v===el.value)return;el.value=v;let pos=0,c=0;while(pos<v.length&&c<before){if(/\d/.test(v[pos]))c++;pos++}try{el.setSelectionRange(pos,pos)}catch(_){}},true);
 const nf=n=>Math.round(n).toLocaleString('sq-AL');
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -275,7 +342,8 @@ const MODES={prop:'Sipas kontributit',half:'Përgjysmë'};
 
 /* ---------- tabs ---------- */
 const tabs=[...document.querySelectorAll('nav button')];
-function show(t){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+t);if(location.hash.slice(1)!==t)history.replaceState(null,'','#'+t)}
+const PG={sot:['Sot','Çfarë ka për sot'],hyrje:['Paratë','Të ardhura, shpenzime dhe gjendja e llogarive'],muaj:['Muajt','Si shkoi çdo muaj'],gola:['Golat','Zakonet dhe objektivat financiare'],rregulla:['Rregullat','Si ndahen paratë dhe kush jeni ju']};
+function show(t){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));if(PG[t]&&!document.body.classList.contains('gated')){$('#pgTitle').textContent=PG[t][0];$('#pgSub').textContent=PG[t][1]}document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+t);if(location.hash.slice(1)!==t)history.replaceState(null,'','#'+t)}
 tabs.forEach(b=>b.onclick=()=>show(b.dataset.t));
 const h0=location.hash.slice(1);if(['sot','hyrje','muaj','gola','rregulla'].includes(h0))show(h0);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h)show(h)});
@@ -425,7 +493,7 @@ function renderIncome(){
   const ev=[...S.incomes.map(i=>({...i,t:'in'})),...S.moves.map(m=>({...m,t:'out'}))].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30);
   $('#log').innerHTML=ev.length?ev.map(e=>`<div class="row"><span>${esc(e.date)} · ${esc(pName(e.person))} · ${e.t==='in'?'E ardhur':esc(accName(e.account))}${e.note?' · '+esc(e.note):''}</span><span class="num ${e.t==='in'?'ok':''}">${e.t==='in'?'+':'−'}${lek(e.amount)} <button class="x" data-ed="${e.t==='in'?'incomes':'moves'}|${esc(e.id)}">Ndrysho</button><button class="x" data-del="${e.t==='in'?'incomes':'moves'}|${esc(e.id)}" aria-label="Fshi">Fshi</button></span></div>`).join(''):'<span class="mute">Asgjë ende.</span>';
 }
-function renderPreview(){const a=+$('#incA').value;if(!(a>0&&accounts().length)){$('#incPrev').innerHTML='';return}
+function renderPreview(){const a=num($('#incA').value);if(!(a>0&&accounts().length)){$('#incPrev').innerHTML='';return}
   const pid=$('#incP').value,d=$('#incD').value;const m=monthSplits([...inMonth(d.slice(0,7),editInc),{id:'_new',person:pid,amount:a,date:d}]);
   $('#incPrev').innerHTML=splitBar(m.splits._new,a)+(fixed().some(f=>f.mode==='prop')?`<p class="mute">Fikset këtë muaj ndahen ${people().map(p=>esc(p.name)+' '+(m.ratio[p.id]*100).toFixed(1)+'%'+(m.est.includes(p.id)?' (vlerësim, pa rrogë ende)':'')).join(' · ')}. Kur hyn rroga tjetër, ndarja e muajit rregullohet vetë.</p>`:'')}
 $('#incP').onchange=renderPreview;$('#incD').onchange=renderPreview;
@@ -437,31 +505,33 @@ function renderGoals(){
 const BANKS=['Banka Kombëtare Tregtare (BKT)','Raiffeisen Bank','Credins Bank','Intesa Sanpaolo Bank Albania','OTP Bank Albania','Tirana Bank','Union Bank','ProCredit Bank','Fibank Albania','Banka Amerikane e Investimeve (ABI)','United Bank of Albania','Cash (para në dorë)','Tjetër'];
 let accDraft=null,pplDraft=null,fxDraft=null;
 function renderRules(){
-  if(!accDraft||!document.querySelector('#accEdit').contains(document.activeElement))accDraft=accounts().map(a=>({...a}));
-  if(!fxDraft||!document.querySelector('#fxEdit').contains(document.activeElement))fxDraft=fixed().map(f=>({...f}));
-  if(!pplDraft||!document.querySelector('#pplEdit').contains(document.activeElement))pplDraft=people().map(p=>({...p}));
-  drawAcc();drawPpl();drawFx();
+  if(!accDraft||!dirty.acc){accDraft=accounts().map(a=>({...a,openBy:{...(a.openBy||{})}}));drawAcc()}
+  if(!fxDraft||!dirty.fx){fxDraft=fixed().map(f=>({...f}));drawFx()}
+  if(!pplDraft||!dirty.ppl){pplDraft=people().map(p=>({...p}));drawPpl()}
 }
+const dirty={fx:0,acc:0,ppl:0};
+function setDirty(k,v){dirty[k]=v?1:0;$('#'+k+'Bar').hidden=!v}
+document.addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.undo;if(!k)return;setDirty(k,0);renderRules()});
 function drawAcc(){
   $('#accEdit').innerHTML=accDraft.map((a,i)=>`<div class="ebox"><div class="ehead"><span class="dot" style="background:${accColor(a.id)}"></span><strong>${esc(a.name||'Llogari')}</strong><span class="mute">${a.shared?'E përbashkët':'Personale'}</span><button class="x" data-arm="${i}" type="button">Hiq</button></div>
    <div class="erow r3"><label>Emri i llogarisë<input data-ai="${i}" data-f="name" value="${esc(a.name)}"></label><label>Përqindja (%)<input data-ai="${i}" data-f="pct" type="number" min="0" max="100" step="0.5" value="${esc(a.pct)}"></label><label>Lloji<select data-ai="${i}" data-f="shared"><option value="1"${a.shared?' selected':''}>E përbashkët (kuti e të dyve)</option><option value="0"${a.shared?'':' selected'}>Personale (secili të vetën)</option></select></label></div>
-   <div class="erow r3"><label>Ku mbahet (banka)<select data-ai="${i}" data-f="bank"><option value="">Pa zgjedhur</option>${[...BANKS,...(a.bank&&!BANKS.includes(a.bank)?[a.bank]:[])].map(b=>`<option${a.bank===b?' selected':''}>${esc(b)}</option>`).join('')}</select></label>${a.shared?`<label>Gjendja hapëse (Lek)<input data-ai="${i}" data-f="open" type="number" min="0" step="1" inputmode="numeric" value="${esc(a.open||'')}" placeholder="0"></label>`:people().map(p=>`<label>Gjendja hapëse, ${esc(String(p.name).split(' ')[0])} (Lek)<input data-ai="${i}" data-f="ob_${p.id}" type="number" min="0" step="1" inputmode="numeric" value="${esc((a.openBy||{})[p.id]||'')}" placeholder="0"></label>`).join('')}</div></div>`).join('');
+   <div class="erow r3"><label>Ku mbahet (banka)<select data-ai="${i}" data-f="bank"><option value="">Pa zgjedhur</option>${[...BANKS,...(a.bank&&!BANKS.includes(a.bank)?[a.bank]:[])].map(b=>`<option${a.bank===b?' selected':''}>${esc(b)}</option>`).join('')}</select></label>${a.shared?`<label>Gjendja hapëse (Lek)<input data-ai="${i}" data-f="open" class="money" type="text" inputmode="numeric" autocomplete="off" value="${a.open?fm(a.open):''}" placeholder="0"></label>`:people().map(p=>`<label>Gjendja hapëse, ${esc(String(p.name).split(' ')[0])} (Lek)<input data-ai="${i}" data-f="ob_${p.id}" class="money" type="text" inputmode="numeric" autocomplete="off" value="${(a.openBy||{})[p.id]?fm(a.openBy[p.id]):''}" placeholder="0"></label>`).join('')}</div></div>`).join('');
   const sum=accDraft.reduce((s,a)=>s+(+a.pct||0),0);$('#accMsg').innerHTML=`Totali: <span class="${Math.abs(sum-100)<.01?'ok':'warn'}">${sum}%</span>`;
   $('#yearly').innerHTML=people().map(p=>{const fr=freeOf(p);return `<div class="row"><strong>${esc(p.name)}</strong><span class="num">${lek(p.income)}/muaj</span></div>`+fixed().map(f=>`<div class="row"><span class="mute">${esc(f.name)} · fikse</span><span class="num">${lek(fixedShare(f,p.id))}</span></div>`).join('')+`<div class="row"><span>Mbetet për buxhete</span><span class="num">${lek(fr)}</span></div>`+accounts().map(a=>`<div class="row"><span class="mute">${esc(a.name)} · ${esc(a.pct)}%</span><span class="num">${lek(fr*a.pct/100)}/muaj<br><span class="mute">${lek(fr*a.pct/100*12)}/vit</span></span></div>`).join('')}).join('<div style="height:16px"></div>');
 }
 function drawFx(){const mo=[...Object.entries(MODES),...people().map(p=>[p.id,'Vetëm '+p.name])];
-  $('#fxEdit').innerHTML=fxDraft.length?fxDraft.map((f,i)=>`<div class="ebox"><div class="ehead"><span class="dot" style="background:${accColor('fx_'+f.id)}"></span><strong>${esc(f.name||'Fiks')}</strong><span class="mute">Fikse</span><button class="x" data-frm="${i}" type="button">Hiq</button></div><div class="erow r3"><label>Emri<input data-fi="${i}" data-f="name" value="${esc(f.name)}"></label><label>Shuma (Lek/muaj)<input data-fi="${i}" data-f="amount" type="number" min="0" value="${esc(f.amount)}"></label><label>Kush e paguan<select data-fi="${i}" data-f="mode">${mo.map(([k,v])=>`<option value="${esc(k)}"${f.mode===k?' selected':''}>${esc(v)}</option>`).join('')}</select></label></div></div>`).join(''):'<p class="mute">Asnjë shpenzim fiks.</p>';
+  $('#fxEdit').innerHTML=fxDraft.length?fxDraft.map((f,i)=>`<div class="ebox"><div class="ehead"><span class="dot" style="background:${accColor('fx_'+f.id)}"></span><strong>${esc(f.name||'Fiks')}</strong><span class="mute">Fikse</span><button class="x" data-frm="${i}" type="button">Hiq</button></div><div class="erow r3"><label>Emri<input data-fi="${i}" data-f="name" value="${esc(f.name)}"></label><label>Shuma (Lek/muaj)<input data-fi="${i}" data-f="amount" class="money" type="text" inputmode="numeric" autocomplete="off" value="${f.amount?fm(f.amount):''}" placeholder="0"></label><label>Kush e paguan<select data-fi="${i}" data-f="mode">${mo.map(([k,v])=>`<option value="${esc(k)}"${f.mode===k?' selected':''}>${esc(v)}</option>`).join('')}</select></label></div></div>`).join(''):'<p class="mute">Asnjë shpenzim fiks.</p>';
   const t=fxDraft.reduce((s,f)=>s+(+f.amount||0),0);$('#fxEdit').insertAdjacentHTML('beforeend',`<div class="row"><strong>Totali fiks</strong><span class="num">${lek(t)}/muaj</span></div>`)}
-$('#fxEdit').addEventListener('input',e=>{const i=e.target.dataset.fi;if(i==null)return;const f=e.target.dataset.f;fxDraft[i][f]=f==='amount'?+e.target.value:e.target.value});
-$('#fxEdit').addEventListener('change',e=>{if(e.target.dataset.f==='amount')drawFx()});
-$('#fxEdit').onclick=e=>{const i=e.target.dataset.frm;if(i==null)return;fxDraft.splice(+i,1);drawFx()};
-$('#fxAdd').onclick=()=>{fxDraft.push({id:uid(),name:'Shpenzim i ri',amount:0,mode:'prop'});drawFx()};
-$('#fxSave').onclick=()=>{if(!need())return;saveConfig({...S.config,fixed:fxDraft.map(f=>({id:f.id,name:String(f.name).trim()||'Fiks',amount:+f.amount||0,mode:f.mode||'prop'}))});flash('Fikset u ruajtën. Vlejnë për të ardhurat e reja.')};
-function drawPpl(){$('#pplEdit').innerHTML=pplDraft.map((p,i)=>`<div class="two" style="margin-bottom:8px"><label>Emri<input data-pi="${i}" data-f="name" value="${esc(p.name)}"></label><label>Të ardhura mujore (Lek)<input data-pi="${i}" data-f="income" type="number" min="0" value="${esc(p.income)}"></label></div>`).map((h,i)=>h+`<div class="mute" style="margin:-4px 0 12px">${pplDraft[i].uid?(pplDraft[i].uid===myUid?'Lidhur me hyrjen tënde':'Lidhur me një hyrje tjetër')+` · <button class="x" type="button" data-unbind="${i}">Liro</button>`:'Ende pa hyrje të lidhur'}</div>`).join('')}
-$('#accEdit').oninput=e=>{const i=e.target.dataset.ai;if(i==null)return;const f=e.target.dataset.f;if(f.startsWith('ob_')){accDraft[i].openBy={...(accDraft[i].openBy||{}),[f.slice(3)]:+e.target.value||0}}else accDraft[i][f]=f==='shared'?e.target.value==='1':(f==='pct'||f==='open')?+e.target.value:e.target.value;if(f==='shared'){drawAcc();return}const sum=accDraft.reduce((s,a)=>s+(+a.pct||0),0);$('#accMsg').innerHTML=`Totali: <span class="${Math.abs(sum-100)<.01?'ok':'warn'}">${sum}%</span>`};
-$('#accEdit').onclick=e=>{const i=e.target.dataset.arm;if(i==null)return;accDraft.splice(+i,1);drawAcc()};
-$('#accAdd').onclick=()=>{accDraft.push({id:uid(),name:'Llogari e re',pct:0});drawAcc()};
-$('#pplEdit').oninput=e=>{const i=e.target.dataset.pi;if(i==null)return;const f=e.target.dataset.f;pplDraft[i][f]=f==='income'?+e.target.value:e.target.value};
+$('#fxEdit').addEventListener('input',e=>{const i=e.target.dataset.fi;if(i==null)return;const f=e.target.dataset.f;fxDraft[i][f]=f==='amount'?num(e.target.value):e.target.value;setDirty('fx',1)});
+$('#fxEdit').addEventListener('change',e=>{if(e.target.dataset.fi!=null)setDirty('fx',1);if(e.target.dataset.f==='amount')drawFx()});
+$('#fxEdit').onclick=e=>{const i=e.target.dataset.frm;if(i==null)return;fxDraft.splice(+i,1);setDirty('fx',1);drawFx()};
+$('#fxAdd').onclick=()=>{fxDraft.push({id:uid(),name:'Shpenzim i ri',amount:0,mode:'prop'});setDirty('fx',1);drawFx()};
+$('#fxSave').onclick=()=>{if(!need())return;saveConfig({...S.config,fixed:fxDraft.map(f=>({id:f.id,name:String(f.name).trim()||'Fiks',amount:+f.amount||0,mode:f.mode||'prop'}))});setDirty('fx',0);flash('Fikset u ruajtën. Vlejnë për të ardhurat e reja.')};
+function drawPpl(){$('#pplEdit').innerHTML=pplDraft.map((p,i)=>`<div class="two" style="margin-bottom:8px"><label>Emri<input data-pi="${i}" data-f="name" value="${esc(p.name)}"></label><label>Të ardhura mujore (Lek)<input data-pi="${i}" data-f="income" class="money" type="text" inputmode="numeric" autocomplete="off" value="${p.income?fm(p.income):''}" placeholder="0"></label></div>`).map((h,i)=>h+`<div class="mute" style="margin:-4px 0 12px">${pplDraft[i].uid?(pplDraft[i].uid===myUid?'Lidhur me hyrjen tënde':'Lidhur me një hyrje tjetër')+` · <button class="x" type="button" data-unbind="${i}">Liro</button>`:'Ende pa hyrje të lidhur'}</div>`).join('')}
+$('#accEdit').oninput=e=>{const i=e.target.dataset.ai;if(i==null)return;const f=e.target.dataset.f;if(f.startsWith('ob_')){accDraft[i].openBy={...(accDraft[i].openBy||{}),[f.slice(3)]:num(e.target.value)}}else accDraft[i][f]=f==='shared'?e.target.value==='1':f==='pct'?+e.target.value:f==='open'?num(e.target.value):e.target.value;setDirty('acc',1);if(f==='shared'){drawAcc();return}const sum=accDraft.reduce((s,a)=>s+(+a.pct||0),0);$('#accMsg').innerHTML=`Totali: <span class="${Math.abs(sum-100)<.01?'ok':'warn'}">${sum}%</span>`};
+$('#accEdit').onclick=e=>{const i=e.target.dataset.arm;if(i==null)return;accDraft.splice(+i,1);setDirty('acc',1);drawAcc()};
+$('#accAdd').onclick=()=>{accDraft.push({id:uid(),name:'Llogari e re',pct:0,shared:true});setDirty('acc',1);drawAcc()};
+$('#pplEdit').oninput=e=>{const i=e.target.dataset.pi;if(i==null)return;const f=e.target.dataset.f;pplDraft[i][f]=f==='income'?num(e.target.value):e.target.value;setDirty('ppl',1)};
 
 /* ---------- writes ---------- */
 function need(){if(!db){flash('Nuk je i lidhur me të dhënat. Rifresko faqen.');return false}if(!S.loaded){flash('Ende po ngarkohen të dhënat, provoni pas pak.');return false}return true}
@@ -474,7 +544,7 @@ function bound(){return myUid&&people().find(p=>p.uid===myUid)}
 function claim(pid){if(!need()||!myUid)return;saveConfig({...S.config,people:people().map(p=>p.id===pid?{...p,uid:myUid}:p.uid===myUid?(({uid,...q})=>q)(p):p)})}
 $('#me').onchange=e=>{me=e.target.value;try{localStorage.setItem('golat-me',me)}catch(x){}render()};
 $('#incD').value=today;$('#mvD').value=today;$('#gS').value=today;
-$('#fInc').onsubmit=e=>{e.preventDefault();if(!need())return;const amount=+$('#incA').value;if(!(amount>0))return;
+$('#fInc').onsubmit=e=>{e.preventDefault();if(!need())return;const amount=num($('#incA').value);if(!(amount>0))return;
   if(Math.abs(accounts().reduce((s,a)=>s+a.pct,0)-100)>.01){flash('Rregullat nuk bëjnë 100%. Rregullojini te Rregullat e ndarjes.');return}
   const id=editInc||uid(),d=$('#incD').value,ym=d.slice(0,7);const was=S.incomes.find(i=>i.id===id);const rec={id,person:$('#incP').value,amount,date:d,note:$('#incN').value.trim()};const list=[...inMonth(ym,id),rec];const m=monthSplits(list);
   put('incomes',id,{...rec,split:m.splits[id]});resplit(ym,list.filter(i=>i.id!==id).length?list:[]);if(was&&was.date.slice(0,7)!==ym)resplit(was.date.slice(0,7),inMonth(was.date.slice(0,7),id));resetInc()};
@@ -483,41 +553,41 @@ function syncMv(){const sh=isShared($('#mvAcc').value);$('#mvPL').hidden=sh;$('#
 function resetMove(){editMove=null;$('#mvA').value='';$('#mvN').value='';$('#mvBtn').textContent='Zbrit nga llogaria';$('#mvCancel').hidden=true}
 $('#incCancel').onclick=resetInc;$('#mvCancel').onclick=resetMove;
 $('#mSel').onchange=e=>{mSel=e.target.value;renderMonths()};
-$('#pplEdit').addEventListener('click',e=>{const i=e.target.dataset.unbind;if(i==null)return;delete pplDraft[i].uid;drawPpl();flash('Shtyp Ruaj për ta liruar.')});
+$('#pplEdit').addEventListener('click',e=>{const i=e.target.dataset.unbind;if(i==null)return;delete pplDraft[i].uid;setDirty('ppl',1);drawPpl()});
 $('#wipe').onclick=async e=>{if(!need())return;const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Shtyp sërish për ta konfirmuar: fshihet gjithçka';setTimeout(()=>{delete b.dataset.sure;b.textContent='Fshi të gjitha të dhënat'},5000);return}
   delete b.dataset.sure;b.disabled=true;let n=0;for(const c of ['incomes','moves','checkins','goals'])for(const d of [...S[c]]){b.textContent='Po fshij… '+(++n);await del(c,d.id)}
   b.disabled=false;b.textContent='Fshi të gjitha të dhënat';flash('U fshinë '+n+' shënime. Tani futni të dhënat tuaja reale.')};
-$('#fMove').onsubmit=e=>{e.preventDefault();if(!need())return;const amount=+$('#mvA').value;if(!(amount>0))return;const id=editMove||uid();
+$('#fMove').onsubmit=e=>{e.preventDefault();if(!need())return;const amount=num($('#mvA').value);if(!(amount>0))return;const id=editMove||uid();
   const acc=$('#mvAcc').value,was=S.moves.find(m=>m.id===id);put('moves',id,{id,person:isShared(acc)?(was?.person||me):$('#mvP').value,account:acc,amount,date:$('#mvD').value,note:$('#mvN').value.trim()});resetMove()};
 $('#gK').onchange=()=>{const h=$('#gK').value==='habit';$('#gHabit').hidden=!h;$('#gMoney').hidden=h};
 $('#fGoal').onsubmit=e=>{e.preventDefault();if(!need())return;const id=editingGoal||uid();const kind=$('#gK').value;
   const g={id,title:$('#gN').value.trim(),owner:$('#gO').value,kind};
   g.start=$('#gS').value||today;g.deadline=$('#gE').value||'';
   const prev=(S.goals.find(x=>x.id===id)?.tasks)||[];g.tasks=$('#gL').value.split('\n').map(t=>t.trim()).filter(Boolean).map(t=>prev.find(x=>x.text===t)||{id:uid(),text:t,done:false});
-  if(kind==='money'){g.target=+$('#gT').value;g.account=$('#gA').value;if(!(g.target>0)){flash('Vendosni objektivin në Lek.');return}}
+  if(kind==='money'){g.target=num($('#gT').value);g.account=$('#gA').value;if(!(g.target>0)){flash('Vendosni objektivin në Lek.');return}}
   else g.perWeek=Math.max(1,Math.min(7,+$('#gW').value||1));
   put('goals',id,g);resetGoal()};
 function resetGoal(){editingGoal=null;$('#fGoal').reset();$('#gS').value=today;$('#gTitle').textContent='Gol i ri';$('#fGoal').closest('details').open=false;$('#gCancel').hidden=true;$('#gK').onchange()}
 $('#gCancel').onclick=resetGoal;
 $('#accSave').onclick=()=>{if(!need())return;const sum=accDraft.reduce((s,a)=>s+(+a.pct||0),0);if(Math.abs(sum-100)>.01){flash('Totali duhet të jetë 100%, tani është '+sum+'%.');return}
-  saveConfig({...S.config,accounts:accDraft.map(a=>({shared:!!a.shared,id:a.id,name:String(a.name).trim()||'Llogari',pct:+a.pct,...(String(a.bank||'').trim()?{bank:String(a.bank).trim()}:{}),...(a.shared?(+a.open?{open:+a.open}:{}):(a.openBy&&Object.values(a.openBy).some(v=>+v)?{openBy:a.openBy}:{}))}))});flash('Rregullat u ruajtën. Vlejnë për të ardhurat e reja; të vjetrat mbajnë ndarjen e tyre.')};
+  saveConfig({...S.config,accounts:accDraft.map(a=>({shared:!!a.shared,id:a.id,name:String(a.name).trim()||'Llogari',pct:+a.pct,...(String(a.bank||'').trim()?{bank:String(a.bank).trim()}:{}),...(a.shared?(+a.open?{open:+a.open}:{}):(a.openBy&&Object.values(a.openBy).some(v=>+v)?{openBy:a.openBy}:{}))}))});setDirty('acc',0);flash('Rregullat u ruajtën. Vlejnë për të ardhurat e reja; të vjetrat mbajnë ndarjen e tyre.')};
 function rTab(t){document.querySelectorAll('[data-rp]').forEach(c=>c.hidden=c.dataset.rp!==t);document.querySelectorAll('#rTabs button').forEach(b=>b.classList.toggle('on',b.dataset.rt===t))}
 $('#rTabs').onclick=e=>{const t=e.target.dataset.rt;if(t)rTab(t)};rTab('fx');
 $('#mvAcc').onchange=syncMv;
 $('#balMode').onclick=e=>{const m=e.target.dataset.bm;if(!m)return;localStorage.setItem('balMode',m);renderIncome()};
-$('#pplSave').onclick=()=>{if(!need())return;saveConfig({...S.config,people:pplDraft.map(p=>({id:p.id,name:String(p.name).trim()||p.id,income:+p.income||0,...(p.uid?{uid:p.uid}:{})}))});flash('U ruajt.')};
+$('#pplSave').onclick=()=>{if(!need())return;saveConfig({...S.config,people:pplDraft.map(p=>({id:p.id,name:String(p.name).trim()||p.id,income:+p.income||0,...(p.uid?{uid:p.uid}:{})}))});setDirty('ppl',0);flash('U ruajt.')};
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
   if(t.dataset.go){show('hyrje');const f=$('#'+t.dataset.go);f.closest('details').open=true;f.scrollIntoView({block:'center'});f.querySelector('input[type=number]').focus();return}
   if(t.dataset.claim){claim(t.dataset.claim);return}
   if(t.dataset.ed){const [c,id]=t.dataset.ed.split('|');const x=S[c].find(v=>v.id===id);if(!x)return;
-    if(c==='incomes'){editInc=id;$('#incP').value=x.person;$('#incA').value=x.amount;$('#incD').value=x.date;$('#incN').value=x.note||'';$('#incBtn').textContent='Ruaj ndryshimin';$('#incCancel').hidden=false;$('#fInc').closest('details').open=true;$('#fInc').scrollIntoView({block:'center'});renderPreview()}
-    else{editMove=id;$('#mvP').value=x.person;$('#mvAcc').value=x.account;$('#mvA').value=x.amount;$('#mvD').value=x.date;$('#mvN').value=x.note||'';$('#mvBtn').textContent='Ruaj ndryshimin';$('#mvCancel').hidden=false;syncMv();$('#fMove').closest('details').open=true;$('#fMove').scrollIntoView({block:'center'})}
+    if(c==='incomes'){editInc=id;$('#incP').value=x.person;$('#incA').value=fm(x.amount);$('#incD').value=x.date;$('#incN').value=x.note||'';$('#incBtn').textContent='Ruaj ndryshimin';$('#incCancel').hidden=false;$('#fInc').closest('details').open=true;$('#fInc').scrollIntoView({block:'center'});renderPreview()}
+    else{editMove=id;$('#mvP').value=x.person;$('#mvAcc').value=x.account;$('#mvA').value=fm(x.amount);$('#mvD').value=x.date;$('#mvN').value=x.note||'';$('#mvBtn').textContent='Ruaj ndryshimin';$('#mvCancel').hidden=false;syncMv();$('#fMove').closest('details').open=true;$('#fMove').scrollIntoView({block:'center'})}
     return}
   if(t.dataset.ck){if(!need())return;const [g,p,d]=t.dataset.ck.split('|');const id=g+'_'+p+'_'+d;S.checkins.some(c=>c.id===id)?del('checkins',id):put('checkins',id,{id,goal:g,person:p,date:d})}
   if(t.dataset.del){if(!need())return;const [c,id]=t.dataset.del.split('|');if(t.dataset.sure){const inc=c==='incomes'&&S.incomes.find(i=>i.id===id);del(c,id);if(inc){const ym=String(inc.date).slice(0,7);resplit(ym,inMonth(ym,id))}}else{t.dataset.sure=1;t.textContent='Sigurt?';setTimeout(()=>{delete t.dataset.sure;t.textContent='Fshi'},3000)}}
   if(t.dataset.edit){const g=S.goals.find(x=>x.id===t.dataset.edit);if(!g)return;editingGoal=g.id;$('#gTitle').textContent='Ndrysho golin';$('#gCancel').hidden=false;$('#fGoal').closest('details').open=true;$('#gN').value=g.title;$('#gO').value=g.owner;$('#gK').value=g.kind;$('#gK').onchange();
     $('#gS').value=g.start||'';$('#gE').value=g.deadline||'';$('#gL').value=(g.tasks||[]).map(x=>x.text).join('\n');
-    if(g.kind==='money'){$('#gT').value=g.target;$('#gA').value=g.account}else $('#gW').value=g.perWeek;$('#gN').focus();$('#fGoal').scrollIntoView({block:'start'})}
+    if(g.kind==='money'){$('#gT').value=fm(g.target);$('#gA').value=g.account}else $('#gW').value=g.perWeek;$('#gN').focus();$('#fGoal').scrollIntoView({block:'start'})}
   if(t.dataset.task||t.dataset.tdel){if(!need())return;const [gid,tid]=(t.dataset.task||t.dataset.tdel).split('|');const g=S.goals.find(x=>x.id===gid);if(!g)return;
     const tasks=t.dataset.task?(g.tasks||[]).map(x=>x.id===tid?{...x,done:!x.done}:x):(g.tasks||[]).filter(x=>x.id!==tid);put('goals',gid,{...g,tasks})}
 });
@@ -527,7 +597,7 @@ document.addEventListener('submit',e=>{const f=e.target.closest('form[data-addt]
 /* ---------- hyrja dhe të dhënat ---------- */
 const rows=snap=>snap.docs.map(d=>({id:d.id,...d.data()}));
 const B=window.Backend;let started=null,pendingMail='';
-function gate(html){document.body.classList.add('gated');$('#gate').hidden=false;$('#gate').innerHTML=html}
+function gate(html){document.body.classList.add('gated');$('#pgTitle').textContent='Golat e çiftit';$('#pgSub').textContent='Plani ynë';$('#gate').hidden=false;$('#gate').innerHTML=html}
 function gateErr(e){const el=$('#gate .err');if(el)el.textContent=e.message||String(e)}
 function loginView(){gate(`<form class="card" data-g="send"><h2>Hyr me email</h2><p class="mute" style="margin-top:0">Të dërgojmë një kod 6-shifror. Nuk ka fjalëkalim.</p><label>Email<input name="email" type="email" required autocomplete="email" value="${esc(pendingMail)}"></label><p class="err"></p><button class="b">Dërgo kodin</button></form>`)}
 function codeView(){gate(`<form class="card" data-g="verify"><h2>Shkruaj kodin</h2><p class="mute" style="margin-top:0">E dërguam te ${esc(pendingMail)}. Mund të shtypësh edhe lidhjen në email.</p><label>Kodi<input name="code" inputmode="numeric" autocomplete="one-time-code" required pattern="[0-9]{6,8}"></label><p class="err"></p><div class="quick"><button class="b">Hyr</button><button type="button" class="b g" data-g="back">Ndrysho emailin</button></div></form>`)}
@@ -535,7 +605,7 @@ function joinView(mail){gate(`<form class="card" data-g="create"><h2>Krijo famil
   <form class="card" data-g="join"><h2>Bashkohu me kod</h2><p class="mute" style="margin-top:0">Nëse partneri e ka krijuar tashmë familjen, kodin e gjen te Rregullat.</p><label>Kodi i ftesës<input name="code" required autocapitalize="none" autocomplete="off"></label><p class="err"></p><button class="b">Bashkohu</button></form>
   <p class="mute">Kyçur si ${esc(mail)} · <button class="x" data-g="logout">Dil</button></p>`)}
 function start(hh,sess){if(started===hh.id)return;if(db&&db.close)db.close();started=hh.id;db=B.db(hh.id);
-  $('#gate').hidden=true;document.body.classList.remove('gated');$('#invCode').textContent=hh.invite_code;$('#whoMail').textContent=sess.user.email||'';
+  $('#gate').hidden=true;document.body.classList.remove('gated');show(location.hash.slice(1)in PG?location.hash.slice(1):'sot');$('#invCode').textContent=hh.invite_code;$('#whoMail').textContent=sess.user.email||'';
   $('#banner').textContent='Po lidhem me të dhënat…';
   db.ready.then(()=>setTimeout(()=>{if(!S.config||started!==hh.id)return;const ym=new Date().toISOString().slice(0,7);resplit(ym,inMonth(ym))},800)).catch(()=>{});
   db.ready.catch(e=>{$('#banner').textContent='Nuk u lexuan të dhënat: '+(e.message||e)});
