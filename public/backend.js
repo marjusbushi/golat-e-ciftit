@@ -65,6 +65,8 @@
     onAuth(fn) { sb.auth.onAuthStateChange((ev) => setTimeout(() => fn(ev), 0)); },
     async sendCode(email) { const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } }); fail(error); },
     async verify(email, token) { const { error } = await sb.auth.verifyOtp({ email, token, type: "email" }); fail(error); },
+    async signIn(email, password) { const { error } = await sb.auth.signInWithPassword({ email, password }); fail(error); },
+    async setPassword(password) { const { error } = await sb.auth.updateUser({ password }); fail(error); },
     async signOut() { const { error } = await sb.auth.signOut(); fail(error); },
     async household(uid) {
       const { data: m, error } = await sb.from("members").select("household_id").eq("user_id", uid).maybeSingle(); fail(error);

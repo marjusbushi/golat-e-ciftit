@@ -376,7 +376,7 @@ body.gated header .who,body.gated nav,body.gated main{display:none}
         <h2 style="margin-top:24px">Familja dhe hyrja</h2>
         <div class="row"><span class="mute">Kodi i ftesës për partnerin</span><strong id="invCode" class="num" style="letter-spacing:1px">…</strong></div>
         <div class="row"><span class="mute">Je kyçur si</span><span id="whoMail" class="num"></span></div>
-        <button class="b g" id="logout" type="button" style="margin-top:10px">Dil nga llogaria</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="b g" id="pwBtn" type="button">Vendos ose ndrysho fjalëkalimin</button><button class="b g" id="logout" type="button">Dil nga llogaria</button></div>
         <h2 style="margin-top:24px">Nis nga e para</h2>
         <p class="mute" style="margin-top:0">Fshin të gjitha të ardhurat, shpenzimet, golat dhe shënimet e zakoneve. Rregullat e ndarjes dhe emrat mbeten.</p>
         <button class="b g" id="wipe" type="button" style="color:var(--bad)">Fshi të gjitha të dhënat</button>
@@ -767,8 +767,14 @@ const rows=snap=>snap.docs.map(d=>({id:d.id,...d.data()}));
 const B=window.Backend;let started=null,pendingMail='';
 function gate(html){document.body.classList.add('gated');$('#pgTitle').textContent='Golat e çiftit';$('#pgSub').textContent='Plani ynë';$('#gate').hidden=false;$('#gate').innerHTML=html}
 function gateErr(e){const el=$('#gate .err');if(el)el.textContent=e.message||String(e)}
-function loginView(){gate(`<form class="card" data-g="send"><h2>Hyr me email</h2><p class="mute" style="margin-top:0">Të dërgojmë një kod me email. Nuk ka fjalëkalim.</p><label>Email<input name="email" type="email" required autocomplete="email" value="${esc(pendingMail)}"></label><p class="err"></p><button class="b">Dërgo kodin</button></form>`)}
-function codeView(){gate(`<form class="card" data-g="verify"><h2>Shkruaj kodin</h2><p class="mute" style="margin-top:0">E dërguam te ${esc(pendingMail)}. Mund të shtypësh edhe lidhjen në email.</p><label>Kodi<input name="code" inputmode="numeric" autocomplete="one-time-code" required pattern="[0-9]{6,8}"></label><p class="err"></p><div class="quick"><button class="b">Hyr</button><button type="button" class="b g" data-g="back">Ndrysho emailin</button></div></form>`)}
+let askPw=false;
+const authMsg=e=>{const m=String(e&&e.message||e);if(/invalid login credentials/i.test(m))return 'Email ose fjalëkalim i gabuar. Nëse nuk ke vendosur ende fjalëkalim, hyr me kod.';if(/email not confirmed/i.test(m))return 'Emaili nuk është konfirmuar ende. Hyr një herë me kod.';if(/at least|should be|weak/i.test(m))return 'Fjalëkalimi është shumë i shkurtër ose i dobët. Përdor të paktën 8 shenja.';if(/different from the old/i.test(m))return 'Ky është fjalëkalimi që ke tani. Zgjidh një tjetër.';if(/token has expired|invalid/i.test(m)&&/otp|token/i.test(m))return 'Kodi është i gabuar ose ka skaduar. Kërko një të ri.';if(/rate|seconds/i.test(m))return 'Prit pak para se të kërkosh një kod tjetër.';return m};
+function loginView(){gate(`<form class="card" data-g="pw"><h2>Hyr</h2><p class="mute" style="margin-top:0">Me email dhe fjalëkalim. Nëse e ke harruar ose nuk e ke vendosur ende, hyr me kod.</p><label>Email<input name="email" type="email" required autocomplete="username" value="${esc(pendingMail)}"></label><label>Fjalëkalimi<input name="password" type="password" required autocomplete="current-password" minlength="6"></label><p class="err"></p><button class="b" style="width:100%">Hyr</button><button type="button" class="b g" data-g="tocode" style="width:100%;margin-top:8px">E harrova, më dërgo një kod</button></form>`)}
+function mailView(){gate(`<form class="card" data-g="send"><h2>Hyr me kod</h2><p class="mute" style="margin-top:0">Të dërgojmë një kod me email. Pasi të hysh, mund të vendosësh një fjalëkalim të ri.</p><label>Email<input name="email" type="email" required autocomplete="email" value="${esc(pendingMail)}"></label><p class="err"></p><div class="quick"><button class="b">Dërgo kodin</button><button type="button" class="b g" data-g="back">Kthehu</button></div></form>`)}
+function codeView(){gate(`<form class="card" data-g="verify"><h2>Shkruaj kodin</h2><p class="mute" style="margin-top:0">E dërguam te ${esc(pendingMail)}. Mund të shtypësh edhe lidhjen në email.</p><label>Kodi<input name="code" inputmode="numeric" autocomplete="one-time-code" required pattern="[0-9]{6,8}"></label><p class="err"></p><div class="quick"><button class="b">Hyr</button><button type="button" class="b g" data-g="back">Kthehu</button></div></form>`)}
+function pwSheet(first){sheetAcc=null;openSheet(first?'Vendos një fjalëkalim':'Ndrysho fjalëkalimin','var(--p)',`<form id="fPw"><p class="mute" style="margin-top:0">${first?'Hyre me kod. Vendos një fjalëkalim që herën tjetër të hysh pa pritur email. Kodi mbetet gjithmonë si rrugë rezervë.':'Fjalëkalimi i ri vlen që nga hyrja tjetër.'}</p><label>Fjalëkalimi i ri<input id="pw1" type="password" required minlength="8" autocomplete="new-password"></label><label>Përsërite<input id="pw2" type="password" required minlength="8" autocomplete="new-password"></label><p class="err"></p><div style="display:flex;gap:8px;margin-top:6px"><button class="b" style="flex:1">Ruaje fjalëkalimin</button><button type="button" class="b g" data-shx>${first?'Jo tani':'Anulo'}</button></div></form>`)}
+document.addEventListener('submit',async e=>{if(e.target.id!=='fPw')return;e.preventDefault();const f=e.target,er=f.querySelector('.err'),a=$('#pw1').value,b=$('#pw2').value;if(a!==b){er.textContent='Dy fjalëkalimet nuk përputhen.';return}const btn=f.querySelector('button.b');btn.disabled=true;
+  try{await B.setPassword(a);closeSheet();flash('Fjalëkalimi u ruajt. Herën tjetër hyr me email dhe fjalëkalim.')}catch(err){er.textContent=authMsg(err)}finally{if(btn.isConnected)btn.disabled=false}});
 function joinView(mail){gate(`<form class="card" data-g="create"><h2>Krijo familjen</h2><p class="mute" style="margin-top:0">Për të parin nga ju të dy. Pastaj i jep partnerit kodin e ftesës.</p><div class="two"><label>Emri yt<input name="me" required></label><label>Emri i partnerit<input name="partner" required></label></div><p class="err"></p><button class="b">Krijo</button></form>
   <form class="card" data-g="join"><h2>Bashkohu me kod</h2><p class="mute" style="margin-top:0">Nëse partneri e ka krijuar tashmë familjen, kodin e gjen te Rregullat.</p><label>Kodi i ftesës<input name="code" required autocapitalize="none" autocomplete="off"></label><p class="err"></p><button class="b">Bashkohu</button></form>
   <p class="mute">Kyçur si ${esc(mail)} · <button class="x" data-g="logout">Dil</button></p>`)}
@@ -788,14 +794,15 @@ async function route(){
     start(hh,sess)}
   catch(e){gate(`<div class="card"><h2>Nuk u lidh</h2><p class="err">${esc(e.message||e)}</p><button class="b" data-g="retry">Provo sërish</button></div>`)}}
 $('#gate').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,k=f.dataset.g,v=n=>f.elements[n].value.trim();const btn=f.querySelector('button.b');btn.disabled=true;
-  try{if(k==='send'){pendingMail=v('email');await B.sendCode(pendingMail);codeView()}
-    else if(k==='verify'){await B.verify(pendingMail,String(v('code')).replace(/\D/g,''));await route()}
+  try{if(k==='pw'){pendingMail=v('email');await B.signIn(pendingMail,f.elements.password.value);await route()}
+    else if(k==='send'){pendingMail=v('email');await B.sendCode(pendingMail);codeView()}
+    else if(k==='verify'){await B.verify(pendingMail,String(v('code')).replace(/\D/g,''));askPw=true;await route();if(askPw&&!document.body.classList.contains('gated')){askPw=false;pwSheet(true)}}
     else if(k==='create'){await B.create(v('me'),v('partner'));await route()}
     else if(k==='join'){await B.join(v('code'));await route()}}
-  catch(err){const el=f.querySelector('.err');if(el)el.textContent=err.message||String(err)}
+  catch(err){const el=f.querySelector('.err');if(el)el.textContent=authMsg(err)}
   finally{if(btn.isConnected)btn.disabled=false}});
-$('#gate').addEventListener('click',e=>{const k=e.target.dataset.g;if(k==='back')loginView();if(k==='retry')route();if(k==='logout')B.signOut().then(route,route)});
-$('#logout').onclick=()=>B.signOut().then(route,e=>flash(e.message||String(e)));
+$('#gate').addEventListener('click',e=>{const k=e.target.dataset.g;if(k==='tocode'){const m=$('#gate input[name=email]');if(m&&m.value.trim())pendingMail=m.value.trim();mailView()}if(k==='back')loginView();if(k==='retry')route();if(k==='logout')B.signOut().then(route,route)});
+$('#pwBtn').onclick=()=>pwSheet(false);$('#logout').onclick=()=>B.signOut().then(route,e=>flash(e.message||String(e)));
 render();
 if(B&&B.configured)B.onAuth(ev=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')route()});
 route();
