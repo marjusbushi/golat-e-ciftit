@@ -73,6 +73,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .chk li span{flex:1}
 .addt{display:flex;gap:6px;margin-top:6px}.addt input{min-height:40px;padding:8px}
 .fc{font-size:15px;margin-top:4px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}.seg button{border:0;background:none;padding:6px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;color:var(--mute)}.seg button.on{background:#111;color:#fff}
+#bTab{width:100%;border-collapse:collapse}#bTab th,#bTab td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}#bTab th:first-child,#bTab td:first-child{text-align:left;white-space:normal}#bTab th{font-size:13px;color:var(--mute);font-weight:600}#bTab tr:last-child td{border-bottom:0;font-weight:700}#bTab .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+@media(max-width:600px){#bTab .pc{display:none}}
 #mTab th,#mTab td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}#mTab th:first-child,#mTab td:first-child{text-align:left;white-space:normal}#mTab th{font-size:13px;color:var(--mute);font-weight:600}
 @media(max-width:600px){#mTab .pp{display:none}}
 .cmp{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0}.cmp .rail{margin:2px 0;height:10px}
@@ -150,8 +153,10 @@ body.gated header .who,body.gated nav,body.gated main{display:none}
         </form>
       </details>
     </div>
-    <h2 style="margin-top:28px">Gjendja e llogarive</h2>
-    <div class="grid" id="balances"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px;flex-wrap:wrap"><h2 style="margin:0">Gjendja e llogarive</h2>
+      <div class="seg" id="balMode"><button type="button" data-bm="cards">Karta</button><button type="button" data-bm="list">Listë</button></div></div>
+    <div class="grid" id="balances" style="margin-top:14px"></div>
+    <div class="card" id="balList" style="margin-top:14px;overflow-x:auto" hidden></div>
     <h2 style="margin-top:28px">Lëvizjet e fundit</h2>
     <div class="card" id="log"></div>
   </section>
@@ -401,6 +406,11 @@ function renderMonths(){
 }
 function renderIncome(){
   const pp=people();
+  {const bm=localStorage.getItem('balMode')||'cards';$('#balances').hidden=bm!=='cards';$('#balList').hidden=bm!=='list';document.querySelectorAll('#balMode button').forEach(x=>x.classList.toggle('on',x.dataset.bm===bm));
+   const all=pp.map(p=>p.id),sp=id=>S.moves.filter(m=>m.account===id).reduce((s,m)=>s+m.amount,0);let tc={},ts=0,tb=0;
+   const body=allAcc().map(a=>{const sh=isShared(a.id),o=sp(a.id),bal=balance(a.id,all);ts+=o;tb+=bal;
+     return `<tr><td><span class="dot" style="background:${accColor(a.id)}"></span><strong>${esc(a.name)}</strong><div class="mute" style="font-size:13px">${a.fixed?'Fikse':sh?'E përbashkët':'Personale'}</div></td>${pp.map(p=>{const c=contrib(a.id,p.id);tc[p.id]=(tc[p.id]||0)+c;return `<td class="pc">${nf(c)}</td>`}).join('')}<td>${nf(o)}</td><td><strong>${nf(bal)}</strong></td></tr>`}).join('');
+   $('#balList').innerHTML=`<table id="bTab"><thead><tr><th>Llogaria</th>${pp.map(p=>`<th class="pc">Futi ${esc(String(p.name).split(' ')[0])}</th>`).join('')}<th>Shpenzuar</th><th>Gjendja (Lek)</th></tr></thead><tbody>${body}<tr><td>Gjithsej</td>${pp.map(p=>`<td class="pc">${nf(tc[p.id]||0)}</td>`).join('')}<td>${nf(ts)}</td><td>${nf(tb)}</td></tr></tbody></table>`}
   $('#balances').innerHTML=allAcc().map(a=>`<div class="card"><div style="display:flex;gap:8px;align-items:center"><span style="width:12px;height:12px;border-radius:3px;background:${accColor(a.id)}"></span><strong>${esc(a.name)}</strong></div><div class="mute">${a.fixed?'Fikse · e përbashkët':isShared(a.id)?'E përbashkët':'Personale'}</div>
    <div class="big" style="font-size:28px;margin-top:6px">${lek(balance(a.id,pp.map(p=>p.id)))}</div>${isShared(a.id)?pp.map(p=>`<div class="row"><span class="mute">Kontributi i ${esc(p.name)}</span><span class="num">${lek(contrib(a.id,p.id))}</span></div>`).join('')+`<div class="row"><span class="mute">Shpenzuar nga kutia</span><span class="num">${lek(S.moves.filter(m=>m.account===a.id).reduce((s,m)=>s+m.amount,0))}</span></div>`:pp.map(p=>`<div class="row"><span class="mute">${esc(p.name)}</span><span class="num">${lek(balance(a.id,[p.id]))}</span></div>`).join('')}</div>`).join('');
   const ev=[...S.incomes.map(i=>({...i,t:'in'})),...S.moves.map(m=>({...m,t:'out'}))].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30);
@@ -478,6 +488,7 @@ function resetGoal(){editingGoal=null;$('#fGoal').reset();$('#gS').value=today;$
 $('#gCancel').onclick=resetGoal;
 $('#accSave').onclick=()=>{if(!need())return;const sum=accDraft.reduce((s,a)=>s+(+a.pct||0),0);if(Math.abs(sum-100)>.01){flash('Totali duhet të jetë 100%, tani është '+sum+'%.');return}
   saveConfig({...S.config,accounts:accDraft.map(a=>({shared:!!a.shared,id:a.id,name:String(a.name).trim()||'Llogari',pct:+a.pct}))});flash('Rregullat u ruajtën. Vlejnë për të ardhurat e reja; të vjetrat mbajnë ndarjen e tyre.')};
+$('#balMode').onclick=e=>{const m=e.target.dataset.bm;if(!m)return;localStorage.setItem('balMode',m);renderIncome()};
 $('#pplSave').onclick=()=>{if(!need())return;saveConfig({...S.config,people:pplDraft.map(p=>({id:p.id,name:String(p.name).trim()||p.id,income:+p.income||0,...(p.uid?{uid:p.uid}:{})}))});flash('U ruajt.')};
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
   if(t.dataset.go){show('hyrje');const f=$('#'+t.dataset.go);f.closest('details').open=true;f.scrollIntoView({block:'center'});f.querySelector('input[type=number]').focus();return}
