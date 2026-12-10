@@ -214,6 +214,18 @@ dialog#sheet::backdrop{background:rgba(10,25,20,.45)}
 #dToday .chk{border:0;margin-top:0}#dToday .chk li{padding:7px 0}#dToday .chk button.box{width:32px;height:32px;min-height:32px;border-radius:9px}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.donut{flex-direction:column;align-items:stretch}.donut .dz{align-self:center}.dact{width:100%}.dact .b{flex:1}.gring .dz svg{width:104px;height:104px}.gring .dz b{font-size:21px}}
+/* ===== Goal cards v2 */
+.gc{display:flex;flex-direction:column}.gh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.gt{min-width:0}.gt strong{display:block;font-size:17px;line-height:1.3}
+.own{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px}.O-shared{color:var(--pt,var(--p));background:var(--ptint,#e7f1ec)}.O-m{color:var(--m);background:color-mix(in srgb,var(--m) 12%,transparent)}.O-a{color:var(--a);background:color-mix(in srgb,var(--a) 12%,transparent)}
+.pill{flex:none;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap}.pill.ok{color:#0a7a45;background:color-mix(in srgb,var(--s) 14%,transparent)}.pill.bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}.pill.mid{color:var(--mute);background:var(--bg);border:1px solid var(--line)}
+.gnum{display:flex;align-items:baseline;gap:8px;margin-top:14px;flex-wrap:wrap}.gnum b{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}.gnum span{color:var(--mute);font-size:14px}.gnum em{margin-left:auto;font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.gc .rail{height:10px;border-radius:5px;margin:8px 0 6px;overflow:visible}.gc .rail i{display:block;height:100%;border-radius:5px}
+.gmeta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.gst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.gst div{background:var(--bg);border-radius:10px;padding:8px 10px;min-width:0}.gst span{display:block;font-size:12px;font-weight:600;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gst b{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gline{margin:12px 0 0;font-size:14.5px;line-height:1.45;color:var(--mute)}
+.wk{margin-top:14px}.wkh{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600}.wkh .av{width:22px;height:22px;font-size:11px;margin:0}.wkh b{margin-left:auto;font-variant-numeric:tabular-nums}
+.gc .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:8px}.gc .days button{width:auto;height:48px;border-radius:10px;font:700 14px Figtree,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:var(--bg);padding:0}.gc .days button i{font-style:normal;font-size:11px;font-weight:600;color:var(--mute)}.gc .days button.on{background:var(--p);border-color:var(--p);color:#fff}.gc .days button.on i{color:rgba(255,255,255,.75)}.gc .days button.td:not(.on){border-color:var(--p);border-width:2px}.gc .days button:disabled{opacity:.45;cursor:default}
+details.st{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}details.st>summary{font-size:14px;font-weight:700;min-height:38px;gap:8px;justify-content:flex-start}details.st>summary::before{width:22px;height:22px;font-size:15px}details.st>summary .mute{margin-left:auto;font-weight:500;font-size:13px}details.st[open]>summary{margin-bottom:2px}details.st .chk{border:0;margin:0}
 /* app feel on phones: no zoom, no sideways scroll */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;max-width:100%;overscroll-behavior-x:none}
 body{overflow-x:hidden;max-width:100%;overscroll-behavior-x:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
@@ -516,35 +528,42 @@ function renderDash(){const pp=people(),all=pp.map(p=>p.id),ym=today.slice(0,7);
   const nar=innerWidth<700,W=nar?340:600,H=170,bw=nar?18:26,gw=W/6,Y=v=>H-26-v/mx*(H-50);
   $('#dTrend').innerHTML=`<div class="ct"><h3>6 muajt e fundit</h3><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--s)"></i> hynë &nbsp; <i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--acc)"></i> dolën</span></div>`+(T.some(x=>x.i||x.o)?`<svg class="tr" viewBox="0 0 ${W} ${H}" role="img" aria-label="Hyrjet dhe daljet për 6 muaj"><line x1="0" x2="${W}" y1="${H-26}" y2="${H-26}" stroke="var(--line)"/>${T.map((x,k)=>{const cx=gw*k+gw/2;return `<rect x="${cx-bw-2}" y="${Y(x.i)}" width="${bw}" height="${H-26-Y(x.i)}" rx="5" fill="var(--s)"/><rect x="${cx+2}" y="${Y(x.o)}" width="${bw}" height="${H-26-Y(x.o)}" rx="5" fill="var(--acc)"/>${x.i?`<text x="${cx-bw/2-2}" y="${Y(x.i)-5}" text-anchor="middle">${Math.round(x.i/1000)}k</text>`:''}${x.o?`<text x="${cx+bw/2+2}" y="${Y(x.o)-5}" text-anchor="middle">${Math.round(x.o/1000)}k</text>`:''}<text x="${cx}" y="${H-8}" text-anchor="middle">${MNP[+x.m.slice(5)-1]}</text>`}).join('')}</svg>`:'<p class="mute" style="margin:0">Grafiku mbushet sapo të ketë lëvizje.</p>')}
 function splitBar(split,amount){if(!split)return'';return `<div class="split">${Object.entries(split).map(([id,v])=>`<span style="width:${(v/amount*100).toFixed(2)}%;background:${accColor(id)}" title="${esc(accName(id))}">${v/amount>.09?Math.round(v/amount*100)+'%':''}</span>`).join('')}</div>`+Object.entries(split).map(([id,v])=>`<div class="row"><span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${accColor(id)}"></span> ${esc(accName(id))}</span><span class="num">${lek(v)}</span></div>`).join('')}
-function head(g){return `<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong style="font-size:18px">${esc(g.title)}</strong><span class="tag T-${esc(g.owner)}">${esc(pName(g.owner))}</span></div>`}
+const stOpen=new Set();document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.st')){d.open?stOpen.add(d.dataset.g):stOpen.delete(d.dataset.g)}},true);
+const dLong=x=>{const d=parse(x);return d.getDate()+' '+MNP[d.getMonth()]+' '+d.getFullYear()};
+function head(g,pill){return `<div class="gh"><div class="gt"><strong>${esc(g.title)}</strong><span class="own O-${esc(g.owner)}">${esc(g.owner==='shared'?'Të përbashkët':f1(pName(g.owner)))}</span></div>${pill?`<span class="pill ${pill[0]}">${pill[1]}</span>`:''}</div>`}
 const col=g=>g.owner==='shared'?'var(--s)':g.owner==='a'?'var(--a)':'var(--m)';
 function bar(pct,g,mark){return `<div class="rail" style="position:relative"><i style="width:${Math.max(0,Math.min(100,pct))}%;background:${col(g)}"></i>${mark!=null?`<b title="Ku duhet të ishe sot" style="position:absolute;top:-3px;bottom:-3px;left:${Math.max(0,Math.min(100,mark))}%;width:2px;background:var(--ink)"></b>`:''}</div>`}
 function checklist(g){const t=g.tasks||[];const d=t.filter(x=>x.done).length;
-  return `<ul class="chk">${t.length?`<li class="mute" style="font-size:13px">Hapat: ${d} nga ${t.length} të kryer</li>`:''}${t.map(x=>`<li class="${x.done?'done':''}"><button class="box" data-task="${esc(g.id)}|${esc(x.id)}" aria-pressed="${!!x.done}" aria-label="${esc(x.text)}">${x.done?'✓':''}</button><span>${esc(x.text)}</span><button class="x" data-tdel="${esc(g.id)}|${esc(x.id)}" aria-label="Hiq hapin">×</button></li>`).join('')}</ul>
-  <form class="addt" data-addt="${esc(g.id)}"><input placeholder="Shto një hap…" aria-label="Shto një hap"><button class="b g" style="min-height:40px">Shto</button></form>`}
+  return `<details class="st" data-g="${esc(g.id)}"${stOpen.has(g.id)?' open':''}><summary><span>Hapat</span><span class="mute">${t.length?d+' nga '+t.length+' të kryer':'shto të parin'}</span></summary><ul class="chk">${t.map(x=>`<li class="${x.done?'done':''}"><button class="box" data-task="${esc(g.id)}|${esc(x.id)}" aria-pressed="${!!x.done}" aria-label="${esc(x.text)}">${x.done?'✓':''}</button><span>${esc(x.text)}</span><button class="x" data-tdel="${esc(g.id)}|${esc(x.id)}" aria-label="Hiq hapin">×</button></li>`).join('')}</ul>
+  <form class="addt" data-addt="${esc(g.id)}"><input placeholder="Shto një hap…" aria-label="Shto një hap"><button class="b g" style="min-height:40px">Shto</button></form></details>`}
 function moneyCard(g){
-  const own=owners(g.owner);const op0=opening(g.account,own);const cur=balance(g.account,own,g.start)+op0;const pct=cur/g.target*100;
-  const perM=g.monthly||monthlyInto(g.account,own);let verdict='',mark=null;
-  if(g.deadline){const st=parse(g.start||today),en=parse(g.deadline),now=new Date();const tot=monthsBetween(st,en),el=monthsBetween(st,now);mark=tot?(op0+Math.max(0,g.target-op0)*Math.min(1,Math.max(0,el/tot)))/g.target*100:null;
-    const left=monthsBetween(now,en);const proj=cur+perM*left;const need=left>0?(g.target-cur)/left:g.target-cur;
-    verdict=cur>=g.target?`<div class="fc ok">Goli u arrit.</div>`:proj>=g.target?`<div class="fc ok">Në rrugë: parashikimi ${lek(proj)} deri më ${esc(g.deadline)}.</div>`:`<div class="fc warn">Larg objektivit: parashikimi ${lek(proj)} (${Math.round(proj/g.target*100)}%). Duhen ${lek(Math.max(0,need))}/muaj, tani shkojnë ${lek(perM)}/muaj.</div>`}
-  return `<div class="card">${head(g)}<div class="mute">Ushqehet nga ${esc(accName(g.account))}${g.deadline?' · deri më '+esc(g.deadline):''}</div>
-  ${bar(pct,g,mark)}<div class="row"><span class="num">${lek(cur)}</span><span class="mute">${Math.max(0,pct).toFixed(0)}% e ${lek(g.target)}</span></div>${op0?`<div class="mute">Përfshin gjendjen hapëse ${lek(op0)}.</div>`:''}${verdict}${checklist(g)}</div>`}
+  const own=owners(g.owner);const op0=opening(g.account,own);const cur=balance(g.account,own,g.start)+op0;const pct=cur/g.target*100,rem=Math.max(0,g.target-cur);
+  const perM=g.monthly||monthlyInto(g.account,own);let pill=null,mark=null,line='',need=null;
+  if(cur>=g.target){pill=['ok','U arrit'];line='Objektivi u arrit.'}
+  else if(g.deadline){const st=parse(g.start||today),en=parse(g.deadline),now=new Date();const tot=monthsBetween(st,en),el=monthsBetween(st,now);mark=tot?(op0+Math.max(0,g.target-op0)*Math.min(1,Math.max(0,el/tot)))/g.target*100:null;
+    const left=monthsBetween(now,en);const proj=cur+perM*left;need=left>0?rem/left:rem;
+    if(proj>=g.target){pill=['ok','Në rrugë'];line=`Me këtë ritëm më ${dLong(g.deadline)} ke rreth ${lek(proj)}.`}
+    else{pill=['bad','Pas planit'];line=`Me këtë ritëm arrin ${Math.round(proj/g.target*100)}% të objektivit. Mungojnë ${lek(Math.max(0,need-perM))} në muaj.`}}
+  else{pill=['mid','Pa afat'];line=perM>0?`Me ${lek(perM)} në muaj e arrin për rreth ${Math.ceil(rem/perM)} muaj.`:'Në këtë llogari nuk hyn asgjë çdo muaj.'}
+  return `<div class="card gc">${head(g,pill)}<div class="gnum"><b>${nf(cur)}</b><span>nga ${lek(g.target)}</span><em>${Math.max(0,pct).toFixed(0)}%</em></div>
+  ${bar(pct,g,mark)}<div class="gmeta"><span>${esc(accName(g.account))}${op0?' · përfshin hapësen '+nf(op0):''}</span><span>${g.deadline?'deri më '+dLong(g.deadline):''}</span></div>
+  <div class="gst"><div><span>Mbeten</span><b>${nf(rem)}</b></div><div><span>Duhen në muaj</span><b>${need!=null?nf(Math.max(0,need)):'—'}</b></div><div><span>Ritmi në muaj</span><b>${nf(perM)}</b></div></div>
+  <p class="gline">${line}</p>${checklist(g)}</div>`}
 function habitCard(g){
   const ws=weekStart();const own=owners(g.owner);const days=[...Array(7)].map((_,i)=>{const d=new Date(ws);d.setDate(d.getDate()+i);return ymd(d)});
   const names=['Hë','Ma','Më','En','Pr','Sh','Di'];const st=g.start||today;
   const doneAll=S.checkins.filter(c=>c.goal===g.id&&own.includes(c.person)&&c.date>=st&&(!g.deadline||c.date<=g.deadline)).length;
-  let obj='',pct=0,mark=null;
+  let obj='',pct=0,mark=null,pill=null;
   if(g.deadline){const wk=(a,b)=>Math.max(0,(b-a)/(864e5*7));const tw=wk(parse(st),parse(g.deadline)),ew=Math.min(tw,wk(parse(st),new Date()));
     const target=Math.round(g.perWeek*tw*own.length),exp=g.perWeek*ew*own.length;pct=target?doneAll/target*100:0;mark=tw?ew/tw*100:null;
-    const proj=ew>=1?Math.round(doneAll/ew*tw):null;const diff=Math.round(doneAll-exp);
-    obj=`${bar(pct,g,mark)}<div class="row"><span class="num">${doneAll} seanca</span><span class="mute">${pct.toFixed(0)}% e ${target} deri më ${esc(g.deadline)}</span></div>
-    <div class="fc ${diff>=0?'ok':'warn'}">${diff>=0?`Para planit me ${diff} seanca.`:`Pas planit me ${-diff} seanca.`}${proj!=null?` Me këtë ritëm del në ${proj} nga ${target} (${target?Math.round(proj/target*100):0}%).`:' Parashikimi del pas javës së parë.'}</div>`}
-  else obj=`<div class="mute" style="margin-top:6px">${doneAll} seanca gjithsej. Vendos një datë "Deri më" për objektiv dhe parashikim.</div>`;
+    const proj=ew>=1?Math.round(doneAll/ew*tw):null;const diff=Math.round(doneAll-exp);pill=diff>=0?['ok','Në rrugë']:['bad','Pas planit'];
+    obj=`<div class="gnum"><b>${doneAll}</b><span>nga ${target} seanca</span><em>${pct.toFixed(0)}%</em></div>${bar(pct,g,mark)}<div class="gmeta"><span>${esc(g.perWeek)} herë në javë${g.owner==='shared'?' secili':''}</span><span>deri më ${dLong(g.deadline)}</span></div>
+    <p class="gline">${diff>=0?`Para planit me ${diff} seanca.`:`Pas planit me ${-diff} seanca.`}${proj!=null?` Me këtë ritëm del në ${proj} nga ${target}.`:' Parashikimi del pas javës së parë.'}</p>`}
+  else{pill=['mid','Pa afat'];obj=`<div class="gmeta" style="margin-top:8px"><span>${esc(g.perWeek)} herë në javë${g.owner==='shared'?' secili':''} · ${doneAll} seanca gjithsej</span></div>`}
   const rows=own.map(pid=>{const done=days.filter(d=>S.checkins.some(c=>c.goal===g.id&&c.person===pid&&c.date===d)).length;
-    return `<div style="margin-top:10px"><div class="row"><span>${esc(pName(pid))}</span><span class="num ${done>=g.perWeek?'ok':''}">${done} / ${esc(g.perWeek)} këtë javë</span></div>
-    <div class="days">${days.map((d,i)=>{const on=S.checkins.some(c=>c.goal===g.id&&c.person===pid&&c.date===d);return `<button data-ck="${esc(g.id)}|${esc(pid)}|${d}" class="${on?'on':''}" aria-pressed="${on}" ${d>today?'disabled':''} aria-label="${names[i]} ${d}">${names[i]}<br>${d.slice(8)}</button>`}).join('')}</div></div>`}).join('');
-  return `<div class="card">${head(g)}<div class="mute">${esc(g.perWeek)} herë në javë${g.owner==='shared'?' secili':''}</div>${obj}${rows}${checklist(g)}</div>`}
+    return `<div class="wk"><div class="wkh"><span class="av" style="background:${pid==='a'?'var(--a)':'var(--m)'}">${esc(String(pName(pid)).slice(0,1))}</span><span>${esc(f1(pName(pid)))}</span><b class="${done>=g.perWeek?'ok':''}">${done} / ${esc(g.perWeek)}</b></div>
+    <div class="days">${days.map((d,i)=>{const on=S.checkins.some(c=>c.goal===g.id&&c.person===pid&&c.date===d);return `<button data-ck="${esc(g.id)}|${esc(pid)}|${d}" class="${on?'on':''}${d===today?' td':''}" aria-pressed="${on}" ${d>today?'disabled':''} aria-label="${names[i]} ${d}"><i>${names[i]}</i>${on?'✓':+d.slice(8)}</button>`}).join('')}</div></div>`}).join('');
+  return `<div class="card gc">${head(g,pill)}${obj}${rows}${checklist(g)}</div>`}
 
 function renderMonths(){
   const ms=[...new Set([today.slice(0,7),...S.incomes.map(i=>i.date.slice(0,7)),...S.moves.map(m=>m.date.slice(0,7))])].sort().reverse();
