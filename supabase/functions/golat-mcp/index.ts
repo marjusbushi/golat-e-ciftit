@@ -109,7 +109,7 @@ const TOOLS: Tool[] = [
     inputSchema: S({ account: str("Emri ose id e llogarisë."), limit: num("Sa lëvizje të fundit (parazgjedhur 30).") }, ["account"]),
     run: async (c, a) => {
       const acc = c.m.findAccount(a.account); const ev: Doc[] = [];
-      for (const i of c.m.s.incomes) { const v = i.split?.[acc.id] || 0; if (v) ev.push({ date: i.date, amount: v, who: c.m.pName(i.person), label: i.note || KINDS[i.kind || "rroge"], type: "hyrje" }); }
+      for (const i of c.m.s.incomes) { const v = i.split?.[acc.id] || 0; if (v) ev.push({ id: i.id, date: i.date, amount: v, who: c.m.pName(i.person), label: i.note || KINDS[i.kind || "rroge"], type: "hyrje" }); }
       for (const m of c.m.s.moves) if (m.account === acc.id) ev.push({ id: m.id, date: m.date, amount: -m.amount, who: c.m.pName(m.person), label: m.note || m.cat || "Shpenzim", type: "dalje" });
       ev.sort((x, y) => String(x.date).localeCompare(String(y.date)) || (x.type === "hyrje" ? -1 : 1));
       let run = c.m.opening(acc.id); const opening = run; for (const e of ev) { run += e.amount; e.balance_after = run; }
@@ -343,7 +343,11 @@ Deno.serve(async (req) => {
   const getCtx = () => (ctx ||= load(sb, u.user.id, u.user.email));
   const batch = Array.isArray(body) ? body : [body];
   const out = [];
-  for (const m of batch) { const r = await handleRpc(m, getCtx); if (r) out.push(r); }
+  for (const m of batch) {
+    const r = await handleRpc(m, getCtx); if (r) out.push(r);
+    // Pas një shkrimi, thirrja tjetër në të njëjtën kërkesë lexon të dhënat nga e para.
+    if (m?.method === "tools/call" && !TOOLS.find((t) => t.name === m.params?.name)?.readOnly) ctx = null;
+  }
   if (!out.length) return new Response(null, { status: 202, headers: CORS });
   return json(Array.isArray(body) ? out : out[0]);
 });
