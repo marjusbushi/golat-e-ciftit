@@ -37,6 +37,8 @@ async function load(sb: SupabaseClient, userId: string, email?: string): Promise
     if (e) throw new Error(e.message);
     for (const r of data!) {
       if (r.col === "config") { if (r.id === "main") s.config = r.data; }
+      // Weight goals are personal data and follow other rules than habits: the connector leaves them out.
+      else if (r.col === "goals" && r.data?.kind === "weight") continue;
       else if ((s as any)[r.col]) (s as any)[r.col].push({ id: r.id, ...r.data });
     }
     if (data!.length < 1000) break;
@@ -388,7 +390,7 @@ async function handleRpc(msg: any, getCtx: () => Promise<Ctx>): Promise<any | nu
       return ok({
         protocolVersion: ["2025-06-18", "2025-03-26", "2024-11-05"].includes(params?.protocolVersion) ? params.protocolVersion : "2025-06-18",
         capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: "golat-e-ciftit", title: "Golat e çiftit", version: "1.1.0" },
+        serverInfo: { name: "golat-e-ciftit", title: "Golat e çiftit", version: "1.1.1" },
         instructions: INSTRUCTIONS,
       });
     case "ping": return ok({});
