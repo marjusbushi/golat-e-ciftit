@@ -56,6 +56,7 @@ export function setupGuide(m: Model, tasks: Doc[], me?: string) {
   return {
     purpose: "Golat e çiftit: një vend ku dy njerëz ndajnë të ardhurat me rregulla të qarta, ndjekin shpenzimet dhe zakonet, dhe arrijnë më shumë objektiva së bashku, me një jetë më të shëndetshme.",
     how_it_works: "Rroga vjen > hiqen fikset > pjesa tjetër ndahet në llogari sipas përqindjeve > shpenzimet dalin nga llogaritë dhe marrin kategori > golat financiarë ushqehen nga llogaritë, zakonet shënohen çdo ditë.",
+    help_page: APP + "/#ndihma",
     you: me ? m.pName(me) : null,
     progress: `${steps.filter((s) => s.status === "gati").length} nga ${steps.length} hapa gati`,
     next_step: next ? { step: next.step, title: next.title, do: next.missing[0] || next.why, where: next.where } : { title: "Gjithçka gati", do: "Vazhdo me përditshmërinë dhe rishikimin javor." },

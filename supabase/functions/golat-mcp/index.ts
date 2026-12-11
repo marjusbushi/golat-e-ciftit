@@ -88,16 +88,22 @@ const PRI_NAME: Record<number, string> = { 1: "e lartë", 2: "normale", 3: "e ul
 const REP_NAME: Record<string, string> = { day: "çdo ditë", week: "çdo javë", month: "çdo muaj", year: "çdo vit" };
 const tPri = (t: Doc) => +t.pri || 2;
 const tStatus = (t: Doc) => t.done ? "done" : (["doing", "stuck"].includes(t.status) ? t.status : "todo");
-function nextDue(d: string, r: string) {
+const WD = ["Hë", "Ma", "Më", "En", "Pr", "Sh", "Di"];
+const someDays = (days: unknown): days is number[] => Array.isArray(days) && days.length > 0 && days.length < 7;
+function nextDue(d: string, r: string, days?: number[]) {
   const x = new Date(d + "T00:00:00Z");
-  if (r === "day") x.setUTCDate(x.getUTCDate() + 1);
+  if (r === "day") {
+    // Si te aplikacioni: kopja tjetër bie në ditën e parë të lejuar (0 = e hënë).
+    x.setUTCDate(x.getUTCDate() + 1);
+    if (someDays(days)) for (let i = 0; i < 7 && !days.includes((x.getUTCDay() + 6) % 7); i++) x.setUTCDate(x.getUTCDate() + 1);
+  }
   else if (r === "week") x.setUTCDate(x.getUTCDate() + 7);
   else if (r === "month") { const dd = x.getUTCDate(); x.setUTCDate(1); x.setUTCMonth(x.getUTCMonth() + 1); x.setUTCDate(Math.min(dd, new Date(Date.UTC(x.getUTCFullYear(), x.getUTCMonth() + 1, 0)).getUTCDate())); }
   else if (r === "year") x.setUTCFullYear(x.getUTCFullYear() + 1);
   return x.toISOString().slice(0, 10);
 }
 function taskView(c: Ctx, t: Doc) {
-  return { id: t.id, text: t.text, description: t.desc || undefined, owner: t.owner === "shared" ? "Të dy" : c.m.pName(t.owner), priority: PRI_NAME[tPri(t)], due: t.due || null, overdue: !t.done && !!t.due && t.due < c.m.today, repeats: t.rep ? REP_NAME[t.rep] : undefined, status: tStatus(t), done_on: t.doneAt || undefined };
+  return { id: t.id, text: t.text, description: t.desc || undefined, owner: t.owner === "shared" ? "Të dy" : c.m.pName(t.owner), priority: PRI_NAME[tPri(t)], due: t.due || null, overdue: !t.done && !!t.due && t.due < c.m.today, repeats: t.rep ? (t.rep === "day" && someDays(t.days) ? "çdo " + t.days.map((k: number) => WD[k]).join(", ") : REP_NAME[t.rep]) : undefined, status: tStatus(t), done_on: t.doneAt || undefined };
 }
 const taskSort = (a: Doc, b: Doc) => (tPri(a) - tPri(b)) || String(a.due || "9999").localeCompare(String(b.due || "9999")) || String(a.id).localeCompare(String(b.id));
 function findTask(c: Ctx, q: string): Doc {
@@ -115,7 +121,7 @@ async function setTaskDone(c: Ctx, x: Doc, d: boolean): Promise<Doc | null> {
   if (d) n.status = "done"; else if (n.status === "done") delete n.status;
   await put(c, "tasks", x.id, n); Object.assign(x, n); if (!d && x.status === "done") delete x.status;
   if (d && x.rep && !tasksOf(c).some((v) => v.from === x.id)) {
-    const nid = uid(), nd = nextDue(x.rep === "day" || !x.due ? c.m.today : x.due, x.rep);
+    const nid = uid(), nd = nextDue(x.rep === "day" || !x.due ? c.m.today : x.due, x.rep, x.days);
     const { doneAt: _a, status: _b, ...rest } = n; const nx = { ...rest, id: nid, due: nd, done: false, from: x.id };
     await put(c, "tasks", nid, nx); tasksOf(c).push(nx); return nx;
   }
@@ -380,7 +386,7 @@ const TOOLS: Tool[] = [
       if (a.description != null) { const d = String(a.description).trim(); if (d) n.desc = d; else delete n.desc; }
       if (a.priority) { if (PRI[a.priority] === 2) delete n.pri; else n.pri = PRI[a.priority]; }
       if (a.due != null) { if (a.due === "") delete n.due; else n.due = dateArg(c, a.due); }
-      if (a.repeat) { if (a.repeat === "none") delete n.rep; else { n.rep = a.repeat; if (!n.due) n.due = c.m.today; } }
+      if (a.repeat) { if (a.repeat === "none") { delete n.rep; delete n.days; } else { n.rep = a.repeat; if (a.repeat !== "day") delete n.days; if (!n.due) n.due = c.m.today; } }
       if (a.status && a.status !== "done") { n.done = false; n.doneAt = null; if (a.status === "todo") delete n.status; else n.status = a.status; }
       let next: Doc | null = null;
       if (JSON.stringify(n) !== JSON.stringify(t)) { await put(c, "tasks", t.id, n); for (const k of Object.keys(t)) delete t[k]; Object.assign(t, n); }
@@ -495,7 +501,7 @@ async function handleRpc(msg: any, getCtx: () => Promise<Ctx>): Promise<any | nu
       return ok({
         protocolVersion: ["2025-06-18", "2025-03-26", "2024-11-05"].includes(params?.protocolVersion) ? params.protocolVersion : "2025-06-18",
         capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: "golat-e-ciftit", title: "Golat e çiftit", version: "1.3.0" },
+        serverInfo: { name: "golat-e-ciftit", title: "Golat e çiftit", version: "1.3.1" },
         instructions: INSTRUCTIONS,
       });
     case "ping": return ok({});
