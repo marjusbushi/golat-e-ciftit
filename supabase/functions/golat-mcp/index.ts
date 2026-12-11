@@ -4,6 +4,7 @@
 // deno-lint-ignore-file no-explicit-any
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { type Doc, KINDS, MNP, Model, norm, type State, todayTirane, uid } from "./logic.ts";
+import { setupGuide } from "./guide.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") || "https://oxvxorhiukdxjcaasvnh.supabase.co";
 const PUBLIC_KEY = Deno.env.get("SUPABASE_ANON_KEY") || "sb_publishable_VMGemYZTgLgDTuFkHP1G4A_uJJ68yWX";
@@ -176,6 +177,11 @@ const TOOLS: Tool[] = [
       open_tasks: tasksOf(c).filter((t) => !t.done).sort(taskSort).slice(0, 30).map((t) => taskView(c, t)),
       note: c.me ? undefined : "Kjo hyrje nuk është lidhur me asnjë emër te aplikacioni. Kur shkruan, jep emrin e personit.",
     }),
+  },
+  {
+    name: "get_setup_guide", title: "Udhëzuesi i fillimit", readOnly: true,
+    description: "The app's roadmap in 8 ordered steps (family, salaries, fixed costs, accounts and percentages, categories, goals, daily use, review), each with why it matters, what this household already has, what is missing, where to do it and example phrases. Use it when the user is new, asks how the app works or how to set it up, or asks what to do next. Walk them through one step at a time, starting from next_step.",
+    inputSchema: S({}), run: async (c) => setupGuide(c.m, tasksOf(c), c.me),
   },
   {
     name: "get_accounts", title: "Gjendja e llogarive", readOnly: true,
@@ -471,6 +477,7 @@ const TOOLS: Tool[] = [
 const INSTRUCTIONS = `Ky server lidh Claude me aplikacionin "Golat e çiftit" (${APP_URL}) të një çifti: buxhet, llogari me ndarje sipas përqindjeve, shpenzime fikse, golat financiarë, zakonet dhe detyrat.
 - Të gjitha shumat janë në Lek. Datat janë sipas orës së Tiranës.
 - Fillo me get_overview për të parë kush je, llogaritë dhe golat.
+- Për përdorues të rinj, ose kur pyesin si përdoret aplikacioni a çfarë të bëjnë më pas: thirr get_setup_guide dhe udhëhiqi hap pas hapi, një hap në herë, duke filluar nga next_step. Përdor tabela të shkurtra dhe shembuj me shifrat e tyre.
 - Kur përdoruesi thotë "mora rrogën", përdor confirm_salary; "pagova qeranë" -> pay_fixed_cost; "shpenzova X për Y" -> add_expense; "bëra palestër" -> log_habit; "shto detyrë / e kreva X" -> add_task / update_task.
 - Ndarja e të ardhurave bëhet automatikisht si në aplikacion. Pas çdo shkrimi, trego shkurt çfarë u ruajt dhe ku shkuan paratë.
 - Kategoritë e shpenzimeve: list_categories i tregon me shuma; add_category, rename_category, remove_category i rregullojnë; update_expense e kalon një shpenzim në kategori tjetër.
@@ -488,7 +495,7 @@ async function handleRpc(msg: any, getCtx: () => Promise<Ctx>): Promise<any | nu
       return ok({
         protocolVersion: ["2025-06-18", "2025-03-26", "2024-11-05"].includes(params?.protocolVersion) ? params.protocolVersion : "2025-06-18",
         capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: "golat-e-ciftit", title: "Golat e çiftit", version: "1.2.0" },
+        serverInfo: { name: "golat-e-ciftit", title: "Golat e çiftit", version: "1.3.0" },
         instructions: INSTRUCTIONS,
       });
     case "ping": return ok({});
