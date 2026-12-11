@@ -222,6 +222,23 @@ dialog#sheet::backdrop{background:rgba(10,25,20,.45)}
 .gc .rail{height:10px;border-radius:5px;margin:8px 0 6px;overflow:visible}.gc .rail i{display:block;height:100%;border-radius:5px}
 .gmeta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
 .gst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.gst div{background:var(--bg);border-radius:10px;padding:8px 10px;min-width:0}.gst span{display:block;font-size:12px;font-weight:600;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gst b{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tgl{display:grid;gap:16px}.tgt{display:grid;grid-template-columns:132px minmax(0,1fr);gap:22px;align-items:center}
+.tring{position:relative;width:132px;height:132px}.tring svg{width:100%;height:100%;transform:rotate(-90deg)}.tring circle{fill:none;stroke-width:11}.tring .bg{stroke:var(--line)}.tring .fg{stroke:var(--c);stroke-linecap:round}
+.tpc{position:absolute;inset:0;display:flex;align-items:baseline;justify-content:center;padding-top:44px;font-variant-numeric:tabular-nums}.tpc b{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1}.tpc span{font-size:15px;font-weight:700;color:var(--mute);margin-left:2px}
+.tgt .gnum{margin-top:10px}.trk{position:relative;height:10px;border-radius:5px;background:var(--line);margin:18px 14px 0 2px}.trk i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--c);width:0}
+.trk .ms{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--card);border:2px solid var(--line);transition:border-color .25s,background .25s,transform .25s}.trk .ms.hit{border-color:var(--c);background:var(--c);transform:scale(1.15)}
+.trk .flag{left:100%;width:28px;height:28px;margin:-14px 0 0 -10px;border:0;background:var(--card);box-shadow:0 0 0 2px var(--line);display:grid;place-items:center;color:var(--mute)}.trk .flag.hit{background:var(--c);color:#fff;box-shadow:0 0 0 2px var(--c);transform:none}
+.trk s{position:absolute;top:-5px;bottom:-5px;width:2px;margin-left:-1px;background:var(--ink);border-radius:1px}
+.trk u{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--card);border:4px solid var(--c);box-shadow:0 1px 4px rgba(0,0,0,.18)}.trk u::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--c);opacity:0;animation:tpulse 1.8s ease-out infinite}
+.tgt.won .trk u{display:none}.tgt.pop .flag{animation:tpop .7s ease-out}.tgt.pop .tring{animation:tpop .7s ease-out}
+@keyframes tpulse{0%{transform:scale(.5);opacity:.7}100%{transform:scale(1.25);opacity:0}}@keyframes tpop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+.msl{position:relative;height:18px;margin:10px 14px 0 2px;font-size:12px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}.msl span{position:absolute;transform:translateX(-50%);white-space:nowrap}.msl .end{right:-14px;transform:none}
+.wbox{margin-top:12px;padding:12px;border-radius:12px;background:var(--bg)}.wdue{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:8px}.wdue.now{color:var(--bad)}
+.wadd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,150px) auto;gap:8px}.wadd input{min-height:44px;margin:0}.wadd .b{min-height:44px;white-space:nowrap}.wsp{display:block;width:100%;height:64px;margin-top:12px}.wbox .wl{margin-top:8px}
+@media(max-width:620px){.wadd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wadd .b{grid-column:1 / -1}}
+.tact{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:13px}
+@media(max-width:620px){.tgt{grid-template-columns:minmax(0,1fr);gap:12px}.tring{width:120px;height:120px;margin:0 auto}.tpc{padding-top:40px}.tpc b{font-size:30px}}
+@media(prefers-reduced-motion:reduce){.trk u::after,.tgt.pop .flag,.tgt.pop .tring{animation:none}}
 .gline{margin:12px 0 0;font-size:14.5px;line-height:1.45;color:var(--mute)}
 .wk{margin-top:14px}.wkh{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600}.wkh .av{width:22px;height:22px;font-size:11px;margin:0}.wkh b{margin-left:auto;font-variant-numeric:tabular-nums}
 .gc .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:8px}.gc .days button{width:auto;height:48px;border-radius:10px;font:700 14px Figtree,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:var(--bg);padding:0}.gc .days button i{font-style:normal;font-size:11px;font-weight:600;color:var(--mute)}.gc .days button.on{background:var(--p);border-color:var(--p);color:#fff}.gc .days button.on i{color:rgba(255,255,255,.75)}.gc .days button.td:not(.on){border-color:var(--p);border-width:2px}.gc .days button:disabled{opacity:.45;cursor:default}
@@ -268,7 +285,9 @@ select.qc{width:auto;max-width:150px;min-height:34px;padding:0 28px 0 10px;font-
 .tc.late input{color:var(--bad);font-weight:700}.tc input[type=date]{font-weight:500;font-variant-numeric:tabular-nums}
 .tadd{grid-template-columns:minmax(0,1fr)}.tadd .tn{padding:0 12px 0 42px}.tadd input{border:0;background:transparent;box-shadow:none;width:100%;min-height:40px;padding:0;font-size:14.5px}.tadd input:focus{outline:none}
 .tft{min-height:30px;background:var(--bg)}.tft>div{border-left:0}.dist{gap:0;padding:7px 8px}.dist i{height:16px;min-width:6px}.dist i:first-child{border-radius:4px 0 0 4px}.dist i:last-child{border-radius:0 4px 4px 0}.dist i:only-child{border-radius:4px}
-@media(max-width:760px){.thd,.tft{display:none}.trow{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 10px 10px 12px;gap:6px}.trow>div{border-left:0}.trow .tn{grid-column:1 / -1;padding:0 0 4px}.tn .tkt{white-space:normal;font-size:15.5px;font-weight:600}.tn .box{width:24px;height:24px;min-height:24px}.tc{border-radius:8px;background:var(--bg);overflow:hidden}.tc select,.tc input{min-height:38px;font-size:16px}.tadd{padding:0 12px}.tadd .tn{padding:0}.tadd input{font-size:16px}.tc::before{content:none}}
+.wdp{margin:2px 0 12px}.wdp>span{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}.wdp>div{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.wdp label{margin:0;display:block;cursor:pointer}.wdp input{position:absolute;opacity:0;width:1px;height:1px}.wdp i{display:grid;place-items:center;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-style:normal;font-weight:700;font-size:14px;color:var(--mute)}.wdp input:checked+i{background:var(--p);border-color:var(--p);color:#fff}.wdp input:focus-visible+i{outline:2px solid var(--p);outline-offset:2px}
+.trow>.tsum{display:none}.tch{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;line-height:1;padding:6px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--ink);white-space:nowrap}.tch.fill{color:#fff;border-color:transparent}.tch.hi{color:#7c3aed;border-color:color-mix(in srgb,#7c3aed 40%,transparent);background:color-mix(in srgb,#7c3aed 10%,transparent)}.tch.lo,.tch.dim{color:var(--mute)}.tch.late{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,transparent);background:color-mix(in srgb,var(--bad) 10%,transparent)}.avs2{display:inline-flex;margin:-3px 0 -3px -5px}.avs2 .av{width:20px;height:20px;font-size:10px;margin:0 -5px 0 0;border:2px solid var(--bg)}.avs2 .av:last-child{margin-right:0}.tgo{position:absolute;right:0;top:50%;transform:translateY(-50%);font-style:normal;font-size:20px;color:var(--mute)}
+@media(max-width:760px){.trow.thd,.trow.tft,.trow>.tc{display:none}.trow{display:block;padding:12px 12px 12px 14px}.trow>div{border-left:0}.trow .tn{padding:0}.tn .tkt{white-space:normal;font-size:16px;font-weight:600}.tn .box{width:26px;height:26px;min-height:26px}.trow>.tsum{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 0 38px;position:relative;padding-right:18px;cursor:pointer}.tadd{padding:0 12px}.tadd .tn{padding:0}.tadd input{font-size:16px}}
 /* app feel on phones: no zoom, no sideways scroll */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;max-width:100%;overscroll-behavior-x:none}
 body{overflow-x:hidden;max-width:100%;overscroll-behavior-x:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
@@ -277,19 +296,26 @@ nav,nav button,button,summary,.seg button{-webkit-user-select:none;user-select:n
 @media(max-width:900px){input,select,textarea{font-size:16px}}
 @media(max-width:700px){header{padding-top:max(16px,env(safe-area-inset-top))}}
 body.gated header .who,body.gated nav,body.gated main{display:none}
+body:not(.gated) main,body:not(.gated) header{animation:splIn .4s ease-out}body.loading header{display:none}.splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--bg);animation:splIn .35s ease-out}
+.spl{position:relative;width:112px;height:112px;display:grid;place-items:center}.spl svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.spl circle{fill:none;stroke:var(--line);stroke-width:5}
+.spl .arc{stroke:var(--p);stroke-linecap:round;stroke-dasharray:339.3;stroke-dashoffset:339.3;transform-origin:60px 60px;animation:splArc 1.6s cubic-bezier(.6,.1,.3,1) infinite}
+.spl span{width:68px;height:68px;border-radius:20px;background:var(--p);color:#fff;font:800 34px Figtree,sans-serif;display:grid;place-items:center;animation:splPulse 1.6s ease-in-out infinite;box-shadow:0 8px 22px color-mix(in srgb,var(--p) 28%,transparent)}
+.splash strong{font-size:20px;font-weight:800;letter-spacing:-.01em}.splash em{display:flex;gap:6px}.splash em i{width:7px;height:7px;border-radius:50%;background:var(--p);opacity:.25;animation:splDot 1.2s ease-in-out infinite}.splash em i:nth-child(2){animation-delay:.15s}.splash em i:nth-child(3){animation-delay:.3s}
+@keyframes splArc{0%{stroke-dashoffset:339.3;transform:rotate(0)}55%{stroke-dashoffset:60}100%{stroke-dashoffset:339.3;transform:rotate(360deg)}}@keyframes splPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}@keyframes splDot{0%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}@keyframes splIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.spl .arc{animation:none;stroke-dashoffset:120}.spl span,.splash em i{animation:none}}
 .gate{padding:20px max(5vw,16px) 60px;max-width:520px;display:grid;gap:16px}
 .gate .err{color:var(--bad);font-weight:600}
 @media (prefers-reduced-motion:reduce){.rail i{transition:none}}
 </style>
 </head>
-<body class="gated">
+<body class="gated loading">
 <header>
   <div><div class="mute" id="pgSub">Plani ynë</div><h1 id="pgTitle">Golat e çiftit</h1></div>
   <div class="who"><span class="av" id="meAv" data-um role="button" tabindex="0" aria-label="Hap menunë e llogarisë"></span>
     <strong id="meName" data-um role="button" tabindex="0"></strong><select id="me" style="width:auto" aria-label="Kush je ti"></select>
   </div>
 </header>
-<div id="gate" class="gate"><div class="card mute">Po hapet…</div></div>
+<div id="gate" class="gate"><div class="splash" role="status" aria-label="Po hapet"><div class="spl"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle class="arc" cx="60" cy="60" r="54"/></svg><span>G</span></div><strong>Golat e çiftit</strong><em><i></i><i></i><i></i></em></div></div>
 <nav role="tablist">
   <div class="brand"><span class="logo">G</span><span>Golat e çiftit</span></div>
   <button data-t="sot" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Sot</span></button>
@@ -407,11 +433,16 @@ body.gated header .who,body.gated nav,body.gated main{display:none}
           <label>Emri<input id="gN" required placeholder="Kursim për shtëpinë, Palestër…"></label>
           <div class="two">
             <label>I kujt<select id="gO"></select></label>
-            <label>Lloji<select id="gK"><option value="money">Për të arritur (para)</option><option value="habit">Për të bërë (zakon)</option></select></label>
+            <label>Lloji<select id="gK"><option value="money">Për të arritur (para)</option><option value="habit">Për të bërë (zakon)</option><option value="weight">Peshë (rënie ose shtim)</option></select></label>
           </div>
           <div id="gMoney" class="two">
             <label>Objektivi (Lek)<input id="gT" class="money" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></label>
             <label>Llogaria që e ushqen<select id="gA"></select></label>
+          </div>
+          <div id="gWeight" hidden>
+            <div class="two"><label>Pesha tani (kg)<input id="gW0" type="number" inputmode="decimal" step="0.1" min="20" max="400" placeholder="p.sh. 86.5"></label>
+            <label>Pesha objektiv (kg)<input id="gW1" type="number" inputmode="decimal" step="0.1" min="20" max="400" placeholder="p.sh. 78"></label></div>
+            <label>Peshohem çdo<select id="gWe"><option value="1">ditë</option><option value="3">3 ditë</option><option value="7" selected>javë</option><option value="14">2 javë</option><option value="30">muaj</option></select></label>
           </div>
           <div id="gHabit" hidden>
             <label>Herë në javë (secili)<input id="gW" type="number" min="1" max="7" value="3"></label>
@@ -426,7 +457,7 @@ body.gated header .who,body.gated nav,body.gated main{display:none}
           <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="b">Ruaje golin</button><button type="button" class="b g" id="gCancel" hidden>Anulo</button></div>
         </form>
       </details>
-      <div class="card"><h2>Të gjithë golat</h2><div id="goalList"></div></div>
+      <div id="goalList" class="tgl"></div>
     </div>
   </section>
 
@@ -504,7 +535,7 @@ const MODES={prop:'Sipas kontributit',half:'Përgjysmë'};
 /* ---------- tabs ---------- */
 const tabs=[...document.querySelectorAll('nav button')];
 const PG={sot:['Sot','Çfarë ka për sot'],hyrje:['Paratë','Të ardhura, shpenzime dhe gjendja e llogarive'],muaj:['Muajt','Si shkoi çdo muaj'],gola:['Golat','Zakonet dhe objektivat financiare'],detyra:['Detyrat','Çfarë duhet bërë, nga kush dhe deri kur'],profil:['Profili','Të dhënat personale të secilit'],rregulla:['Rregullat','Si ndahen paratë dhe kush jeni ju']};
-function show(t){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));if(PG[t]&&!document.body.classList.contains('gated')){$('#pgTitle').textContent=PG[t][0];$('#pgSub').textContent=PG[t][1]}document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+t);if(location.hash.slice(1)!==t)history.replaceState(null,'','#'+t)}
+function show(t){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));if(PG[t]&&!document.body.classList.contains('gated')){$('#pgTitle').textContent=PG[t][0];$('#pgSub').textContent=PG[t][1]}document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+t);if(location.hash.slice(1)!==t)history.replaceState(null,'','#'+t);if(t==='gola'){try{gPrev={};renderGoals()}catch(e){}}}
 tabs.forEach(b=>b.onclick=()=>show(b.dataset.t));
 const h0=location.hash.slice(1);if(['sot','hyrje','muaj','gola','rregulla'].includes(h0))show(h0);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h)show(h)});
@@ -575,6 +606,7 @@ function renderToday(){const ws=ymd(weekStart());
   for(const g of hs){const wk=S.checkins.filter(c=>c.goal===g.id&&c.person===me&&c.date>=ws).length;const on=S.checkins.some(c=>c.goal===g.id&&c.person===me&&c.date===today);const needW=g.perWeek-wk;if(needW>0&&needW>=dLeft-(on?1:0))N.push(`<span>${esc(g.title)}: të duhen edhe ${needW} herë këtë javë, kanë mbetur ${dLeft} ditë.</span>`)}
   if(S.loaded)for(const p of people()){const q=salState(p);if(q.st==='today'||q.st==='late'||q.st==='part'||(q.st==='open'&&now.getDate()>=3&&p.id===me))N.push(`<span>Rroga (${esc(f1(p.name))}): ${q.st==='part'?'mbeten '+lek(q.left)+' për t\'u plotësuar':q.st==='today'?'pritet sot, '+lek(q.exp):q.st==='late'?'duhej më '+dShort(q.due)+', '+lek(q.exp):'nuk është futur ende'}.</span><a href="#hyrje" data-sal="${esc(p.id)}">Konfirmo</a>`)}
   if(S.loaded&&now.getDate()>=5){const un=fixed().filter(f=>fxPaid(f,ym).reduce((t,m)=>t+m.amount,0)<f.amount);if(un.length)N.push(`<span>${un.length===1?esc(un[0].name)+' nuk është paguar':un.length+' fikse nuk janë paguar'} këtë muaj (${lek(un.reduce((t,f)=>t+f.amount,0))}).</span><a href="#hyrje">Paguaj</a>`)}
+  for(const g of S.goals){if(g.kind!=='weight'||g.owner!==me)continue;const st=weightStat(g);if(st.pct<100&&st.due<=0)N.push(`<span>${st.dueTxt}: ${esc(g.title)}.</span><a href="#gola">Peshohu</a>`)}
   for(const p of people()){const bd=bdayIn(p.profile?.birth);if(bd!=null&&bd<=14&&p.id!==me)N.push(`<span>Ditëlindja e ${esc(f1(p.name))} ${bd===0?'është sot':bd===1?'është nesër':'është pas '+bd+' ditësh'}.</span><a href="#profil" data-prof="${esc(p.id)}">Shiko masat</a>`)}
   $('#dAlerts').innerHTML=N.map(t=>`<div class="dal">${t}</div>`).join('');
   $('#dToday').innerHTML=`<div class="ct"><h3>Për sot</h3><span>${hs.length?(left?left+' për t\'u shënuar':'Të gjitha u shënuan'):''}</span></div>`+`<form id="fTaskQ" class="tkadd q"><input id="tkQ" placeholder="Shto një detyrë për sot…" maxlength="140" autocomplete="off" aria-label="Detyrë e re"><button class="b g">Shto</button></form>`+((hs.length||ts.length||tk.length)?`<ul class="chk">${tk.length?`<li class="hmon">Detyrat</li>`+tk.map(t=>tkRow(t,1)).join('')+(tkLater?`<li class="mute" style="font-size:13px"><a href="#detyra">edhe ${tkLater} me afat më vonë</a></li>`:''):''}${hs.length?`<li class="hmon" style="padding-top:12px">Zakonet</li>`:''}${hs.map(g=>{const on=S.checkins.some(c=>c.goal===g.id&&c.person===me&&c.date===today);const wk=S.checkins.filter(c=>c.goal===g.id&&c.person===me&&c.date>=ws).length;
@@ -630,7 +662,7 @@ function bar(pct,g,mark){return `<div class="rail" style="position:relative"><i 
 function checklist(g){const t=g.tasks||[];const d=t.filter(x=>x.done).length;
   return `<details class="st" data-g="${esc(g.id)}"${stOpen.has(g.id)?' open':''}><summary><span>Hapat</span><span class="mute">${t.length?d+' nga '+t.length+' të kryer':'shto të parin'}</span></summary><ul class="chk">${t.map(x=>`<li class="${x.done?'done':''}"><button class="box" data-task="${esc(g.id)}|${esc(x.id)}" aria-pressed="${!!x.done}" aria-label="${esc(x.text)}">${x.done?'✓':''}</button><span>${esc(x.text)}</span><button class="x" data-tdel="${esc(g.id)}|${esc(x.id)}" aria-label="Hiq hapin">×</button></li>`).join('')}</ul>
   <form class="addt" data-addt="${esc(g.id)}"><input placeholder="Shto një hap…" aria-label="Shto një hap"><button class="b g" style="min-height:40px">Shto</button></form></details>`}
-function moneyCard(g){
+function moneyStat(g){
   const own=owners(g.owner);const op0=opening(g.account,own);const cur=balance(g.account,own,g.start)+op0;const pct=cur/g.target*100,rem=Math.max(0,g.target-cur);
   const perM=g.monthly||monthlyInto(g.account,own);let pill=null,mark=null,line='',need=null;
   if(cur>=g.target){pill=['ok','U arrit'];line='Objektivi u arrit.'}
@@ -639,6 +671,8 @@ function moneyCard(g){
     if(proj>=g.target){pill=['ok','Në rrugë'];line=`Me këtë ritëm më ${dLong(g.deadline)} ke rreth ${lek(proj)}.`}
     else{pill=['bad','Pas planit'];line=`Me këtë ritëm arrin ${Math.round(proj/g.target*100)}% të objektivit. Mungojnë ${lek(Math.max(0,need-perM))} në muaj.`}}
   else{pill=['mid','Pa afat'];line=perM>0?`Me ${lek(perM)} në muaj e arrin për rreth ${Math.ceil(rem/perM)} muaj.`:'Në këtë llogari nuk hyn asgjë çdo muaj.'}
+  return {cur,pct,rem,perM,pill,mark,line,need,op0}}
+function moneyCard(g){const {cur,pct,rem,perM,pill,mark,line,need,op0}=moneyStat(g);
   return `<div class="card gc">${head(g,pill)}<div class="gnum"><b>${nf(cur)}</b><span>nga ${lek(g.target)}</span><em>${Math.max(0,pct).toFixed(0)}%</em></div>
   ${bar(pct,g,mark)}<div class="gmeta"><span>${esc(accName(g.account))}${op0?' · përfshin hapësen '+nf(op0):''}</span><span>${g.deadline?'deri më '+dLong(g.deadline):''}</span></div>
   <div class="gst"><div><span>Mbeten</span><b>${nf(rem)}</b></div><div><span>Duhen në muaj</span><b>${need!=null?nf(Math.max(0,need)):'—'}</b></div><div><span>Ritmi në muaj</span><b>${nf(perM)}</b></div></div>
@@ -702,9 +736,46 @@ function renderPreview(){const a=num($('#incA').value);if(!(a>0&&accounts().leng
 $('#incK').onchange=()=>{syncInc();renderPreview()};$('#incTo').onchange=renderPreview;$('#incP').onchange=renderPreview;$('#incD').onchange=renderPreview;
 $('#incA').oninput=renderPreview;
 
-function renderGoals(){
-  $('#goalList').innerHTML=S.goals.length?S.goals.map(g=>`<div class="row"><span><strong>${esc(g.title)}</strong><br><span class="mute">${esc(pName(g.owner))} · ${g.kind==='money'?lek(g.target)+' · '+esc(accName(g.account)):esc(g.perWeek)+'×/javë'}</span></span><span style="white-space:nowrap"><button class="x" data-edit="${esc(g.id)}">Ndrysho</button><button class="x" data-del="goals|${esc(g.id)}">Fshi</button></span></div>`).join(''):'<span class="mute">Asnjë gol.</span>';
-}
+function habitStat(g){const own=owners(g.owner),st=g.start||today,doneAll=S.checkins.filter(c=>c.goal===g.id&&own.includes(c.person)&&c.date>=st&&(!g.deadline||c.date<=g.deadline)).length;
+  if(g.deadline){const wk=(a,b)=>Math.max(0,(b-a)/(864e5*7)),tw=wk(parse(st),parse(g.deadline)),ew=Math.min(tw,wk(parse(st),new Date())),target=Math.max(1,Math.round(g.perWeek*tw*own.length)),diff=Math.round(doneAll-g.perWeek*ew*own.length);
+    return {cur:doneAll,target,pct:doneAll/target*100,mark:tw?ew/tw*100:null,pill:doneAll>=target?['ok','U arrit']:diff>=0?['ok','Në rrugë']:['bad','Pas planit'],line:doneAll>=target?'Objektivi u arrit.':diff>=0?`Je para planit me ${diff} seanca. Mbeten ${target-doneAll} deri më ${dLong(g.deadline)}.`:`Je pas planit me ${-diff} seanca. Mbeten ${target-doneAll} deri më ${dLong(g.deadline)}.`}}
+  const ws=ymd(weekStart()),wkDone=S.checkins.filter(c=>c.goal===g.id&&own.includes(c.person)&&c.date>=ws&&c.date<=today).length,target=Math.max(1,g.perWeek*own.length);
+  return {cur:wkDone,target,pct:wkDone/target*100,mark:null,pill:wkDone>=target?['ok','Java u mbyll']:['mid','Këtë javë'],line:wkDone>=target?'Objektivi i kësaj jave u arrit.':`Edhe ${target-wkDone} seanca për ta mbyllur javën. Gjithsej ${doneAll} seanca deri tani.`}}
+const kg=n=>(Math.round(n*10)/10).toFixed(1).replace(/\.0$/,'');const EVN={1:'ditë',3:'3 ditë',7:'javë',14:'2 javë',30:'muaj'};
+function weightStat(g){const ws=[...(g.weighs||[])].sort((a,b)=>a.d.localeCompare(b.d)),last=ws[ws.length-1],cur=last?last.w:g.startW,tot=g.startW-g.target,down=tot>0,pct=tot?(g.startW-cur)/tot*100:0,rem=Math.abs(cur-g.target),done=Math.abs(g.startW-cur);
+  const dd=x=>Math.round((parse(x)-parse(today))/864e5),due=last?dd(last.d)+(g.every||7):0;let pill,mark=null,line;
+  const moved=pct<0?`Je ${kg(done)} kg ${down?'mbi':'nën'} peshën e nisjes.`:`Ke ${down?'rënë':'shtuar'} ${kg(done)} nga ${kg(Math.abs(tot))} kg.`;
+  if(pct>=100){pill=['ok','U arrit'];line='Objektivi u arrit.'}
+  else if(g.deadline){const st=parse(g.start||today),en=parse(g.deadline),now=new Date(),T=en-st,wl=Math.max(0,(en-now)/(864e5*7));mark=T>0?Math.max(0,Math.min(100,(now-st)/T*100)):null;const ok=mark==null||pct>=mark;pill=ok?['ok','Në rrugë']:['bad','Pas planit'];
+    line=moved+(wl>0?` Mbeten ${kg(rem)} kg deri më ${dLong(g.deadline)}, pra ${kg(rem/wl)} kg në javë.`:` Afati kaloi dhe mbeten ${kg(rem)} kg.`)}
+  else{pill=['mid','Pa afat'];line=moved+` Mbeten ${kg(rem)} kg.`}
+  return {cur,target:g.target,pct,mark,pill,line,ws,due,dueTxt:due<0?`Peshimi është me vonesë ${-due} ditë`:due===0?'Sot është dita e peshimit':due===1?'Peshimi i radhës është nesër':`Peshimi i radhës pas ${due} ditësh`}}
+function wSpark(g,ws){if(ws.length<2)return'';const W=300,H=64,xs=ws.map(x=>+parse(x.d)),ys=ws.map(x=>x.w).concat(g.target),x0=Math.min(...xs),x1=Math.max(...xs)||1,y0=Math.min(...ys),y1=Math.max(...ys),X=t=>x1===x0?W/2:6+(t-x0)/(x1-x0)*(W-12),Y=v=>y1===y0?H/2:8+(y1-v)/(y1-y0)*(H-16);
+  return `<svg class="wsp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Grafiku i peshimeve"><line x1="0" x2="${W}" y1="${Y(g.target)}" y2="${Y(g.target)}" stroke="var(--mute)" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/><polyline points="${ws.map(x=>X(+parse(x.d)).toFixed(1)+','+Y(x.w).toFixed(1)).join(' ')}" fill="none" stroke="var(--c)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`}
+function wBlock(g,st){const own=g.owner===me,rec=[...st.ws].reverse();
+  return `<div class="wbox"><div class="wdue ${st.due<=0&&st.pct<100?'now':''}">${st.dueTxt} · çdo ${EVN[g.every]||g.every+' ditë'}</div><form class="wadd" data-wadd="${esc(g.id)}"><input name="w" type="number" inputmode="decimal" step="0.1" min="20" max="400" placeholder="Pesha sot (kg)" aria-label="Pesha në kg" required><input name="d" type="date" value="${today}" max="${today}" aria-label="Data e peshimit"><button class="b">Shëno peshimin</button></form>${own?'':`<p class="mute" style="margin:6px 0 0;font-size:13px">Ky është goli i ${esc(f1(pName(g.owner)))}.</p>`}
+  ${wSpark(g,st.ws)}<details class="st wl"><summary><span>Peshimet</span><span class="mute">${st.ws.length} gjithsej</span></summary><ul class="chk">${rec.map((x,i)=>{const pv=rec[i+1],df=pv?x.w-pv.w:null;return `<li><span>${dLong(x.d)}</span><b style="margin-left:auto;font-variant-numeric:tabular-nums">${kg(x.w)} kg</b><span class="mute" style="flex:none;width:64px;text-align:right;font-size:13px;font-variant-numeric:tabular-nums">${df==null?'nisja':(df>0?'+':df<0?'−':'')+kg(Math.abs(df))}</span><button class="x" data-wdel="${esc(g.id)}|${esc(x.d)}" aria-label="Fshi peshimin">×</button></li>`}).join('')}</ul></details></div>`}
+document.addEventListener('submit',e=>{const f=e.target;if(!f.dataset||!f.dataset.wadd)return;e.preventDefault();if(!need())return;const g=S.goals.find(x=>x.id===f.dataset.wadd);if(!g)return;const w=+String(f.w.value).replace(',','.'),d=f.d.value||today;if(!(w>=20&&w<=400)){flash('Shkruaj peshën në kg.');return}if(d>today){flash('Data nuk mund të jetë në të ardhmen.');return}
+  put('goals',g.id,{...g,weighs:[...(g.weighs||[]).filter(x=>x.d!==d),{d,w:Math.round(w*10)/10}].sort((a,b)=>a.d.localeCompare(b.d))});flash('Peshimi u shënua.')});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-wdel]');if(!b)return;if(!need())return;const [id,d]=b.dataset.wdel.split('|'),g=S.goals.find(x=>x.id===id);if(!g)return;put('goals',id,{...g,weighs:(g.weighs||[]).filter(x=>x.d!==d)})});
+const kf=n=>n>=1e6?(n/1e6).toFixed(n%1e6?(n%1e5?2:1):0)+'M':n>=1e4?Math.round(n/1e3)+'k':nf(n);
+let gPrev={};const RC=2*Math.PI*52;
+function gPaint(el,pp,cc){const q=Math.max(0,Math.min(100,pp));el.querySelector('.fg').style.strokeDashoffset=RC*(1-q/100);el.querySelector('.tpc b').textContent=Math.round(Math.max(0,pp));el.querySelector('.gnum b').textContent=el.dataset.f==='kg'?kg(cc):nf(cc);el.querySelector('.trk i').style.width=q+'%';el.querySelector('.trk u').style.left=q+'%';el.querySelectorAll('.ms').forEach(m=>m.classList.toggle('hit',pp>=+m.dataset.v-.001));el.classList.toggle('won',pp>=100)}
+function renderGoals(){const box=$('#goalList');if(!box)return;
+  if(!S.goals.length){box.innerHTML='<div class="card mute">Ende asnjë gol. Hap "Gol i ri" më sipër dhe vendos objektivin e parë.</div>';return}
+  const vis=!$('#v-gola').hidden;
+  box.innerHTML=S.goals.map(g=>{const m=g.kind==='money',w=g.kind==='weight',st=m?moneyStat(g):w?weightStat(g):habitStat(g),target=m?g.target:st.target,ml=q=>w?kg(g.startW-(g.startW-g.target)*q):kf(target*q);
+    return `<div class="card tgt" data-gid="${esc(g.id)}" data-p="${st.pct.toFixed(2)}" data-c="${w?st.cur:Math.round(st.cur)}" data-c0="${w?g.startW:0}"${w?' data-f="kg"':''} style="--c:${col(g)}"><div class="tring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52" stroke-dasharray="${RC.toFixed(2)}" stroke-dashoffset="${RC.toFixed(2)}"/></svg><div class="tpc"><b>0</b><span>%</span></div></div>
+    <div class="tbody">${head(g,st.pill)}<div class="gnum"><b>0</b><span>${w?'kg · objektivi '+kg(target)+' kg · nisja '+kg(g.startW):'nga '+(m?lek(target):nf(target)+' seanca')}</span></div>
+    <div class="trk" role="img" aria-label="${Math.round(st.pct)}% e objektivit"><i></i>${[25,50,75].map(v=>`<span class="ms" data-v="${v}" style="left:${v}%"></span>`).join('')}${st.mark!=null?`<s style="left:${Math.max(0,Math.min(100,st.mark))}%" title="Ku duhej të ishe sot"></s>`:''}<u></u><span class="ms flag" data-v="100"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M5 2a1 1 0 0 1 1 1v.6c4-1.800 6 1.800 11 .2a1 1 0 0 1 1.300.95V13a1 1 0 0 1-.7.95c-5 1.600-7-1.900-11.600-.3V21a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1z"/></svg></span></div>
+    <div class="msl"><span style="left:25%">${ml(.25)}</span><span style="left:50%">${ml(.5)}</span><span style="left:75%">${ml(.75)}</span><span class="end">${ml(1)}</span></div>
+    <p class="gline">${st.line}${st.mark!=null&&st.pct<100?' Vija e zezë tregon ku duhej të ishe sot.':''}</p>${w?wBlock(g,st):''}
+    <div class="tact"><span class="mute">${m?esc(accName(g.account)):w?'Peshë':esc(g.perWeek)+' herë në javë'}${g.deadline?' · deri më '+dLong(g.deadline):''}</span><span><button class="x" data-edit="${esc(g.id)}">Ndrysho</button><button class="x" data-del="goals|${esc(g.id)}">Fshi</button></span></div></div></div>`}).join('');
+  const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  box.querySelectorAll('.tgt').forEach((el,k)=>{const id=el.dataset.gid,p=+el.dataset.p,c=+el.dataset.c,f=gPrev[id]||{p:0,c:+el.dataset.c0||0};
+    if(!vis||red||(f.p===p&&f.c===c)){gPaint(el,p,c);if(vis)gPrev[id]={p,c};return}
+    gPaint(el,f.p,f.c);gPrev[id]={p,c};const t0=performance.now()+k*140,D=1500;
+    const step=t=>{if(!el.isConnected)return;const x=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-x,3);gPaint(el,f.p+(p-f.p)*e,f.c+(c-f.c)*e);if(x<1)requestAnimationFrame(step);else{gPaint(el,p,c);if(p>=100&&f.p<100)el.classList.add('pop')}};requestAnimationFrame(step)})}
 const BANKS=['Banka Kombëtare Tregtare (BKT)','Raiffeisen Bank','Credins Bank','Intesa Sanpaolo Bank Albania','OTP Bank Albania','Tirana Bank','Union Bank','ProCredit Bank','Fibank Albania','Banka Amerikane e Investimeve (ABI)','United Bank of Albania','Cash (para në dorë)','Tjetër'];
 let accDraft=null,pplDraft=null,fxDraft=null;
 function renderRules(){
@@ -767,7 +838,7 @@ $('#fMove').onsubmit=e=>{e.preventDefault();if(!need())return;const amount=num($
   const acc=$('#mvAcc').value,was=S.moves.find(m=>m.id===id);let cat=$('#mvC').value;if(cat==='__new'){cat=$('#mvCN').value.trim().slice(0,30);if(!cat){$('#mvCN').focus();return}const ex=cats().find(c=>c.toLowerCase()===cat.toLowerCase());if(ex)cat=ex;else saveConfig({...S.config,cats:[...cats(),cat]})}
   put('moves',id,{id,person:$('#mvP').value||was?.person||me,account:acc,amount,date:$('#mvD').value,note:$('#mvN').value.trim(),...(cat?{cat}:{})});resetMove()};
 $('#mvC').onchange=()=>{syncMv();if($('#mvC').value==='__new')$('#mvCN').focus()};
-$('#gK').onchange=()=>{const h=$('#gK').value==='habit';$('#gHabit').hidden=!h;$('#gMoney').hidden=h;$('#gMrow').hidden=h;$('#gPlan').hidden=h;renderPlan()};
+$('#gK').onchange=()=>{const k=$('#gK').value,h=k!=='money';$('#gHabit').hidden=k!=='habit';$('#gWeight').hidden=k!=='weight';$('#gMoney').hidden=h;$('#gMrow').hidden=h;$('#gPlan').hidden=h;renderPlan()};
 const MNP=['Jan','Shk','Mar','Pri','Maj','Qer','Kor','Gus','Sht','Tet','Nën','Dhj'];
 /* ---------- account menu + profiles ---------- */
 let pfId=null,pfDraft=null,pfDirty=false;
@@ -798,17 +869,19 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.
 /* ---------- tasks ---------- */
 const tkMine=t=>t.owner==='shared'||t.owner===me;
 const REP={day:'çdo ditë',week:'çdo javë',month:'çdo muaj',year:'çdo vit'};let tkWho='all';
-function nextDue(d,r){const x=parse(d);if(r==='day')x.setDate(x.getDate()+1);else if(r==='week')x.setDate(x.getDate()+7);else if(r==='month'){const dd=x.getDate();x.setDate(1);x.setMonth(x.getMonth()+1);x.setDate(Math.min(dd,new Date(x.getFullYear(),x.getMonth()+1,0).getDate()))}else if(r==='year')x.setFullYear(x.getFullYear()+1);return ymd(x)}
+const WD=['Hë','Ma','Më','En','Pr','Sh','Di'],wdOf=x=>(x.getDay()+6)%7,okDay=(d,days)=>!days||!days.length||days.includes(wdOf(parse(d)));function dayFrom(d,days){const x=parse(d);for(let i=0;i<7&&!okDay(ymd(x),days);i++)x.setDate(x.getDate()+1);return ymd(x)}const repTxt=t=>t.rep==='day'&&t.days&&t.days.length&&t.days.length<7?'çdo '+t.days.map(k=>WD[k]).join(', '):REP[t.rep];
+function nextDue(d,r,days){const x=parse(d);if(r==='day'){x.setDate(x.getDate()+1);return dayFrom(ymd(x),days)}else if(r==='week')x.setDate(x.getDate()+7);else if(r==='month'){const dd=x.getDate();x.setDate(1);x.setMonth(x.getMonth()+1);x.setDate(Math.min(dd,new Date(x.getFullYear(),x.getMonth()+1,0).getDate()))}else if(r==='year')x.setFullYear(x.getFullYear()+1);return ymd(x)}
 const PRI={1:['E lartë','hi'],2:['Normale','no'],3:['E ulët','lo']};const pri=t=>+t.pri||2;
 const tkSort=(a,b)=>(pri(a)-pri(b))||(a.due||'9999').localeCompare(b.due||'9999')||String(a.id).localeCompare(String(b.id));
 function tkRow(t,short){const late=!t.done&&t.due&&t.due<today,td=!t.done&&t.due===today;
-  return `<li class="${t.done?'done':''}"><button class="box" data-tk="${esc(t.id)}" aria-pressed="${!!t.done}" aria-label="${esc(t.text)}">${t.done?'✓':''}</button><span class="tkt" data-tkopen="${esc(t.id)}" role="button" tabindex="0">${pri(t)===1?'<i class="pf hi" title="Prioritet i lartë"></i>':pri(t)===3?'<i class="pf lo" title="Prioritet i ulët"></i>':''}${esc(t.text)}${t.desc&&!short?`<small class="tkd">${esc(t.desc)}</small>`:''}<small class="tkm"><span class="own O-${esc(t.owner)}" style="margin:0">${esc(t.owner==='shared'?'Të dy':f1(pName(t.owner)))}</span>${t.due?`<span class="${late?'warn':td?'ok':''}">${late?'me vonesë, ':''}${td?'sot':dShort(t.due)+(t.due.slice(0,4)!==today.slice(0,4)?' '+t.due.slice(0,4):'')}</span>`:''}${t.rep?`<span>↻ ${REP[t.rep]||''}</span>`:''}</small></span>${short?'':`<button class="x" data-tkdel="${esc(t.id)}" aria-label="Fshi detyrën">×</button>`}</li>`}
+  return `<li class="${t.done?'done':''}"><button class="box" data-tk="${esc(t.id)}" aria-pressed="${!!t.done}" aria-label="${esc(t.text)}">${t.done?'✓':''}</button><span class="tkt" data-tkopen="${esc(t.id)}" role="button" tabindex="0">${pri(t)===1?'<i class="pf hi" title="Prioritet i lartë"></i>':pri(t)===3?'<i class="pf lo" title="Prioritet i ulët"></i>':''}${esc(t.text)}${t.desc&&!short?`<small class="tkd">${esc(t.desc)}</small>`:''}<small class="tkm"><span class="own O-${esc(t.owner)}" style="margin:0">${esc(t.owner==='shared'?'Të dy':f1(pName(t.owner)))}</span>${t.due?`<span class="${late?'warn':td?'ok':''}">${late?'me vonesë, ':''}${td?'sot':dShort(t.due)+(t.due.slice(0,4)!==today.slice(0,4)?' '+t.due.slice(0,4):'')}</span>`:''}${t.rep?`<span>↻ ${repTxt(t)||''}</span>`:''}</small></span>${short?'':`<button class="x" data-tkdel="${esc(t.id)}" aria-label="Fshi detyrën">×</button>`}</li>`}
 const TST={todo:['Për të bërë','#aab1bd'],doing:['Në punë','#f5a524'],stuck:['Bllokuar','#e5484d'],done:['Kryer','#12a560']};const TPC={1:'#7c3aed',2:'#3b82f6',3:'#9fb4d9'};
 const tst=t=>t.done?'done':(TST[t.status]?t.status:'todo');const tkClosed=new Set(['done']);
 function setDone(x,d){if(!!x.done===d)return;const n={...x,done:d,doneAt:d?today:null};if(d)n.status='done';else if(n.status==='done')delete n.status;put('tasks',x.id,n);
-  if(d&&x.rep&&!S.tasks.some(v=>v.from===x.id)){const nid=uid(),nd=nextDue(x.rep==='day'||!x.due?today:x.due,x.rep),{doneAt,status,...rest}=x;put('tasks',nid,{...rest,id:nid,due:nd,done:false,from:x.id});flash('U krye. Hera tjetër: '+dShort(nd)+'.')}}
+  if(d&&x.rep&&!S.tasks.some(v=>v.from===x.id)){const nid=uid(),nd=nextDue(x.rep==='day'||!x.due?today:x.due,x.rep,x.days),{doneAt,status,...rest}=x;put('tasks',nid,{...rest,id:nid,due:nd,done:false,from:x.id});flash('U krye. Hera tjetër: '+dShort(nd)+'.')}}
 function trow(t,col){const pp=people(),late=!t.done&&t.due&&t.due<today,k=tst(t);
-  return `<div class="trow${t.done?' isdone':''}" style="--g:${col}"><div class="tn"><button class="box" data-tk="${esc(t.id)}" aria-pressed="${!!t.done}" aria-label="Shëno të kryer">${t.done?'✓':''}</button><span class="tkt" data-tkopen="${esc(t.id)}" role="button" tabindex="0">${esc(t.text)}${t.rep?` <i class="tic" title="Përsëritet ${REP[t.rep]}">↻</i>`:''}${t.desc?' <i class="tic" title="Ka përshkrim">≡</i>':''}</span></div>
+  return `<div class="trow${t.done?' isdone':''}" style="--g:${col}"><div class="tn"><button class="box" data-tk="${esc(t.id)}" aria-pressed="${!!t.done}" aria-label="Shëno të kryer">${t.done?'✓':''}</button><span class="tkt" data-tkopen="${esc(t.id)}" role="button" tabindex="0">${esc(t.text)}${t.rep?` <i class="tic" title="Përsëritet ${repTxt(t)}">↻</i>`:''}${t.desc?' <i class="tic" title="Ka përshkrim">≡</i>':''}</span></div>
+  <div class="tsum" data-tkopen="${esc(t.id)}"><span class="tch"><span class="avs2">${(t.owner==='shared'?pp:pp.filter(p=>p.id===t.owner)).map(p=>`<span class="av" style="background:${p.id==='a'?'var(--a)':'var(--m)'}">${esc(String(p.name).slice(0,1).toUpperCase())}</span>`).join('')}</span>${t.owner==='shared'?'Të dy':esc(f1(pName(t.owner)))}</span>${!t.done&&k!=='todo'?`<span class="tch fill" style="background:${TST[k][1]}">${TST[k][0]}</span>`:''}${pri(t)!==2?`<span class="tch ${pri(t)===1?'hi':'lo'}">Prioritet ${pri(t)===1?'i lartë':'i ulët'}</span>`:''}${t.due?`<span class="tch${late?' late':''}">${late?'Me vonesë: ':t.due===today?'Afati: sot':'Afati: '}${t.due===today&&!late?'':dShort(t.due)}</span>`:'<span class="tch dim">Pa afat</span>'}${t.rep?`<span class="tch dim">↻ ${repTxt(t)}</span>`:''}<i class="tgo" aria-hidden="true">›</i></div>
   <div class="tc" data-l="Personi"><span class="avs${t.owner==='shared'?' two':''}">${(t.owner==='shared'?pp:pp.filter(p=>p.id===t.owner)).map(p=>`<span class="av" style="background:${p.id==='a'?'var(--a)':'var(--m)'}">${esc(String(p.name).slice(0,1).toUpperCase())}</span>`).join('')}</span><select data-tc="owner" data-id="${esc(t.id)}" aria-label="Personi"><option value="shared"${t.owner==='shared'?' selected':''}>Të dy</option>${pp.map(p=>`<option value="${esc(p.id)}"${t.owner===p.id?' selected':''}>${esc(f1(p.name))}</option>`).join('')}</select></div>
   <div class="tc fill" data-l="Statusi" style="background:${TST[k][1]}"><select data-tc="status" data-id="${esc(t.id)}" aria-label="Statusi">${Object.entries(TST).map(([v,[l]])=>`<option value="${v}"${k===v?' selected':''}>${l}</option>`).join('')}</select></div>
   <div class="tc fill" data-l="Prioriteti" style="background:${TPC[pri(t)]}"><select data-tc="pri" data-id="${esc(t.id)}" aria-label="Prioriteti">${[1,2,3].map(v=>`<option value="${v}"${pri(t)===v?' selected':''}>${PRI[v][0]}</option>`).join('')}</select></div>
@@ -829,9 +902,10 @@ document.addEventListener('change',e=>{const el=e.target;if(!el.dataset||!el.dat
   else if(f==='due'){const n={...t};v?n.due=v:delete n.due;put('tasks',t.id,n)}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tw]');if(b){tkWho=b.dataset.tw;renderTasks();return}const g=e.target.closest('[data-tg]');if(g){tkClosed.has(g.dataset.tg)?tkClosed.delete(g.dataset.tg):tkClosed.add(g.dataset.tg);renderTasks()}});
 function tkSheet(id){const t=S.tasks.find(x=>x.id===id);if(!t)return;sheetAcc=null;const pp=people();
-  openSheet('Detyra',pri(t)===1?'var(--bad)':pri(t)===3?'#8b93a1':'var(--p)',`<form id="fTkE" data-id="${esc(t.id)}"><label>Detyra<input id="teT" required maxlength="140" value="${esc(t.text)}" autocomplete="off"></label><label>Përshkrimi<textarea id="teN" rows="4" maxlength="600" placeholder="Hollësi, lidhje, shuma…">${esc(t.desc||'')}</textarea></label><div class="two"><label>Caktuar te<select id="teO"><option value="shared"${t.owner==='shared'?' selected':''}>Të dy</option>${pp.map(p=>`<option value="${esc(p.id)}"${t.owner===p.id?' selected':''}>${esc(f1(p.name))}</option>`).join('')}</select></label><label>Prioriteti<select id="teP">${[1,2,3].map(k=>`<option value="${k}"${pri(t)===k?' selected':''}>${PRI[k][0]}</option>`).join('')}</select></label></div><div class="two"><label>Afati<input id="teD" type="date" value="${esc(t.due||'')}"></label><label>Përsëritja<select id="teR"><option value="">Nuk përsëritet</option>${Object.entries(REP).map(([k,v])=>`<option value="${k}"${t.rep===k?' selected':''}>${v[0].toUpperCase()+v.slice(1)}</option>`).join('')}</select></label></div><div class="two"><div class="mute" style="align-self:end;padding-bottom:12px;font-size:13.5px">${t.by?'Shtuar nga '+esc(f1(pName(t.by))):''}${t.done&&t.doneAt?' · kryer më '+dShort(t.doneAt):''}</div></div><div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap"><button class="b" style="flex:1">Ruaj</button><button type="button" class="b g" data-tk="${esc(t.id)}" data-shx>${t.done?'Rihape':'Shëno të kryer'}</button><button type="button" class="b g" data-tkdel="${esc(t.id)}" style="color:var(--bad)">Fshi</button></div></form>`)}
-document.addEventListener('submit',e=>{if(e.target.id!=='fTkE')return;e.preventDefault();if(!need())return;const t=S.tasks.find(x=>x.id===e.target.dataset.id),text=$('#teT').value.trim();if(!t||!text)return;const n={...t,text,owner:$('#teO').value};const d=$('#teN').value.trim(),pr=+$('#teP').value||2,du=$('#teD').value;d?n.desc=d:delete n.desc;pr!==2?n.pri=pr:delete n.pri;du?n.due=du:delete n.due;const rp=$('#teR').value;if(rp){n.rep=rp;if(!n.due)n.due=today}else delete n.rep;put('tasks',t.id,n);closeSheet();flash('Detyra u ruajt.')});
+  openSheet('Detyra',pri(t)===1?'var(--bad)':pri(t)===3?'#8b93a1':'var(--p)',`<form id="fTkE" data-id="${esc(t.id)}"><label>Detyra<input id="teT" required maxlength="140" value="${esc(t.text)}" autocomplete="off"></label><label>Përshkrimi<textarea id="teN" rows="4" maxlength="600" placeholder="Hollësi, lidhje, shuma…">${esc(t.desc||'')}</textarea></label><div class="two"><label>Caktuar te<select id="teO"><option value="shared"${t.owner==='shared'?' selected':''}>Të dy</option>${pp.map(p=>`<option value="${esc(p.id)}"${t.owner===p.id?' selected':''}>${esc(f1(p.name))}</option>`).join('')}</select></label><label>Prioriteti<select id="teP">${[1,2,3].map(k=>`<option value="${k}"${pri(t)===k?' selected':''}>${PRI[k][0]}</option>`).join('')}</select></label></div><div class="two"><label>Afati<input id="teD" type="date" value="${esc(t.due||'')}"></label><label>Përsëritja<select id="teR"><option value="">Nuk përsëritet</option>${Object.entries(REP).map(([k,v])=>`<option value="${k}"${t.rep===k?' selected':''}>${v[0].toUpperCase()+v.slice(1)}</option>`).join('')}</select></label></div><div id="teWd" class="wdp"${t.rep==='day'?'':' hidden'}><span>Në cilat ditë</span><div>${WD.map((n,k)=>`<label><input type="checkbox" value="${k}"${!t.days||!t.days.length||t.days.includes(k)?' checked':''}><i>${n}</i></label>`).join('')}</div></div><div class="two">${t.done?'':`<label>Statusi<select id="teS">${['todo','doing','stuck'].map(v=>`<option value="${v}"${tst(t)===v?' selected':''}>${TST[v][0]}</option>`).join('')}</select></label>`}<div class="mute" style="align-self:end;padding-bottom:12px;font-size:13.5px">${t.by?'Shtuar nga '+esc(f1(pName(t.by))):''}${t.done&&t.doneAt?' · kryer më '+dShort(t.doneAt):''}</div></div><div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap"><button class="b" style="flex:1">Ruaj</button><button type="button" class="b g" data-tk="${esc(t.id)}" data-shx>${t.done?'Rihape':'Shëno të kryer'}</button><button type="button" class="b g" data-tkdel="${esc(t.id)}" style="color:var(--bad)">Fshi</button></div></form>`)}
+document.addEventListener('submit',e=>{if(e.target.id!=='fTkE')return;e.preventDefault();if(!need())return;const t=S.tasks.find(x=>x.id===e.target.dataset.id),text=$('#teT').value.trim();if(!t||!text)return;const n={...t,text,owner:$('#teO').value};const d=$('#teN').value.trim(),pr=+$('#teP').value||2,du=$('#teD').value;d?n.desc=d:delete n.desc;pr!==2?n.pri=pr:delete n.pri;du?n.due=du:delete n.due;const sv=$('#teS')?.value;if(sv){sv!=='todo'?n.status=sv:delete n.status}const rp=$('#teR').value;delete n.days;if(rp){n.rep=rp;if(!n.due)n.due=today;if(rp==='day'){const ds=[...document.querySelectorAll('#teWd input:checked')].map(i=>+i.value);if(!ds.length){flash('Zgjidh të paktën një ditë.');return}if(ds.length<7){n.days=ds;n.due=dayFrom(n.due<today&&!t.due?today:n.due,ds)}}}else delete n.rep;put('tasks',t.id,n);closeSheet();flash('Detyra u ruajt.')});
 document.addEventListener('click',e=>{const o=e.target.closest('[data-tkopen]');if(o&&!e.target.closest('button,a'))tkSheet(o.dataset.tkopen)});
+document.addEventListener('change',e=>{if(e.target.id==='teR'){const w=$('#teWd');if(w)w.hidden=e.target.value!=='day'}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('[data-tkopen]'))tkSheet(e.target.dataset.tkopen)});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tk]'),d=e.target.closest('[data-tkdel]');if(t){if(!need())return;const x=S.tasks.find(v=>v.id===t.dataset.tk);if(x)setDone(x,!x.done);return}
   if(d){if(!need())return;if(d.dataset.sure){del('tasks',d.dataset.tkdel);if(d.closest('#sheet'))closeSheet()}else{const o=d.textContent;d.dataset.sure=1;d.textContent='Sigurt?';setTimeout(()=>{if(d.isConnected){delete d.dataset.sure;d.textContent=o}},4000)}}});
@@ -889,7 +963,7 @@ $('#sheet').addEventListener('close',()=>{sheetAcc=null});
 const isoD=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const monY=d=>MNP[d.getMonth()]+' '+d.getFullYear();
 const addM=(d,m)=>new Date(d.getTime()+m*30.44*864e5);
-function renderPlan(){const el=$('#gPlan');if(!el||$('#gK').value==='habit')return;
+function renderPlan(){const el=$('#gPlan');if(!el||$('#gK').value!=='money')return;
   const T=num($('#gT').value),acc=$('#gA').value,own=owners($('#gO').value||'shared'),a=accounts().find(x=>x.id===acc);
   if(!(T>0)||!a){el.innerHTML='<div class="mute">Shkruaj objektivin dhe këtu del plani: sa duhet në muaj dhe sa i realizueshëm është.</div>';return}
   const stS=$('#gS').value||today,now=new Date(),st=parse(stS),from=st>now?st:now;
@@ -923,6 +997,8 @@ $('#fGoal').onsubmit=e=>{e.preventDefault();if(!need())return;const id=editingGo
   g.start=$('#gS').value||today;g.deadline=$('#gE').value||'';
   const prev=(S.goals.find(x=>x.id===id)?.tasks)||[];g.tasks=$('#gL').value.split('\n').map(t=>t.trim()).filter(Boolean).map(t=>prev.find(x=>x.text===t)||{id:uid(),text:t,done:false});
   if(kind==='money'){g.target=num($('#gT').value);g.account=$('#gA').value;if(num($('#gM').value))g.monthly=num($('#gM').value);else delete g.monthly;if(!(g.target>0)){flash('Vendosni objektivin në Lek.');return}}
+  else if(kind==='weight'){const w0=+$('#gW0').value,w1=+$('#gW1').value,old=S.goals.find(x=>x.id===id);if(g.owner==='shared'){flash('Pesha është personale. Zgjidh te "I kujt" njërin prej jush.');return}if(!(w0>0)||!(w1>0)||w0===w1){flash('Shkruaj peshën e tanishme dhe peshën objektiv.');return}
+    g.startW=w0;g.target=w1;g.every=+$('#gWe').value||7;g.weighs=(old?.kind==='weight'&&old.weighs?.length)?old.weighs:[{d:g.start,w:w0}]}
   else g.perWeek=Math.max(1,Math.min(7,+$('#gW').value||1));
   put('goals',id,g);resetGoal()};
 function resetGoal(){editingGoal=null;$('#fGoal').reset();$('#gS').value=today;$('#gTitle').textContent='Gol i ri';$('#fGoal').closest('details').open=false;$('#gCancel').hidden=true;$('#gK').onchange()}
@@ -945,7 +1021,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   if(t.dataset.del){if(!need())return;const [c,id]=t.dataset.del.split('|');if(t.dataset.sure){const inc=c==='incomes'&&S.incomes.find(i=>i.id===id);del(c,id);if(inc){const ym=String(inc.date).slice(0,7);resplit(ym,inMonth(ym,id))}}else{t.dataset.sure=1;t.textContent='Sigurt?';setTimeout(()=>{delete t.dataset.sure;t.textContent='Fshi'},3000)}}
   if(t.dataset.edit){const g=S.goals.find(x=>x.id===t.dataset.edit);if(!g)return;editingGoal=g.id;$('#gTitle').textContent='Ndrysho golin';$('#gCancel').hidden=false;$('#fGoal').closest('details').open=true;$('#gN').value=g.title;$('#gO').value=g.owner;$('#gK').value=g.kind;$('#gK').onchange();
     $('#gS').value=g.start||'';$('#gE').value=g.deadline||'';$('#gL').value=(g.tasks||[]).map(x=>x.text).join('\n');
-    if(g.kind==='money'){$('#gT').value=fm(g.target);$('#gA').value=g.account;$('#gM').value=g.monthly?fm(g.monthly):'';renderPlan()}else $('#gW').value=g.perWeek;$('#gN').focus();$('#fGoal').scrollIntoView({block:'start'})}
+    if(g.kind==='money'){$('#gT').value=fm(g.target);$('#gA').value=g.account;$('#gM').value=g.monthly?fm(g.monthly):'';renderPlan()}else if(g.kind==='weight'){$('#gW0').value=g.startW;$('#gW1').value=g.target;$('#gWe').value=String(g.every||7)}else $('#gW').value=g.perWeek;$('#gN').focus();$('#fGoal').scrollIntoView({block:'start'})}
   if(t.dataset.task||t.dataset.tdel){if(!need())return;const [gid,tid]=(t.dataset.task||t.dataset.tdel).split('|');const g=S.goals.find(x=>x.id===gid);if(!g)return;
     const tasks=t.dataset.task?(g.tasks||[]).map(x=>x.id===tid?{...x,done:!x.done}:x):(g.tasks||[]).filter(x=>x.id!==tid);put('goals',gid,{...g,tasks})}
 });
@@ -955,7 +1031,7 @@ document.addEventListener('submit',e=>{const f=e.target.closest('form[data-addt]
 /* ---------- hyrja dhe të dhënat ---------- */
 const rows=snap=>snap.docs.map(d=>({id:d.id,...d.data()}));
 const B=window.Backend;let started=null,pendingMail='';
-function gate(html){document.body.classList.add('gated');$('#pgTitle').textContent='Golat e çiftit';$('#pgSub').textContent='Plani ynë';$('#gate').hidden=false;$('#gate').innerHTML=html}
+function gate(html){document.body.classList.add('gated');document.body.classList.remove('loading');$('#pgTitle').textContent='Golat e çiftit';$('#pgSub').textContent='Plani ynë';$('#gate').hidden=false;$('#gate').innerHTML=html}
 function gateErr(e){const el=$('#gate .err');if(el)el.textContent=e.message||String(e)}
 let askPw=false;
 const authMsg=e=>{const m=String(e&&e.message||e);if(/invalid login credentials/i.test(m))return 'Email ose fjalëkalim i gabuar. Nëse nuk ke vendosur ende fjalëkalim, hyr me kod.';if(/email not confirmed/i.test(m))return 'Emaili nuk është konfirmuar ende. Hyr një herë me kod.';if(/at least|should be|weak/i.test(m))return 'Fjalëkalimi është shumë i shkurtër ose i dobët. Përdor të paktën 8 shenja.';if(/different from the old/i.test(m))return 'Ky është fjalëkalimi që ke tani. Zgjidh një tjetër.';if(/token has expired|invalid/i.test(m)&&/otp|token/i.test(m))return 'Kodi është i gabuar ose ka skaduar. Kërko një të ri.';if(/rate|seconds/i.test(m))return 'Prit pak para se të kërkosh një kod tjetër.';return m};
@@ -969,7 +1045,7 @@ function joinView(mail){gate(`<form class="card" data-g="create"><h2>Krijo famil
   <form class="card" data-g="join"><h2>Bashkohu me kod</h2><p class="mute" style="margin-top:0">Nëse partneri e ka krijuar tashmë familjen, kodin e gjen te Rregullat.</p><label>Kodi i ftesës<input name="code" required autocapitalize="none" autocomplete="off"></label><p class="err"></p><button class="b">Bashkohu</button></form>
   <p class="mute">Kyçur si ${esc(mail)} · <button class="x" data-g="logout">Dil</button></p>`)}
 function start(hh,sess){if(started===hh.id)return;if(db&&db.close)db.close();started=hh.id;db=B.db(hh.id);
-  $('#gate').hidden=true;document.body.classList.remove('gated');show(location.hash.slice(1)in PG?location.hash.slice(1):'sot');$('#invCode').textContent=hh.invite_code;$('#whoMail').textContent=sess.user.email||'';
+  $('#gate').hidden=true;document.body.classList.remove('gated','loading');show(location.hash.slice(1)in PG?location.hash.slice(1):'sot');$('#invCode').textContent=hh.invite_code;$('#whoMail').textContent=sess.user.email||'';
   $('#banner').textContent='Po lidhem me të dhënat…';
   db.ready.then(()=>setTimeout(()=>{if(!S.config||started!==hh.id)return;const ym=new Date().toISOString().slice(0,7);resplit(ym,inMonth(ym))},800)).catch(()=>{});
   db.ready.catch(e=>{$('#banner').textContent='Nuk u lexuan të dhënat: '+(e.message||e)});
