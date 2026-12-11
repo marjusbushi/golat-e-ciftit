@@ -233,6 +233,9 @@ dialog#sheet::backdrop{background:rgba(10,25,20,.45)}
 .tgt.won .trk u{display:none}.tgt.pop .flag{animation:tpop .7s ease-out}.tgt.pop .tring{animation:tpop .7s ease-out}
 @keyframes tpulse{0%{transform:scale(.5);opacity:.7}100%{transform:scale(1.25);opacity:0}}@keyframes tpop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
 .msl{position:relative;height:18px;margin:10px 14px 0 2px;font-size:12px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}.msl span{position:absolute;transform:translateX(-50%);white-space:nowrap}.msl .end{right:-14px;transform:none}
+.wbox{margin-top:12px;padding:12px;border-radius:12px;background:var(--bg)}.wdue{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:8px}.wdue.now{color:var(--bad)}
+.wadd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,150px) auto;gap:8px}.wadd input{min-height:44px;margin:0}.wadd .b{min-height:44px;white-space:nowrap}.wsp{display:block;width:100%;height:64px;margin-top:12px}.wbox .wl{margin-top:8px}
+@media(max-width:620px){.wadd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wadd .b{grid-column:1 / -1}}
 .tact{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:13px}
 @media(max-width:620px){.tgt{grid-template-columns:minmax(0,1fr);gap:12px}.tring{width:120px;height:120px;margin:0 auto}.tpc{padding-top:40px}.tpc b{font-size:30px}}
 @media(prefers-reduced-motion:reduce){.trk u::after,.tgt.pop .flag,.tgt.pop .tring{animation:none}}
@@ -428,11 +431,16 @@ body:not(.gated) main,body:not(.gated) header{animation:splIn .4s ease-out}body.
           <label>Emri<input id="gN" required placeholder="Kursim për shtëpinë, Palestër…"></label>
           <div class="two">
             <label>I kujt<select id="gO"></select></label>
-            <label>Lloji<select id="gK"><option value="money">Për të arritur (para)</option><option value="habit">Për të bërë (zakon)</option></select></label>
+            <label>Lloji<select id="gK"><option value="money">Për të arritur (para)</option><option value="habit">Për të bërë (zakon)</option><option value="weight">Peshë (rënie ose shtim)</option></select></label>
           </div>
           <div id="gMoney" class="two">
             <label>Objektivi (Lek)<input id="gT" class="money" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></label>
             <label>Llogaria që e ushqen<select id="gA"></select></label>
+          </div>
+          <div id="gWeight" hidden>
+            <div class="two"><label>Pesha tani (kg)<input id="gW0" type="number" inputmode="decimal" step="0.1" min="20" max="400" placeholder="p.sh. 86.5"></label>
+            <label>Pesha objektiv (kg)<input id="gW1" type="number" inputmode="decimal" step="0.1" min="20" max="400" placeholder="p.sh. 78"></label></div>
+            <label>Peshohem çdo<select id="gWe"><option value="1">ditë</option><option value="3">3 ditë</option><option value="7" selected>javë</option><option value="14">2 javë</option><option value="30">muaj</option></select></label>
           </div>
           <div id="gHabit" hidden>
             <label>Herë në javë (secili)<input id="gW" type="number" min="1" max="7" value="3"></label>
@@ -596,6 +604,7 @@ function renderToday(){const ws=ymd(weekStart());
   for(const g of hs){const wk=S.checkins.filter(c=>c.goal===g.id&&c.person===me&&c.date>=ws).length;const on=S.checkins.some(c=>c.goal===g.id&&c.person===me&&c.date===today);const needW=g.perWeek-wk;if(needW>0&&needW>=dLeft-(on?1:0))N.push(`<span>${esc(g.title)}: të duhen edhe ${needW} herë këtë javë, kanë mbetur ${dLeft} ditë.</span>`)}
   if(S.loaded)for(const p of people()){const q=salState(p);if(q.st==='today'||q.st==='late'||q.st==='part'||(q.st==='open'&&now.getDate()>=3&&p.id===me))N.push(`<span>Rroga (${esc(f1(p.name))}): ${q.st==='part'?'mbeten '+lek(q.left)+' për t\'u plotësuar':q.st==='today'?'pritet sot, '+lek(q.exp):q.st==='late'?'duhej më '+dShort(q.due)+', '+lek(q.exp):'nuk është futur ende'}.</span><a href="#hyrje" data-sal="${esc(p.id)}">Konfirmo</a>`)}
   if(S.loaded&&now.getDate()>=5){const un=fixed().filter(f=>fxPaid(f,ym).reduce((t,m)=>t+m.amount,0)<f.amount);if(un.length)N.push(`<span>${un.length===1?esc(un[0].name)+' nuk është paguar':un.length+' fikse nuk janë paguar'} këtë muaj (${lek(un.reduce((t,f)=>t+f.amount,0))}).</span><a href="#hyrje">Paguaj</a>`)}
+  for(const g of S.goals){if(g.kind!=='weight'||g.owner!==me)continue;const st=weightStat(g);if(st.pct<100&&st.due<=0)N.push(`<span>${st.dueTxt}: ${esc(g.title)}.</span><a href="#gola">Peshohu</a>`)}
   for(const p of people()){const bd=bdayIn(p.profile?.birth);if(bd!=null&&bd<=14&&p.id!==me)N.push(`<span>Ditëlindja e ${esc(f1(p.name))} ${bd===0?'është sot':bd===1?'është nesër':'është pas '+bd+' ditësh'}.</span><a href="#profil" data-prof="${esc(p.id)}">Shiko masat</a>`)}
   $('#dAlerts').innerHTML=N.map(t=>`<div class="dal">${t}</div>`).join('');
   $('#dToday').innerHTML=`<div class="ct"><h3>Për sot</h3><span>${hs.length?(left?left+' për t\'u shënuar':'Të gjitha u shënuan'):''}</span></div>`+`<form id="fTaskQ" class="tkadd q"><input id="tkQ" placeholder="Shto një detyrë për sot…" maxlength="140" autocomplete="off" aria-label="Detyrë e re"><button class="b g">Shto</button></form>`+((hs.length||ts.length||tk.length)?`<ul class="chk">${tk.length?`<li class="hmon">Detyrat</li>`+tk.map(t=>tkRow(t,1)).join('')+(tkLater?`<li class="mute" style="font-size:13px"><a href="#detyra">edhe ${tkLater} me afat më vonë</a></li>`:''):''}${hs.length?`<li class="hmon" style="padding-top:12px">Zakonet</li>`:''}${hs.map(g=>{const on=S.checkins.some(c=>c.goal===g.id&&c.person===me&&c.date===today);const wk=S.checkins.filter(c=>c.goal===g.id&&c.person===me&&c.date>=ws).length;
@@ -730,21 +739,38 @@ function habitStat(g){const own=owners(g.owner),st=g.start||today,doneAll=S.chec
     return {cur:doneAll,target,pct:doneAll/target*100,mark:tw?ew/tw*100:null,pill:doneAll>=target?['ok','U arrit']:diff>=0?['ok','Në rrugë']:['bad','Pas planit'],line:doneAll>=target?'Objektivi u arrit.':diff>=0?`Je para planit me ${diff} seanca. Mbeten ${target-doneAll} deri më ${dLong(g.deadline)}.`:`Je pas planit me ${-diff} seanca. Mbeten ${target-doneAll} deri më ${dLong(g.deadline)}.`}}
   const ws=ymd(weekStart()),wkDone=S.checkins.filter(c=>c.goal===g.id&&own.includes(c.person)&&c.date>=ws&&c.date<=today).length,target=Math.max(1,g.perWeek*own.length);
   return {cur:wkDone,target,pct:wkDone/target*100,mark:null,pill:wkDone>=target?['ok','Java u mbyll']:['mid','Këtë javë'],line:wkDone>=target?'Objektivi i kësaj jave u arrit.':`Edhe ${target-wkDone} seanca për ta mbyllur javën. Gjithsej ${doneAll} seanca deri tani.`}}
+const kg=n=>(Math.round(n*10)/10).toFixed(1).replace(/\.0$/,'');const EVN={1:'ditë',3:'3 ditë',7:'javë',14:'2 javë',30:'muaj'};
+function weightStat(g){const ws=[...(g.weighs||[])].sort((a,b)=>a.d.localeCompare(b.d)),last=ws[ws.length-1],cur=last?last.w:g.startW,tot=g.startW-g.target,down=tot>0,pct=tot?(g.startW-cur)/tot*100:0,rem=Math.abs(cur-g.target),done=Math.abs(g.startW-cur);
+  const dd=x=>Math.round((parse(x)-parse(today))/864e5),due=last?dd(last.d)+(g.every||7):0;let pill,mark=null,line;
+  const moved=pct<0?`Je ${kg(done)} kg ${down?'mbi':'nën'} peshën e nisjes.`:`Ke ${down?'rënë':'shtuar'} ${kg(done)} nga ${kg(Math.abs(tot))} kg.`;
+  if(pct>=100){pill=['ok','U arrit'];line='Objektivi u arrit.'}
+  else if(g.deadline){const st=parse(g.start||today),en=parse(g.deadline),now=new Date(),T=en-st,wl=Math.max(0,(en-now)/(864e5*7));mark=T>0?Math.max(0,Math.min(100,(now-st)/T*100)):null;const ok=mark==null||pct>=mark;pill=ok?['ok','Në rrugë']:['bad','Pas planit'];
+    line=moved+(wl>0?` Mbeten ${kg(rem)} kg deri më ${dLong(g.deadline)}, pra ${kg(rem/wl)} kg në javë.`:` Afati kaloi dhe mbeten ${kg(rem)} kg.`)}
+  else{pill=['mid','Pa afat'];line=moved+` Mbeten ${kg(rem)} kg.`}
+  return {cur,target:g.target,pct,mark,pill,line,ws,due,dueTxt:due<0?`Peshimi është me vonesë ${-due} ditë`:due===0?'Sot është dita e peshimit':due===1?'Peshimi i radhës është nesër':`Peshimi i radhës pas ${due} ditësh`}}
+function wSpark(g,ws){if(ws.length<2)return'';const W=300,H=64,xs=ws.map(x=>+parse(x.d)),ys=ws.map(x=>x.w).concat(g.target),x0=Math.min(...xs),x1=Math.max(...xs)||1,y0=Math.min(...ys),y1=Math.max(...ys),X=t=>x1===x0?W/2:6+(t-x0)/(x1-x0)*(W-12),Y=v=>y1===y0?H/2:8+(y1-v)/(y1-y0)*(H-16);
+  return `<svg class="wsp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Grafiku i peshimeve"><line x1="0" x2="${W}" y1="${Y(g.target)}" y2="${Y(g.target)}" stroke="var(--mute)" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/><polyline points="${ws.map(x=>X(+parse(x.d)).toFixed(1)+','+Y(x.w).toFixed(1)).join(' ')}" fill="none" stroke="var(--c)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`}
+function wBlock(g,st){const own=g.owner===me,rec=[...st.ws].reverse();
+  return `<div class="wbox"><div class="wdue ${st.due<=0&&st.pct<100?'now':''}">${st.dueTxt} · çdo ${EVN[g.every]||g.every+' ditë'}</div><form class="wadd" data-wadd="${esc(g.id)}"><input name="w" type="number" inputmode="decimal" step="0.1" min="20" max="400" placeholder="Pesha sot (kg)" aria-label="Pesha në kg" required><input name="d" type="date" value="${today}" max="${today}" aria-label="Data e peshimit"><button class="b">Shëno peshimin</button></form>${own?'':`<p class="mute" style="margin:6px 0 0;font-size:13px">Ky është goli i ${esc(f1(pName(g.owner)))}.</p>`}
+  ${wSpark(g,st.ws)}<details class="st wl"><summary><span>Peshimet</span><span class="mute">${st.ws.length} gjithsej</span></summary><ul class="chk">${rec.map((x,i)=>{const pv=rec[i+1],df=pv?x.w-pv.w:null;return `<li><span>${dLong(x.d)}</span><b style="margin-left:auto;font-variant-numeric:tabular-nums">${kg(x.w)} kg</b><span class="mute" style="flex:none;width:64px;text-align:right;font-size:13px;font-variant-numeric:tabular-nums">${df==null?'nisja':(df>0?'+':df<0?'−':'')+kg(Math.abs(df))}</span><button class="x" data-wdel="${esc(g.id)}|${esc(x.d)}" aria-label="Fshi peshimin">×</button></li>`}).join('')}</ul></details></div>`}
+document.addEventListener('submit',e=>{const f=e.target;if(!f.dataset||!f.dataset.wadd)return;e.preventDefault();if(!need())return;const g=S.goals.find(x=>x.id===f.dataset.wadd);if(!g)return;const w=+String(f.w.value).replace(',','.'),d=f.d.value||today;if(!(w>=20&&w<=400)){flash('Shkruaj peshën në kg.');return}if(d>today){flash('Data nuk mund të jetë në të ardhmen.');return}
+  put('goals',g.id,{...g,weighs:[...(g.weighs||[]).filter(x=>x.d!==d),{d,w:Math.round(w*10)/10}].sort((a,b)=>a.d.localeCompare(b.d))});flash('Peshimi u shënua.')});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-wdel]');if(!b)return;if(!need())return;const [id,d]=b.dataset.wdel.split('|'),g=S.goals.find(x=>x.id===id);if(!g)return;put('goals',id,{...g,weighs:(g.weighs||[]).filter(x=>x.d!==d)})});
 const kf=n=>n>=1e6?(n/1e6).toFixed(n%1e6?(n%1e5?2:1):0)+'M':n>=1e4?Math.round(n/1e3)+'k':nf(n);
 let gPrev={};const RC=2*Math.PI*52;
-function gPaint(el,pp,cc){const q=Math.max(0,Math.min(100,pp));el.querySelector('.fg').style.strokeDashoffset=RC*(1-q/100);el.querySelector('.tpc b').textContent=Math.round(Math.max(0,pp));el.querySelector('.gnum b').textContent=nf(cc);el.querySelector('.trk i').style.width=q+'%';el.querySelector('.trk u').style.left=q+'%';el.querySelectorAll('.ms').forEach(m=>m.classList.toggle('hit',pp>=+m.dataset.v-.001));el.classList.toggle('won',pp>=100)}
+function gPaint(el,pp,cc){const q=Math.max(0,Math.min(100,pp));el.querySelector('.fg').style.strokeDashoffset=RC*(1-q/100);el.querySelector('.tpc b').textContent=Math.round(Math.max(0,pp));el.querySelector('.gnum b').textContent=el.dataset.f==='kg'?kg(cc):nf(cc);el.querySelector('.trk i').style.width=q+'%';el.querySelector('.trk u').style.left=q+'%';el.querySelectorAll('.ms').forEach(m=>m.classList.toggle('hit',pp>=+m.dataset.v-.001));el.classList.toggle('won',pp>=100)}
 function renderGoals(){const box=$('#goalList');if(!box)return;
   if(!S.goals.length){box.innerHTML='<div class="card mute">Ende asnjë gol. Hap "Gol i ri" më sipër dhe vendos objektivin e parë.</div>';return}
   const vis=!$('#v-gola').hidden;
-  box.innerHTML=S.goals.map(g=>{const m=g.kind==='money',st=m?moneyStat(g):habitStat(g),target=m?g.target:st.target,f=gPrev[g.id]||{p:0,c:0};
-    return `<div class="card tgt" data-gid="${esc(g.id)}" data-p="${st.pct.toFixed(2)}" data-c="${Math.round(st.cur)}" style="--c:${col(g)}"><div class="tring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52" stroke-dasharray="${RC.toFixed(2)}" stroke-dashoffset="${RC.toFixed(2)}"/></svg><div class="tpc"><b>0</b><span>%</span></div></div>
-    <div class="tbody">${head(g,st.pill)}<div class="gnum"><b>0</b><span>nga ${m?lek(target):nf(target)+' seanca'}</span></div>
+  box.innerHTML=S.goals.map(g=>{const m=g.kind==='money',w=g.kind==='weight',st=m?moneyStat(g):w?weightStat(g):habitStat(g),target=m?g.target:st.target,ml=q=>w?kg(g.startW-(g.startW-g.target)*q):kf(target*q);
+    return `<div class="card tgt" data-gid="${esc(g.id)}" data-p="${st.pct.toFixed(2)}" data-c="${w?st.cur:Math.round(st.cur)}" data-c0="${w?g.startW:0}"${w?' data-f="kg"':''} style="--c:${col(g)}"><div class="tring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52" stroke-dasharray="${RC.toFixed(2)}" stroke-dashoffset="${RC.toFixed(2)}"/></svg><div class="tpc"><b>0</b><span>%</span></div></div>
+    <div class="tbody">${head(g,st.pill)}<div class="gnum"><b>0</b><span>${w?'kg · objektivi '+kg(target)+' kg · nisja '+kg(g.startW):'nga '+(m?lek(target):nf(target)+' seanca')}</span></div>
     <div class="trk" role="img" aria-label="${Math.round(st.pct)}% e objektivit"><i></i>${[25,50,75].map(v=>`<span class="ms" data-v="${v}" style="left:${v}%"></span>`).join('')}${st.mark!=null?`<s style="left:${Math.max(0,Math.min(100,st.mark))}%" title="Ku duhej të ishe sot"></s>`:''}<u></u><span class="ms flag" data-v="100"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M5 2a1 1 0 0 1 1 1v.6c4-1.800 6 1.800 11 .2a1 1 0 0 1 1.300.95V13a1 1 0 0 1-.7.95c-5 1.600-7-1.900-11.600-.3V21a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1z"/></svg></span></div>
-    <div class="msl"><span style="left:25%">${kf(target*.25)}</span><span style="left:50%">${kf(target*.5)}</span><span style="left:75%">${kf(target*.75)}</span><span class="end">${kf(target)}</span></div>
-    <p class="gline">${st.line}${st.mark!=null&&st.pct<100?' Vija e zezë tregon ku duhej të ishe sot.':''}</p>
-    <div class="tact"><span class="mute">${m?esc(accName(g.account)):esc(g.perWeek)+' herë në javë'}${g.deadline?' · deri më '+dLong(g.deadline):''}</span><span><button class="x" data-edit="${esc(g.id)}">Ndrysho</button><button class="x" data-del="goals|${esc(g.id)}">Fshi</button></span></div></div></div>`}).join('');
+    <div class="msl"><span style="left:25%">${ml(.25)}</span><span style="left:50%">${ml(.5)}</span><span style="left:75%">${ml(.75)}</span><span class="end">${ml(1)}</span></div>
+    <p class="gline">${st.line}${st.mark!=null&&st.pct<100?' Vija e zezë tregon ku duhej të ishe sot.':''}</p>${w?wBlock(g,st):''}
+    <div class="tact"><span class="mute">${m?esc(accName(g.account)):w?'Peshë':esc(g.perWeek)+' herë në javë'}${g.deadline?' · deri më '+dLong(g.deadline):''}</span><span><button class="x" data-edit="${esc(g.id)}">Ndrysho</button><button class="x" data-del="goals|${esc(g.id)}">Fshi</button></span></div></div></div>`}).join('');
   const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  box.querySelectorAll('.tgt').forEach((el,k)=>{const id=el.dataset.gid,p=+el.dataset.p,c=+el.dataset.c,f=gPrev[id]||{p:0,c:0};
+  box.querySelectorAll('.tgt').forEach((el,k)=>{const id=el.dataset.gid,p=+el.dataset.p,c=+el.dataset.c,f=gPrev[id]||{p:0,c:+el.dataset.c0||0};
     if(!vis||red||(f.p===p&&f.c===c)){gPaint(el,p,c);if(vis)gPrev[id]={p,c};return}
     gPaint(el,f.p,f.c);gPrev[id]={p,c};const t0=performance.now()+k*140,D=1500;
     const step=t=>{if(!el.isConnected)return;const x=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-x,3);gPaint(el,f.p+(p-f.p)*e,f.c+(c-f.c)*e);if(x<1)requestAnimationFrame(step);else{gPaint(el,p,c);if(p>=100&&f.p<100)el.classList.add('pop')}};requestAnimationFrame(step)})}
@@ -810,7 +836,7 @@ $('#fMove').onsubmit=e=>{e.preventDefault();if(!need())return;const amount=num($
   const acc=$('#mvAcc').value,was=S.moves.find(m=>m.id===id);let cat=$('#mvC').value;if(cat==='__new'){cat=$('#mvCN').value.trim().slice(0,30);if(!cat){$('#mvCN').focus();return}const ex=cats().find(c=>c.toLowerCase()===cat.toLowerCase());if(ex)cat=ex;else saveConfig({...S.config,cats:[...cats(),cat]})}
   put('moves',id,{id,person:$('#mvP').value||was?.person||me,account:acc,amount,date:$('#mvD').value,note:$('#mvN').value.trim(),...(cat?{cat}:{})});resetMove()};
 $('#mvC').onchange=()=>{syncMv();if($('#mvC').value==='__new')$('#mvCN').focus()};
-$('#gK').onchange=()=>{const h=$('#gK').value==='habit';$('#gHabit').hidden=!h;$('#gMoney').hidden=h;$('#gMrow').hidden=h;$('#gPlan').hidden=h;renderPlan()};
+$('#gK').onchange=()=>{const k=$('#gK').value,h=k!=='money';$('#gHabit').hidden=k!=='habit';$('#gWeight').hidden=k!=='weight';$('#gMoney').hidden=h;$('#gMrow').hidden=h;$('#gPlan').hidden=h;renderPlan()};
 const MNP=['Jan','Shk','Mar','Pri','Maj','Qer','Kor','Gus','Sht','Tet','Nën','Dhj'];
 /* ---------- account menu + profiles ---------- */
 let pfId=null,pfDraft=null,pfDirty=false;
@@ -932,7 +958,7 @@ $('#sheet').addEventListener('close',()=>{sheetAcc=null});
 const isoD=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const monY=d=>MNP[d.getMonth()]+' '+d.getFullYear();
 const addM=(d,m)=>new Date(d.getTime()+m*30.44*864e5);
-function renderPlan(){const el=$('#gPlan');if(!el||$('#gK').value==='habit')return;
+function renderPlan(){const el=$('#gPlan');if(!el||$('#gK').value!=='money')return;
   const T=num($('#gT').value),acc=$('#gA').value,own=owners($('#gO').value||'shared'),a=accounts().find(x=>x.id===acc);
   if(!(T>0)||!a){el.innerHTML='<div class="mute">Shkruaj objektivin dhe këtu del plani: sa duhet në muaj dhe sa i realizueshëm është.</div>';return}
   const stS=$('#gS').value||today,now=new Date(),st=parse(stS),from=st>now?st:now;
@@ -966,6 +992,8 @@ $('#fGoal').onsubmit=e=>{e.preventDefault();if(!need())return;const id=editingGo
   g.start=$('#gS').value||today;g.deadline=$('#gE').value||'';
   const prev=(S.goals.find(x=>x.id===id)?.tasks)||[];g.tasks=$('#gL').value.split('\n').map(t=>t.trim()).filter(Boolean).map(t=>prev.find(x=>x.text===t)||{id:uid(),text:t,done:false});
   if(kind==='money'){g.target=num($('#gT').value);g.account=$('#gA').value;if(num($('#gM').value))g.monthly=num($('#gM').value);else delete g.monthly;if(!(g.target>0)){flash('Vendosni objektivin në Lek.');return}}
+  else if(kind==='weight'){const w0=+$('#gW0').value,w1=+$('#gW1').value,old=S.goals.find(x=>x.id===id);if(g.owner==='shared'){flash('Pesha është personale. Zgjidh te "I kujt" njërin prej jush.');return}if(!(w0>0)||!(w1>0)||w0===w1){flash('Shkruaj peshën e tanishme dhe peshën objektiv.');return}
+    g.startW=w0;g.target=w1;g.every=+$('#gWe').value||7;g.weighs=(old?.kind==='weight'&&old.weighs?.length)?old.weighs:[{d:g.start,w:w0}]}
   else g.perWeek=Math.max(1,Math.min(7,+$('#gW').value||1));
   put('goals',id,g);resetGoal()};
 function resetGoal(){editingGoal=null;$('#fGoal').reset();$('#gS').value=today;$('#gTitle').textContent='Gol i ri';$('#fGoal').closest('details').open=false;$('#gCancel').hidden=true;$('#gK').onchange()}
@@ -988,7 +1016,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   if(t.dataset.del){if(!need())return;const [c,id]=t.dataset.del.split('|');if(t.dataset.sure){const inc=c==='incomes'&&S.incomes.find(i=>i.id===id);del(c,id);if(inc){const ym=String(inc.date).slice(0,7);resplit(ym,inMonth(ym,id))}}else{t.dataset.sure=1;t.textContent='Sigurt?';setTimeout(()=>{delete t.dataset.sure;t.textContent='Fshi'},3000)}}
   if(t.dataset.edit){const g=S.goals.find(x=>x.id===t.dataset.edit);if(!g)return;editingGoal=g.id;$('#gTitle').textContent='Ndrysho golin';$('#gCancel').hidden=false;$('#fGoal').closest('details').open=true;$('#gN').value=g.title;$('#gO').value=g.owner;$('#gK').value=g.kind;$('#gK').onchange();
     $('#gS').value=g.start||'';$('#gE').value=g.deadline||'';$('#gL').value=(g.tasks||[]).map(x=>x.text).join('\n');
-    if(g.kind==='money'){$('#gT').value=fm(g.target);$('#gA').value=g.account;$('#gM').value=g.monthly?fm(g.monthly):'';renderPlan()}else $('#gW').value=g.perWeek;$('#gN').focus();$('#fGoal').scrollIntoView({block:'start'})}
+    if(g.kind==='money'){$('#gT').value=fm(g.target);$('#gA').value=g.account;$('#gM').value=g.monthly?fm(g.monthly):'';renderPlan()}else if(g.kind==='weight'){$('#gW0').value=g.startW;$('#gW1').value=g.target;$('#gWe').value=String(g.every||7)}else $('#gW').value=g.perWeek;$('#gN').focus();$('#fGoal').scrollIntoView({block:'start'})}
   if(t.dataset.task||t.dataset.tdel){if(!need())return;const [gid,tid]=(t.dataset.task||t.dataset.tdel).split('|');const g=S.goals.find(x=>x.id===gid);if(!g)return;
     const tasks=t.dataset.task?(g.tasks||[]).map(x=>x.id===tid?{...x,done:!x.done}:x):(g.tasks||[]).filter(x=>x.id!==tid);put('goals',gid,{...g,tasks})}
 });
