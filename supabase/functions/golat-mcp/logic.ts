@@ -27,7 +27,7 @@ export function weekStart(today: string): string { const k = (parse(today).getUT
 const lastDay = (ym: string) => new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5, 7), 0)).getUTCDate();
 const monthsBetween = (a: string, b: string) => Math.max(0, (parse(b).getTime() - parse(a).getTime()) / (864e5 * 30.44));
 
-export const norm = (s: unknown) => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+export const norm = (s: unknown) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 
 export class Model {
   s: State;
