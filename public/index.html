@@ -222,6 +222,20 @@ dialog#sheet::backdrop{background:rgba(10,25,20,.45)}
 .gc .rail{height:10px;border-radius:5px;margin:8px 0 6px;overflow:visible}.gc .rail i{display:block;height:100%;border-radius:5px}
 .gmeta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
 .gst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.gst div{background:var(--bg);border-radius:10px;padding:8px 10px;min-width:0}.gst span{display:block;font-size:12px;font-weight:600;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gst b{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tgl{display:grid;gap:16px}.tgt{display:grid;grid-template-columns:132px minmax(0,1fr);gap:22px;align-items:center}
+.tring{position:relative;width:132px;height:132px}.tring svg{width:100%;height:100%;transform:rotate(-90deg)}.tring circle{fill:none;stroke-width:11}.tring .bg{stroke:var(--line)}.tring .fg{stroke:var(--c);stroke-linecap:round}
+.tpc{position:absolute;inset:0;display:flex;align-items:baseline;justify-content:center;padding-top:44px;font-variant-numeric:tabular-nums}.tpc b{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1}.tpc span{font-size:15px;font-weight:700;color:var(--mute);margin-left:2px}
+.tgt .gnum{margin-top:10px}.trk{position:relative;height:10px;border-radius:5px;background:var(--line);margin:18px 14px 0 2px}.trk i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--c);width:0}
+.trk .ms{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--card);border:2px solid var(--line);transition:border-color .25s,background .25s,transform .25s}.trk .ms.hit{border-color:var(--c);background:var(--c);transform:scale(1.15)}
+.trk .flag{left:100%;width:28px;height:28px;margin:-14px 0 0 -10px;border:0;background:var(--card);box-shadow:0 0 0 2px var(--line);display:grid;place-items:center;color:var(--mute)}.trk .flag.hit{background:var(--c);color:#fff;box-shadow:0 0 0 2px var(--c);transform:none}
+.trk s{position:absolute;top:-5px;bottom:-5px;width:2px;margin-left:-1px;background:var(--ink);border-radius:1px}
+.trk u{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--card);border:4px solid var(--c);box-shadow:0 1px 4px rgba(0,0,0,.18)}.trk u::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--c);opacity:0;animation:tpulse 1.8s ease-out infinite}
+.tgt.won .trk u{display:none}.tgt.pop .flag{animation:tpop .7s ease-out}.tgt.pop .tring{animation:tpop .7s ease-out}
+@keyframes tpulse{0%{transform:scale(.5);opacity:.7}100%{transform:scale(1.25);opacity:0}}@keyframes tpop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+.msl{position:relative;height:18px;margin:10px 14px 0 2px;font-size:12px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}.msl span{position:absolute;transform:translateX(-50%);white-space:nowrap}.msl .end{right:-14px;transform:none}
+.tact{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:13px}
+@media(max-width:620px){.tgt{grid-template-columns:minmax(0,1fr);gap:12px}.tring{width:120px;height:120px;margin:0 auto}.tpc{padding-top:40px}.tpc b{font-size:30px}}
+@media(prefers-reduced-motion:reduce){.trk u::after,.tgt.pop .flag,.tgt.pop .tring{animation:none}}
 .gline{margin:12px 0 0;font-size:14.5px;line-height:1.45;color:var(--mute)}
 .wk{margin-top:14px}.wkh{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600}.wkh .av{width:22px;height:22px;font-size:11px;margin:0}.wkh b{margin-left:auto;font-variant-numeric:tabular-nums}
 .gc .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:8px}.gc .days button{width:auto;height:48px;border-radius:10px;font:700 14px Figtree,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:var(--bg);padding:0}.gc .days button i{font-style:normal;font-size:11px;font-weight:600;color:var(--mute)}.gc .days button.on{background:var(--p);border-color:var(--p);color:#fff}.gc .days button.on i{color:rgba(255,255,255,.75)}.gc .days button.td:not(.on){border-color:var(--p);border-width:2px}.gc .days button:disabled{opacity:.45;cursor:default}
@@ -426,7 +440,7 @@ body.gated header .who,body.gated nav,body.gated main{display:none}
           <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="b">Ruaje golin</button><button type="button" class="b g" id="gCancel" hidden>Anulo</button></div>
         </form>
       </details>
-      <div class="card"><h2>Të gjithë golat</h2><div id="goalList"></div></div>
+      <div id="goalList" class="tgl"></div>
     </div>
   </section>
 
@@ -504,7 +518,7 @@ const MODES={prop:'Sipas kontributit',half:'Përgjysmë'};
 /* ---------- tabs ---------- */
 const tabs=[...document.querySelectorAll('nav button')];
 const PG={sot:['Sot','Çfarë ka për sot'],hyrje:['Paratë','Të ardhura, shpenzime dhe gjendja e llogarive'],muaj:['Muajt','Si shkoi çdo muaj'],gola:['Golat','Zakonet dhe objektivat financiare'],detyra:['Detyrat','Çfarë duhet bërë, nga kush dhe deri kur'],profil:['Profili','Të dhënat personale të secilit'],rregulla:['Rregullat','Si ndahen paratë dhe kush jeni ju']};
-function show(t){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));if(PG[t]&&!document.body.classList.contains('gated')){$('#pgTitle').textContent=PG[t][0];$('#pgSub').textContent=PG[t][1]}document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+t);if(location.hash.slice(1)!==t)history.replaceState(null,'','#'+t)}
+function show(t){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));if(PG[t]&&!document.body.classList.contains('gated')){$('#pgTitle').textContent=PG[t][0];$('#pgSub').textContent=PG[t][1]}document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+t);if(location.hash.slice(1)!==t)history.replaceState(null,'','#'+t);if(t==='gola'){gPrev={};try{renderGoals()}catch(e){}}}
 tabs.forEach(b=>b.onclick=()=>show(b.dataset.t));
 const h0=location.hash.slice(1);if(['sot','hyrje','muaj','gola','rregulla'].includes(h0))show(h0);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h)show(h)});
@@ -630,7 +644,7 @@ function bar(pct,g,mark){return `<div class="rail" style="position:relative"><i 
 function checklist(g){const t=g.tasks||[];const d=t.filter(x=>x.done).length;
   return `<details class="st" data-g="${esc(g.id)}"${stOpen.has(g.id)?' open':''}><summary><span>Hapat</span><span class="mute">${t.length?d+' nga '+t.length+' të kryer':'shto të parin'}</span></summary><ul class="chk">${t.map(x=>`<li class="${x.done?'done':''}"><button class="box" data-task="${esc(g.id)}|${esc(x.id)}" aria-pressed="${!!x.done}" aria-label="${esc(x.text)}">${x.done?'✓':''}</button><span>${esc(x.text)}</span><button class="x" data-tdel="${esc(g.id)}|${esc(x.id)}" aria-label="Hiq hapin">×</button></li>`).join('')}</ul>
   <form class="addt" data-addt="${esc(g.id)}"><input placeholder="Shto një hap…" aria-label="Shto një hap"><button class="b g" style="min-height:40px">Shto</button></form></details>`}
-function moneyCard(g){
+function moneyStat(g){
   const own=owners(g.owner);const op0=opening(g.account,own);const cur=balance(g.account,own,g.start)+op0;const pct=cur/g.target*100,rem=Math.max(0,g.target-cur);
   const perM=g.monthly||monthlyInto(g.account,own);let pill=null,mark=null,line='',need=null;
   if(cur>=g.target){pill=['ok','U arrit'];line='Objektivi u arrit.'}
@@ -639,6 +653,8 @@ function moneyCard(g){
     if(proj>=g.target){pill=['ok','Në rrugë'];line=`Me këtë ritëm më ${dLong(g.deadline)} ke rreth ${lek(proj)}.`}
     else{pill=['bad','Pas planit'];line=`Me këtë ritëm arrin ${Math.round(proj/g.target*100)}% të objektivit. Mungojnë ${lek(Math.max(0,need-perM))} në muaj.`}}
   else{pill=['mid','Pa afat'];line=perM>0?`Me ${lek(perM)} në muaj e arrin për rreth ${Math.ceil(rem/perM)} muaj.`:'Në këtë llogari nuk hyn asgjë çdo muaj.'}
+  return {cur,pct,rem,perM,pill,mark,line,need,op0}}
+function moneyCard(g){const {cur,pct,rem,perM,pill,mark,line,need,op0}=moneyStat(g);
   return `<div class="card gc">${head(g,pill)}<div class="gnum"><b>${nf(cur)}</b><span>nga ${lek(g.target)}</span><em>${Math.max(0,pct).toFixed(0)}%</em></div>
   ${bar(pct,g,mark)}<div class="gmeta"><span>${esc(accName(g.account))}${op0?' · përfshin hapësen '+nf(op0):''}</span><span>${g.deadline?'deri më '+dLong(g.deadline):''}</span></div>
   <div class="gst"><div><span>Mbeten</span><b>${nf(rem)}</b></div><div><span>Duhen në muaj</span><b>${need!=null?nf(Math.max(0,need)):'—'}</b></div><div><span>Ritmi në muaj</span><b>${nf(perM)}</b></div></div>
@@ -702,9 +718,29 @@ function renderPreview(){const a=num($('#incA').value);if(!(a>0&&accounts().leng
 $('#incK').onchange=()=>{syncInc();renderPreview()};$('#incTo').onchange=renderPreview;$('#incP').onchange=renderPreview;$('#incD').onchange=renderPreview;
 $('#incA').oninput=renderPreview;
 
-function renderGoals(){
-  $('#goalList').innerHTML=S.goals.length?S.goals.map(g=>`<div class="row"><span><strong>${esc(g.title)}</strong><br><span class="mute">${esc(pName(g.owner))} · ${g.kind==='money'?lek(g.target)+' · '+esc(accName(g.account)):esc(g.perWeek)+'×/javë'}</span></span><span style="white-space:nowrap"><button class="x" data-edit="${esc(g.id)}">Ndrysho</button><button class="x" data-del="goals|${esc(g.id)}">Fshi</button></span></div>`).join(''):'<span class="mute">Asnjë gol.</span>';
-}
+function habitStat(g){const own=owners(g.owner),st=g.start||today,doneAll=S.checkins.filter(c=>c.goal===g.id&&own.includes(c.person)&&c.date>=st&&(!g.deadline||c.date<=g.deadline)).length;
+  if(g.deadline){const wk=(a,b)=>Math.max(0,(b-a)/(864e5*7)),tw=wk(parse(st),parse(g.deadline)),ew=Math.min(tw,wk(parse(st),new Date())),target=Math.max(1,Math.round(g.perWeek*tw*own.length)),diff=Math.round(doneAll-g.perWeek*ew*own.length);
+    return {cur:doneAll,target,pct:doneAll/target*100,mark:tw?ew/tw*100:null,pill:doneAll>=target?['ok','U arrit']:diff>=0?['ok','Në rrugë']:['bad','Pas planit'],line:doneAll>=target?'Objektivi u arrit.':diff>=0?`Je para planit me ${diff} seanca. Mbeten ${target-doneAll} deri më ${dLong(g.deadline)}.`:`Je pas planit me ${-diff} seanca. Mbeten ${target-doneAll} deri më ${dLong(g.deadline)}.`}}
+  const ws=ymd(weekStart()),wkDone=S.checkins.filter(c=>c.goal===g.id&&own.includes(c.person)&&c.date>=ws&&c.date<=today).length,target=Math.max(1,g.perWeek*own.length);
+  return {cur:wkDone,target,pct:wkDone/target*100,mark:null,pill:wkDone>=target?['ok','Java u mbyll']:['mid','Këtë javë'],line:wkDone>=target?'Objektivi i kësaj jave u arrit.':`Edhe ${target-wkDone} seanca për ta mbyllur javën. Gjithsej ${doneAll} seanca deri tani.`}}
+const kf=n=>n>=1e6?(n/1e6).toFixed(n%1e6?(n%1e5?2:1):0)+'M':n>=1e4?Math.round(n/1e3)+'k':nf(n);
+let gPrev={};const RC=2*Math.PI*52;
+function gPaint(el,pp,cc){const q=Math.max(0,Math.min(100,pp));el.querySelector('.fg').style.strokeDashoffset=RC*(1-q/100);el.querySelector('.tpc b').textContent=Math.round(Math.max(0,pp));el.querySelector('.gnum b').textContent=nf(cc);el.querySelector('.trk i').style.width=q+'%';el.querySelector('.trk u').style.left=q+'%';el.querySelectorAll('.ms').forEach(m=>m.classList.toggle('hit',pp>=+m.dataset.v-.001));el.classList.toggle('won',pp>=100)}
+function renderGoals(){const box=$('#goalList');if(!box)return;
+  if(!S.goals.length){box.innerHTML='<div class="card mute">Ende asnjë gol. Hap "Gol i ri" më sipër dhe vendos objektivin e parë.</div>';return}
+  const vis=!$('#v-gola').hidden;
+  box.innerHTML=S.goals.map(g=>{const m=g.kind==='money',st=m?moneyStat(g):habitStat(g),target=m?g.target:st.target,f=gPrev[g.id]||{p:0,c:0};
+    return `<div class="card tgt" data-gid="${esc(g.id)}" data-p="${st.pct.toFixed(2)}" data-c="${Math.round(st.cur)}" style="--c:${col(g)}"><div class="tring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52" stroke-dasharray="${RC.toFixed(2)}" stroke-dashoffset="${RC.toFixed(2)}"/></svg><div class="tpc"><b>0</b><span>%</span></div></div>
+    <div class="tbody">${head(g,st.pill)}<div class="gnum"><b>0</b><span>nga ${m?lek(target):nf(target)+' seanca'}</span></div>
+    <div class="trk" role="img" aria-label="${Math.round(st.pct)}% e objektivit"><i></i>${[25,50,75].map(v=>`<span class="ms" data-v="${v}" style="left:${v}%"></span>`).join('')}${st.mark!=null?`<s style="left:${Math.max(0,Math.min(100,st.mark))}%" title="Ku duhej të ishe sot"></s>`:''}<u></u><span class="ms flag" data-v="100"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M5 2a1 1 0 0 1 1 1v.6c4-1.800 6 1.800 11 .2a1 1 0 0 1 1.300.95V13a1 1 0 0 1-.7.95c-5 1.600-7-1.900-11.600-.3V21a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1z"/></svg></span></div>
+    <div class="msl"><span style="left:25%">${kf(target*.25)}</span><span style="left:50%">${kf(target*.5)}</span><span style="left:75%">${kf(target*.75)}</span><span class="end">${kf(target)}</span></div>
+    <p class="gline">${st.line}${st.mark!=null&&st.pct<100?' Vija e zezë tregon ku duhej të ishe sot.':''}</p>
+    <div class="tact"><span class="mute">${m?esc(accName(g.account)):esc(g.perWeek)+' herë në javë'}${g.deadline?' · deri më '+dLong(g.deadline):''}</span><span><button class="x" data-edit="${esc(g.id)}">Ndrysho</button><button class="x" data-del="goals|${esc(g.id)}">Fshi</button></span></div></div></div>`}).join('');
+  const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  box.querySelectorAll('.tgt').forEach((el,k)=>{const id=el.dataset.gid,p=+el.dataset.p,c=+el.dataset.c,f=gPrev[id]||{p:0,c:0};
+    if(!vis||red||(f.p===p&&f.c===c)){gPaint(el,p,c);if(vis)gPrev[id]={p,c};return}
+    gPaint(el,f.p,f.c);gPrev[id]={p,c};const t0=performance.now()+k*140,D=1500;
+    const step=t=>{if(!el.isConnected)return;const x=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-x,3);gPaint(el,f.p+(p-f.p)*e,f.c+(c-f.c)*e);if(x<1)requestAnimationFrame(step);else{gPaint(el,p,c);if(p>=100&&f.p<100)el.classList.add('pop')}};requestAnimationFrame(step)})}
 const BANKS=['Banka Kombëtare Tregtare (BKT)','Raiffeisen Bank','Credins Bank','Intesa Sanpaolo Bank Albania','OTP Bank Albania','Tirana Bank','Union Bank','ProCredit Bank','Fibank Albania','Banka Amerikane e Investimeve (ABI)','United Bank of Albania','Cash (para në dorë)','Tjetër'];
 let accDraft=null,pplDraft=null,fxDraft=null;
 function renderRules(){
