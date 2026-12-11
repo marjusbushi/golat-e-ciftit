@@ -44,6 +44,10 @@ export class Model {
   owners(o: string) { return o === "shared" ? this.people().map((p) => p.id) : [o]; }
   isShared(acc: string) { if (String(acc).startsWith("fx_")) return true; return !!this.accounts().find((a) => a.id === acc)?.shared; }
   isSal(i: Doc) { return !i.kind || i.kind === "rroge"; }
+  /** Si mvWho te aplikacioni: shpenzimi nga një llogari e përbashkët ose fikse nuk i takon një personi. */
+  mvWho(m: Doc): string { return this.isShared(m.account) ? "shared" : m.person; }
+  /** Si catOf te aplikacioni: pagesa e një fiksi merr kategorinë e fiksit, përndryshe "Fikse". */
+  catOf(m: Doc): string | null { return m.cat || (String(m.account).startsWith("fx_") ? (this.fixed().find((f) => "fx_" + f.id === m.account)?.cat || "Fikse") : null); }
   inMonth(ym: string, skip?: string) { return this.s.incomes.filter((i) => String(i.date).slice(0, 7) === ym && i.id !== skip); }
 
   fixedShare(f: Doc, pid: string) {
@@ -194,20 +198,22 @@ export class Model {
 
   monthView(ym: string) {
     const pp = this.people(); const inc = this.s.incomes.filter((i) => String(i.date).slice(0, 7) === ym), mv = this.s.moves.filter((m) => String(m.date).slice(0, 7) === ym);
-    const catOf = (m: Doc) => m.cat || (String(m.account).startsWith("fx_") ? "Fikse" : "Pa kategori");
+    const catOf = (m: Doc) => this.catOf(m) || "Pa kategori";
     const byCat = (list: Doc[]) => { const o: Record<string, number> = {}; for (const m of list) o[catOf(m)] = (o[catOf(m)] || 0) + m.amount; return Object.fromEntries(Object.entries(o).sort((a, b) => b[1] - a[1])); };
     const income = inc.reduce((s, i) => s + i.amount, 0), out = mv.reduce((s, m) => s + m.amount, 0);
     return {
       month: ym, income_total: income, expenses_total: out, left: income - out,
       income_by_person: Object.fromEntries(pp.map((p) => [p.name, inc.filter((i) => i.person === p.id).reduce((s, i) => s + i.amount, 0)])),
       expenses_by_category: byCat(mv),
-      expenses_by_category_per_person: Object.fromEntries(pp.map((p) => [p.name, byCat(mv.filter((m) => m.person === p.id))])),
+      // Vetëm llogaritë personale i takojnë një personi; të përbashkëtat dhe fikset dalin veç.
+      expenses_by_category_per_person: Object.fromEntries([...pp.map((p) => [p.name, byCat(mv.filter((m) => this.mvWho(m) === p.id))]), ["Të përbashkëta", byCat(mv.filter((m) => this.mvWho(m) === "shared"))]]),
+      spent_by_person: Object.fromEntries([...pp.map((p) => [p.name, mv.filter((m) => this.mvWho(m) === p.id).reduce((s, m) => s + m.amount, 0)]), ["Të përbashkëta", mv.filter((m) => this.mvWho(m) === "shared").reduce((s, m) => s + m.amount, 0)]]),
       by_account: this.allAcc().map((a) => { const i = inc.reduce((s, x) => s + (x.split?.[a.id] || 0), 0), o = mv.filter((m) => m.account === a.id).reduce((s, m) => s + m.amount, 0); return { account: a.name, in: i, out: o, net: i - o }; }),
     };
   }
 
   incomeView(i: Doc) { return { id: i.id, type: "income", date: i.date, person: this.pName(i.person), amount: i.amount, kind: KINDS[i.kind || "rroge"], note: i.note || "", split: Object.fromEntries(Object.entries(i.split || {}).map(([k, v]) => [this.accName(k), v])) }; }
-  moveView(m: Doc) { return { id: m.id, type: "expense", date: m.date, person: this.pName(m.person), amount: m.amount, account: this.accName(m.account), category: m.cat || (String(m.account).startsWith("fx_") ? "Fikse" : null), note: m.note || "" }; }
+  moveView(m: Doc) { const sh = this.mvWho(m) === "shared"; return { id: m.id, type: "expense", date: m.date, person: sh ? "Të përbashkët" : this.pName(m.person), recorded_by: sh ? this.pName(m.person) : undefined, amount: m.amount, account: this.accName(m.account), category: this.catOf(m), note: m.note || "" }; }
 
   // ---------- gjetja e emrave ----------
   findPerson(q: string | undefined, me?: string): Doc {

@@ -130,9 +130,11 @@ async function setTaskDone(c: Ctx, x: Doc, d: boolean): Promise<Doc | null> {
 
 // ---------- kategoritë e shpenzimeve ----------
 const RESERVED = ["fikse", "pa kategori"];
-/** Ruan listën e kategorive te config/main pa prekur fushat e tjera. */
-async function saveCats(c: Ctx, cats: string[]) {
-  const next = { ...c.m.s.config, cats }; await put(c, "config", "main", next); c.m.s.config = next;
+/** Ruan listën e kategorive te config/main pa prekur fushat e tjera. Me `from`, kalon edhe kategorinë e fikseve (fixed[].cat) te `to`, ose e heq. */
+async function saveCats(c: Ctx, cats: string[], from?: string, to?: string) {
+  const next: Doc = { ...c.m.s.config, cats };
+  if (from && Array.isArray(next.fixed)) next.fixed = next.fixed.map((f: Doc) => { if (f.cat !== from) return f; const { cat: _c, ...rest } = f; return to ? { ...rest, cat: to } : rest; });
+  await put(c, "config", "main", next); c.m.s.config = next;
 }
 function catArg(c: Ctx, q: unknown): string {
   const n = norm(q); const ex = c.m.cats().find((x) => norm(x) === n) || c.m.cats().find((x) => n && norm(x).startsWith(n));
@@ -150,7 +152,8 @@ async function recat(c: Ctx, from: string, to?: string): Promise<number> {
   return k;
 }
 function catsView(c: Ctx, ym?: string) {
-  const mv = c.m.s.moves.filter((m) => !String(m.account).startsWith("fx_") && (!ym || String(m.date).slice(0, 7) === ym));
+  // Pagesat e fikseve numërohen te kategoria e fiksit; fikset pa kategori mbeten jashtë ("Fikse").
+  const mv = c.m.s.moves.filter((m) => c.m.catOf(m) !== "Fikse" && (!ym || String(m.date).slice(0, 7) === ym)).map((m) => ({ ...m, cat: c.m.catOf(m) }));
   const row = (list: Doc[]) => ({ expenses: list.length, total: list.reduce((t, m) => t + m.amount, 0) });
   const known = c.m.cats(); const other = [...new Set(mv.map((m) => m.cat).filter((x) => x && !known.includes(x)))];
   const none = mv.filter((m) => !m.cat);
@@ -158,6 +161,7 @@ function catsView(c: Ctx, ym?: string) {
     period: ym || "gjithë koha",
     categories: known.map((name) => ({ name, ...row(mv.filter((m) => m.cat === name)) })),
     not_in_list: other.map((name) => ({ name, ...row(mv.filter((m) => m.cat === name)) })),
+    fixed_costs: c.m.fixed().map((f) => ({ name: f.name, category: f.cat || "Fikse" })),
     uncategorized: { ...row(none), latest: none.sort((x, y) => String(y.date).localeCompare(String(x.date))).slice(0, 20).map((m) => c.m.moveView(m)) },
   };
 }
@@ -209,7 +213,7 @@ const TOOLS: Tool[] = [
   },
   {
     name: "list_transactions", title: "Të ardhurat dhe shpenzimet", readOnly: true,
-    description: "List incomes and/or expenses, newest first, with optional filters. Use for 'how much did we spend on food in November' or 'show my last expenses'.",
+    description: "List incomes and/or expenses, newest first, with optional filters. Use for 'how much did we spend on food in November' or 'show my last expenses'. Expenses from shared accounts and fixed costs belong to nobody (person 'Të përbashkët', recorded_by says who entered it), so the person filter returns only expenses from that person's personal accounts.",
     inputSchema: S({
       type: str("income, expense ose all (parazgjedhur all).", { enum: ["income", "expense", "all"] }),
       month: str("Muaji YYYY-MM."), from: str("Nga data YYYY-MM-DD."), to: str("Deri më YYYY-MM-DD."),
@@ -221,7 +225,7 @@ const TOOLS: Tool[] = [
       const inRange = (d: string) => (!a.month || d.slice(0, 7) === a.month) && (!a.from || d >= a.from) && (!a.to || d <= a.to);
       let rows: Doc[] = [];
       if (t !== "expense" && !acc && !a.category) rows.push(...c.m.s.incomes.filter((i) => inRange(i.date) && (!p || i.person === p)).map((i) => c.m.incomeView(i)));
-      if (t !== "income") rows.push(...c.m.s.moves.filter((m) => inRange(m.date) && (!p || m.person === p) && (!acc || m.account === acc) && (!a.category || (m.cat || "").toLowerCase() === String(a.category).toLowerCase())).map((m) => c.m.moveView(m)));
+      if (t !== "income") rows.push(...c.m.s.moves.filter((m) => inRange(m.date) && (!p || c.m.mvWho(m) === p) && (!acc || m.account === acc) && (!a.category || (m.cat || "").toLowerCase() === String(a.category).toLowerCase())).map((m) => c.m.moveView(m)));
       rows.sort((x, y) => y.date.localeCompare(x.date));
       const total_income = rows.filter((r) => r.type === "income").reduce((s, r) => s + r.amount, 0), total_expenses = rows.filter((r) => r.type === "expense").reduce((s, r) => s + r.amount, 0);
       rows = rows.slice(0, +a.limit || 50);
@@ -230,7 +234,7 @@ const TOOLS: Tool[] = [
   },
   {
     name: "get_month_summary", title: "Përmbledhja e muajit", readOnly: true,
-    description: "One month's totals: income by person, expenses by category (total and per person), and in/out/net per account.",
+    description: "One month's totals: income by person, expenses by category (total and per person), and in/out/net per account. Only expenses from personal accounts count as a person's own spending; shared accounts and fixed costs are reported under 'Të përbashkëta'.",
     inputSchema: S({ month: str("Muaji YYYY-MM. Bosh = muaji aktual.") }),
     run: async (c, a) => { const ym = a.month || c.m.today.slice(0, 7); if (!isMonth(ym)) throw new Error("Muaji duhet YYYY-MM."); return c.m.monthView(ym); },
   },
@@ -446,7 +450,7 @@ const TOOLS: Tool[] = [
       if (RESERVED.includes(norm(to0))) throw new Error(`"${to0}" është emër i rezervuar nga aplikacioni.`);
       const ex = c.m.cats().find((x) => x !== from && norm(x) === norm(to0)); const to = ex || to0;
       if (to === from) throw new Error("Emri i ri është i njëjtë me të vjetrin.");
-      await saveCats(c, ex ? c.m.cats().filter((x) => x !== from) : c.m.cats().map((x) => x === from ? to : x));
+      await saveCats(c, ex ? c.m.cats().filter((x) => x !== from) : c.m.cats().map((x) => x === from ? to : x), from, to);
       const moved = await recat(c, from, to);
       return { ok: true, from, to, merged: !!ex, expenses_moved: moved, categories: c.m.cats() };
     },
@@ -459,7 +463,7 @@ const TOOLS: Tool[] = [
       const from = catArg(c, a.category); const to = a.move_to != null && String(a.move_to).trim() ? catArg(c, a.move_to) : undefined;
       if (to === from) throw new Error("move_to duhet të jetë një kategori tjetër.");
       const rest = c.m.cats().filter((x) => x !== from); if (!rest.length) throw new Error("Nuk hiqet kategoria e fundit.");
-      await saveCats(c, rest); const moved = await recat(c, from, to);
+      await saveCats(c, rest, from, to); const moved = await recat(c, from, to);
       return { ok: true, removed: from, expenses_moved: moved, moved_to: to || "Pa kategori", categories: c.m.cats() };
     },
   },
@@ -501,7 +505,7 @@ async function handleRpc(msg: any, getCtx: () => Promise<Ctx>): Promise<any | nu
       return ok({
         protocolVersion: ["2025-06-18", "2025-03-26", "2024-11-05"].includes(params?.protocolVersion) ? params.protocolVersion : "2025-06-18",
         capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: "golat-e-ciftit", title: "Golat e çiftit", version: "1.3.1" },
+        serverInfo: { name: "golat-e-ciftit", title: "Golat e çiftit", version: "1.4.0" },
         instructions: INSTRUCTIONS,
       });
     case "ping": return ok({});
