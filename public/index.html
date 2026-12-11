@@ -49,6 +49,7 @@ form{display:grid;gap:10px}
 label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 input,select{font:16px Figtree,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.two>*,label{min-width:0}input[type=date],input[type=month],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;width:100%;box-sizing:border-box;display:block}input::-webkit-date-and-time-value{text-align:left;margin:0}input[type=date]::-webkit-calendar-picker-indicator{margin-left:auto}
 button.b{font:600 16px Figtree,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
 button.g{background:none;color:var(--ink);border:1px solid var(--line)}
 button.x{background:none;border:0;color:var(--mute);cursor:pointer;font-size:14px;min-height:36px;padding:0 6px}
