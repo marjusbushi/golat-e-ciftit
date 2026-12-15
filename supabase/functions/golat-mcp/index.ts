@@ -103,7 +103,7 @@ function nextDue(d: string, r: string, days?: number[]) {
   return x.toISOString().slice(0, 10);
 }
 function taskView(c: Ctx, t: Doc) {
-  return { id: t.id, text: t.text, description: t.desc || undefined, owner: t.owner === "shared" ? "Të dy" : c.m.pName(t.owner), priority: PRI_NAME[tPri(t)], due: t.due || null, overdue: !t.done && !!t.due && t.due < c.m.today, repeats: t.rep ? (t.rep === "day" && someDays(t.days) ? "çdo " + t.days.map((k: number) => WD[k]).join(", ") : REP_NAME[t.rep]) : undefined, status: tStatus(t), done_on: t.doneAt || undefined };
+  return { id: t.id, text: t.text, description: t.desc || undefined, owner: t.owner === "shared" ? "Të dy" : c.m.pName(t.owner), priority: PRI_NAME[tPri(t)], due: t.due || null, overdue: !t.done && !!t.due && t.due < c.m.today, repeats: t.rep ? (t.rep === "day" && someDays(t.days) ? "çdo " + t.days.map((k: number) => WD[k]).join(", ") : REP_NAME[t.rep]) : undefined, status: tStatus(t), done_on: t.doneAt || undefined, goal: t.goal ? (c.m.s.goals.find((g) => g.id === t.goal)?.title || undefined) : undefined };
 }
 const taskSort = (a: Doc, b: Doc) => (tPri(a) - tPri(b)) || String(a.due || "9999").localeCompare(String(b.due || "9999")) || String(a.id).localeCompare(String(b.id));
 function findTask(c: Ctx, q: string): Doc {
@@ -116,7 +116,18 @@ function ownerArg(c: Ctx, o: unknown): string {
   if (o == null || o === "") { if (c.me) return c.me; throw new Error("Thuaj për kë është detyra."); }
   return String(o).toLowerCase() === "shared" || /përbashk|perbashk|te dy|të dy/i.test(String(o)) ? "shared" : c.m.findPerson(String(o), c.me).id;
 }
+// A task linked to a habit: closing the task ticks the habit for that day, reopening it removes the tick.
+function habitOf(c: Ctx, x: Doc): { g: Doc; p: string } | null {
+  const g = x.goal ? c.m.s.goals.find((v) => v.id === x.goal && v.kind === "habit") : null; if (!g) return null;
+  const p = x.owner === "shared" ? c.me : x.owner; return p && c.m.owners(g.owner).includes(p) ? { g, p } : null;
+}
+async function syncHabit(c: Ctx, x: Doc, d: boolean, day: string) {
+  const h = habitOf(c, x); if (!h) return; const id = h.g.id + "_" + h.p + "_" + day; const has = c.m.s.checkins.some((v) => v.id === id);
+  if (d && !has) { const ck = { id, goal: h.g.id, person: h.p, date: day }; await put(c, "checkins", id, ck); c.m.s.checkins.push(ck); }
+  else if (!d && has) { await del(c, "checkins", id); c.m.s.checkins = c.m.s.checkins.filter((v) => v.id !== id); }
+}
 async function setTaskDone(c: Ctx, x: Doc, d: boolean): Promise<Doc | null> {
+  const wasDay = x.doneAt || c.m.today; if (!!x.done !== d) await syncHabit(c, x, d, d ? c.m.today : wasDay);
   const n: Doc = { ...x, done: d, doneAt: d ? c.m.today : null };
   if (d) n.status = "done"; else if (n.status === "done") delete n.status;
   await put(c, "tasks", x.id, n); Object.assign(x, n); if (!d && x.status === "done") delete x.status;
@@ -315,7 +326,13 @@ const TOOLS: Tool[] = [
       const id = g.id + "_" + p.id + "_" + d; const done = a.done !== false;
       if (done) await put(c, "checkins", id, { id, goal: g.id, person: p.id, date: d }); else await del(c, "checkins", id);
       c.m.s.checkins = c.m.s.checkins.filter((x) => x.id !== id); if (done) c.m.s.checkins.push({ id, goal: g.id, person: p.id, date: d });
-      return { ok: true, habit: g.title, person: p.name, date: d, done, progress: c.m.goalView(g).this_week };
+      let task: Doc | undefined;
+      if (d === c.m.today) {
+        const lk = tasksOf(c).filter((x) => x.goal === g.id && habitOf(c, x)?.p === p.id);
+        task = done ? lk.filter((x) => !x.done && (!x.due || x.due <= d)).sort(taskSort)[0] : lk.find((x) => x.done && x.doneAt === d);
+        if (task) await setTaskDone(c, task, done);
+      }
+      return { ok: true, habit: g.title, person: p.name, date: d, done, linked_task: task ? task.text : undefined, progress: c.m.goalView(g).this_week };
     },
   },
   {
@@ -366,6 +383,7 @@ const TOOLS: Tool[] = [
     inputSchema: S({
       text: str("Çfarë duhet bërë."), owner: str("Emri i personit ose 'shared'. Bosh = përdoruesi i lidhur."), description: str("Përshkrim (opsional)."),
       priority: str("high, normal ose low.", { enum: ["high", "normal", "low"] }), due: str("Afati YYYY-MM-DD (opsional)."), repeat: str("day, week, month ose year (opsional).", { enum: ["day", "week", "month", "year"] }),
+      goal: str("Emri i golit ose zakonit me të cilin lidhet. Te një zakon, mbyllja e detyrës e shënon zakonin. 'none' e heq lidhjen."),
     }, ["text"]),
     run: async (c, a) => {
       const text = String(a.text || "").trim(); if (!text) throw new Error("Detyra duhet të ketë tekst.");
@@ -373,15 +391,17 @@ const TOOLS: Tool[] = [
       if (t.by === "shared") t.by = c.m.people()[0]?.id;
       if (a.description) t.desc = String(a.description).trim(); if (a.priority && PRI[a.priority] !== 2) t.pri = PRI[a.priority];
       if (a.due) t.due = dateArg(c, a.due); if (a.repeat) { t.rep = a.repeat; if (!t.due) t.due = c.m.today; }
+      if (a.goal && a.goal !== "none") t.goal = c.m.findGoal(a.goal).id;
       await put(c, "tasks", id, t); tasksOf(c).push(t); return { ok: true, task: taskView(c, t) };
     },
   },
   {
     name: "update_task", title: "Ndrysho detyrën",
-    description: "Change a task: mark it done ('e kreva X'), set status (todo, doing, stuck, done), or edit text, owner, priority, due date, repeat, description. Marking a repeating task done creates the next occurrence.",
+    description: "Change a task: mark it done ('e kreva X'), set status (todo, doing, stuck, done), or edit text, owner, priority, due date, repeat, description, or the goal/habit it is linked to. Marking a repeating task done creates the next occurrence; a task linked to a habit also ticks that habit for the day.",
     inputSchema: S({
       task: str("Teksti (ose id) i detyrës."), status: str("todo, doing, stuck ose done.", { enum: ["todo", "doing", "stuck", "done"] }), text: str("Tekst i ri."), owner: str("Emri i personit ose 'shared'."),
       description: str("Përshkrim i ri; bosh e heq."), priority: str("high, normal ose low.", { enum: ["high", "normal", "low"] }), due: str("Afat i ri YYYY-MM-DD; bosh e heq."), repeat: str("day, week, month, year ose none.", { enum: ["day", "week", "month", "year", "none"] }),
+      goal: str("Emri i golit ose zakonit me të cilin lidhet. Te një zakon, mbyllja e detyrës e shënon zakonin. 'none' e heq lidhjen."),
     }, ["task"]),
     run: async (c, a) => {
       const t = findTask(c, a.task); const n: Doc = { ...t };
@@ -391,7 +411,8 @@ const TOOLS: Tool[] = [
       if (a.priority) { if (PRI[a.priority] === 2) delete n.pri; else n.pri = PRI[a.priority]; }
       if (a.due != null) { if (a.due === "") delete n.due; else n.due = dateArg(c, a.due); }
       if (a.repeat) { if (a.repeat === "none") { delete n.rep; delete n.days; } else { n.rep = a.repeat; if (a.repeat !== "day") delete n.days; if (!n.due) n.due = c.m.today; } }
-      if (a.status && a.status !== "done") { n.done = false; n.doneAt = null; if (a.status === "todo") delete n.status; else n.status = a.status; }
+      if (a.goal) { if (a.goal === "none") delete n.goal; else n.goal = c.m.findGoal(a.goal).id; }
+      if (a.status && a.status !== "done") { if (t.done) await syncHabit(c, t, false, t.doneAt || c.m.today); n.done = false; n.doneAt = null; if (a.status === "todo") delete n.status; else n.status = a.status; }
       let next: Doc | null = null;
       if (JSON.stringify(n) !== JSON.stringify(t)) { await put(c, "tasks", t.id, n); for (const k of Object.keys(t)) delete t[k]; Object.assign(t, n); }
       if (a.status === "done") next = await setTaskDone(c, t, true);
